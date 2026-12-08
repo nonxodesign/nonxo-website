@@ -1,0 +1,25 @@
+# 不上傳到網站的檔案：設計原始檔、舊版本、測試頁、工作資料
+以往版本/
+agent/
+CasePPT/
+designs/
+effects/
+*.ai
+*.aep
+*.psd
+*.pdf
+*.srt
+*.mov
+*.txt
+Thumbs.db
+.DS_Store
+test.html
+test2.html
+studio04.html
+page2.html
+work_1.01.html
+work_1.02.html
+project-neon-genesis.html
+
+# 壓縮前的原始影片備份
+_原始影片/

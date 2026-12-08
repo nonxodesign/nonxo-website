@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Day × NPM | STUDIO NONXO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/gvb3qwx.css">
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --cursor-size: 20px;
+            --cursor-hover-size: 80px;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* Theme Config - Default to Light Mode */
+            --bg-color: #e8e8e8;
+            --hi-bg-color: #1a1a1a;
+            --text-color: #1a1a1a;
+            --accent-color: #ff3300;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --secondary-text: #323841;
+            --logo-filter: invert(0);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Overrides */
+            --bg-color: #080808;
+            --hi-bg-color: #e8e8e8;
+            --text-color: #e8e8e8;
+            --accent-color: #CCFF00;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --secondary-text: #6b7280;
+            --logo-filter: invert(1);
+        }
+
+        ::selection {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
+            letter-spacing: 0.02em;
+            cursor: none;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            /* Optimized transition - removed color/bg transition on scroll to prevent jank */
+            transition: background-color 0.6s var(--ease-out-expo), color 0.6s var(--ease-out-expo);
+        }
+
+        /* Typography */
+        .font-han-UD {
+            font-family: "ZevHeiTC-N Web", sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            line-height: 1.8;
+        }
+
+        .font-han-bold {
+            font-family: "ZevHeiTC-N Web", sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+        }
+
+        .font-brico {
+            font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif;
+        }
+
+        .font-space {
+            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
+        }
+
+        /* Grid System */
+        .swiss-grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            width: 100%;
+        }
+
+        /* Borders */
+        .border-line {
+            border: 1px solid var(--border-color);
+        }
+
+        .border-t-line {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .border-b-line {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .border-r-line {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .border-l-line {
+            border-left: 1px solid var(--border-color);
+        }
+
+        /* Optimized Custom Cursor */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            border: 1px solid rgba(128, 128, 128, 0.5);
+            background: rgba(128, 128, 128, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            /* Use transform for performant movement */
+            transform: translate3d(-50%, -50%, 0);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+            will-change: transform;
+        }
+
+        #cursor.active {
+            width: var(--cursor-hover-size);
+            height: var(--cursor-hover-size);
+            background: #e8e8e8;
+            border: none;
+        }
+
+        /* Featured Optimizations: Hardware Acceleration for Fixed Elements */
+        .blueprint-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-size: 80px 80px;
+            background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px), linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.3;
+            transform: translateZ(0);
+            /* Promote to layer */
+        }
+
+        #noise-layer {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 101;
+            opacity: 0.05;
+            background-repeat: repeat;
+            transform: translateZ(0);
+            /* Promote to layer */
+            background-size: 200px 200px;
+        }
+
+        /* -----------------------
+           LOADER
+           ----------------------- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background-color: var(--hi-bg-color);
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--bg-color);
+        }
+
+        /* ----------------------- 
+           HERO & SYSTEM 
+           ----------------------- */
+        .hero-title-line {
+            display: inline-block;
+            /* Essential for scrambling height fix */
+            line-height: 1;
+        }
+
+        /* Aura Blobs (From Index) */
+        #hero-aura-wrapper {
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .blob-visual {
+            position: absolute;
+            width: 50vh;
+            height: 50vh;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+
+        .blob-solid {
+            background-color: var(--accent-color);
+            mix-blend-mode: normal;
+            opacity: 0.8;
+        }
+
+        .blob-grad {
+            background: conic-gradient(from 0deg, #ff0000, #ff8c00, #fbff00);
+            mix-blend-mode: screen;
+            animation: spin-blob 10s linear infinite;
+        }
+
+        @keyframes spin-blob {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        /* =========================================
+           3. ANIMATIONS & TRANSITIONS
+           ========================================= */
+
+        /* Reveal System */
+        .lazy-mask {
+            overflow: hidden;
+            display: block;
+        }
+
+        .lazy-text {
+            display: block;
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 1.2s var(--ease-out-expo), opacity 1.2s var(--ease-out-expo);
+            will-change: transform, opacity;
+        }
+
+        .in-view .lazy-text {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .lazy-line {
+            width: 0%;
+            height: 1px;
+            background-color: var(--border-color);
+            transition: width 1.5s var(--ease-out-expo);
+        }
+
+        .in-view.lazy-line,
+        .in-view .lazy-line {
+            width: 100%;
+        }
+
+        /* --- List Item Animation --- */
+        .project-list-item {
+            display: flex;
+            opacity: 1;
+            /* max-height: 300px; */
+            overflow: hidden;
+            transform-origin: top;
+            transition:
+                max-height 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+                opacity 0.4s ease,
+                padding 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+                border-width 0.6s step-end,
+                background-color 0.3s ease;
+        }
+
+        .project-list-item.is-hidden {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            border-bottom-width: 0;
+            pointer-events: none;
+        }
+
+        /* Hover animations */
+        .project-list-content {
+            transition: transform 0.4s var(--ease-out-expo), padding-left 0.4s var(--ease-out-expo);
+            will-change: transform;
+        }
+
+        .project-list-item:hover {
+            background-color: rgba(128, 128, 128, 0.03);
+        }
+
+        .project-list-item:hover .project-list-content {
+            padding-left: 1.5rem;
+        }
+
+        /* Lazy Loading */
+        .lazy-img-wrapper {
+            background-color: var(--border-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lazy-img {
+            width: 100%;
+            display: block;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: transform 1.5s var(--ease-out-expo), opacity 1s ease, filter 0.8s ease;
+            filter: grayscale(100%) blur(5px);
+            will-change: transform, opacity;
+            /* Hint browser */
+        }
+
+        .lazy-img.in-view {
+            opacity: 1;
+            transform: scale(1);
+            filter: grayscale(0%) blur(0px);
+        }
+
+        /* Layout Utilities */
+        .sticky-col {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        /* Header Optimization */
+        .glass-header {
+            /* Optimized Blur - reduced to 8px and increased opacity for perf */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            background: rgba(235, 235, 235, 0.85);
+            border-bottom: 1px solid var(--border-color);
+            transform: translateZ(0);
+        }
+
+        [data-theme="dark"] .glass-header {
+            background: rgba(8, 8, 8, 0.9);
+        }
+
+        .logo-adaptive {
+            filter: var(--logo-filter);
+            transition: filter 0.6s;
+        }
+    </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+</head>
+
+<body class="w-full relative selection:bg-[var(--accent-color)] selection:text-black">
+    <!-- 0. LOADER -->
+    <div id="loader">
+        <div id="loader-text" class="font-mono text-xs tracking-widest uppercase">Initializing Studio NONXO...</div>
+    </div>
+
+    <div id="noise-layer"></div>
+    <div class="blueprint-bg"></div>
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <!-- Header -->
+    <header
+        class="glass-header fixed top-0 left-0 w-full px-6 py-4 md:px-12 md:py-6 flex justify-between items-center z-[100]">
+        <a href="index.html" class="block hover:opacity-60 transition-opacity">
+            <img src="./img/nonxo-logo.svg" alt="STUDIO NONXO" class="h-6 md:h-8 w-auto logo-adaptive">
+        </a>
+        <div class="flex flex-col items-end gap-2">
+            <button id="system-toggle"
+                class="font-mono text-[10px] text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 uppercase font-bold hover:bg-[var(--accent-color)] hover:text-black transition-colors mb-1">
+                SYSTEM: ONLINE
+            </button>
+            <nav class="flex gap-6 text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-color)]">
+                <a href="work.html" class="hover:text-[var(--accent-color)] transition-colors">Work</a>
+                <a href="studio.html" class="hover:text-[var(--accent-color)] transition-colors">Studio</a>
+                <a href="index.html#footer-anchor"
+                    class="hover:text-[var(--accent-color)] transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="w-full relative z-10">
+
+        <main class="w-full relative z-10">
+
+            <!-- HERO SECTION: Replaced with Index Style -->
+            <section class="relative w-full h-screen overflow-hidden px-6 md:px-12 pt-32 pb-12 bg-black text-[#e8e8e8]">
+                <div id="hero-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-40 mix-blend-screen">
+                </div>
+
+                <!-- Simple Aura Background Removed -->
+
+                <div class="relative z-30 w-full h-full flex flex-col justify-between">
+                    <!-- Top Meta -->
+                    <div
+                        class="w-full flex justify-between items-start text-[10px] md:text-xs font-mono text-white/50 mix-blend-difference reveal-up">
+                        <div class="flex flex-col gap-1"><span>/// CASE_STUDY_002</span></div>
+                        <div class="flex flex-col gap-1 text-right"><span>NPM__TW</span><span>EST. 2022</span></div>
+                    </div>
+
+                    <!-- Main Title -->
+                    <div id="hero-title-container" class="flex-grow flex flex-col justify-end my-auto pb-12 md:pb-0">
+                        <div class="mb-4 overflow-hidden lazy-mask">
+                            <p class="text-[var(--accent-color)] font-mono text-xs tracking-widest uppercase reveal-up">
+                                /// NATIONAL PALACE MUSEUM
+                            </p>
+                        </div>
+                        <h1 class="font-bold tracking-tighter select-none whitespace-nowrap leading-[0.8]"
+                            style="font-size: clamp(3rem, 10vw, 16rem);">
+                            <!-- Line 1 -->
+                            <div class="overflow-hidden pb-2">
+                                <span class="hero-title-line scramble-text block w-fit reveal-up hover-trigger"
+                                    data-value="National">National</span>
+                            </div>
+                            <!-- Line 2: Day x NPM -->
+                            <div class="flex items-center gap-[0.3em] overflow-hidden pb-2">
+                                <span
+                                    class="hero-title-line scramble-text block w-fit reveal-up delay-100 hover-trigger"
+                                    data-value="Day">Day</span>
+                                <span class="font-light italic text-[0.5em] opacity-50 reveal-up delay-150">×</span>
+                                <span
+                                    class="hero-title-line scramble-text block w-fit reveal-up delay-200 hover-trigger text-[var(--accent-color)]"
+                                    data-value="NPM">NPM</span>
+                            </div>
+                        </h1>
+                        <p class="mt-8 font-mono text-xs text-white/60 max-w-md reveal-up delay-300 pl-1">
+                            [ 故 宮 國 焰 ‧ 精 彩 南 院 ]
+                        </p>
+                    </div>
+
+                    <!-- Bottom Indicator -->
+                    <div class="absolute bottom-12 right-6 md:right-12 z-20 reveal-up delay-500 hidden md:block">
+                        <div class="animate-bounce">
+                            <span class="font-brico text-4xl">↓</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Background (Optional subtle blend) -->
+                <div class="absolute inset-0 z-0  pointer-events-none mix-blend-screen ">
+                    <video src="./img/works/2022/npm/npm-ig-2.mp4" autoplay loop muted playsinline
+                        class="w-full h-full object-cover"></video>
+                </div>
+            </section>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section>
+
+
+            <!-- CONTENT SECTION: Grid Layout -->
+            <section class="max-w-[1920px] mx-auto pb-32">
+                <div class="swiss-grid-container items-start">
+
+                    <!-- LEFT COLUMN: Sticky Info Card -->
+                    <div class="hidden md:block col-span-3 sticky-col pt-12 pr-12 pl-12">
+                        <div class="mb-12">
+                            <div
+                                class="font-mono text-[10px] text-[var(--accent-color)] mb-2 uppercase tracking-widest">
+                                Client</div>
+                            <div class="font-han-bold text-sm">國立故宮博物院<br>National Palace Museum</div>
+                        </div>
+                        <div class="mb-12">
+                            <div
+                                class="font-mono text-[10px] text-[var(--accent-color)] mb-2 uppercase tracking-widest">
+                                Services</div>
+                            <div class="font-han-UD text-sm opacity-60">Art Direction<br>3D Animation<br>Visual
+                                Identity<br>Sound Design</div>
+                        </div>
+                        <div class="mb-12">
+                            <div
+                                class="font-mono text-[10px] text-[var(--accent-color)] mb-2 uppercase tracking-widest">
+                                Year</div>
+                            <div class="font-mono text-sm opacity-60">2022</div>
+                        </div>
+
+                        <div class="w-12 h-[1px] bg-[var(--accent-color)] mb-8"></div>
+                        <a href="https://www.behance.net/gallery/160739463/The-Palace-Museum-Pyrotechnics-"
+                            target="_blank"
+                            class="font-mono text-xs underline decoration-[var(--accent-color)] hover:text-[var(--accent-color)] transition-colors">
+                            VIEW ON BEHANCE ↗
+                        </a>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Story Modules -->
+                    <div
+                        class="col-span-12 md:col-span-9 flex flex-col gap-32 md:gap-56 pt-12 md:border-l-line px-6 md:px-12">
+
+                        <!-- 1. Origins (Full Layout) -->
+                        <article class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                            <div class="md:col-span-12">
+                                <h2
+                                    class="font-space text-5xl md:text-[6vw] font-bold leading-none mb-12 scramble-text">
+                                    Origins</h2>
+                            </div>
+                            <div class="md:col-span-6 border-t-line pt-8">
+                                <h3 class="font-han-bold text-2xl mb-6 text-[var(--accent-color)]">起源</h3>
+                                <p class="font-han-UD text-base mb-8 text-justify opacity-90">
+                                    2022 雙十國慶煙火在嘉義故宮，為了慶祝同在十月十日的中華民國國慶與國立故宮博物院院慶，一年一度的國慶焰火表演結合五光十色的無人機燈光秀與水舞光雕展演。
+                                    為了傳達這樣的概念，我們與院所閉門討論數月，精心企劃一場絕無僅有的文物盛「焰」。
+                                </p>
+                            </div>
+                            <div class="md:col-span-6 border-t-line pt-8">
+                                <h3 class="font-mono text-[10px] mb-6 opacity-40 uppercase tracking-widest">Translation
+                                    / EN
+                                </h3>
+                                <p class="font-space text-sm leading-relaxed opacity-60 text-justify mb-8">
+                                    2022 Double Ten National Day Fireworks at the National Palace Museum. To celebrate
+                                    the
+                                    National Day of the ROC and the anniversary of the NPM on October 10th.
+                                </p>
+                                <p class="font-space text-sm leading-relaxed opacity-60 text-justify">
+                                    To convey this concept, we have been discussing with the institution behind closed
+                                    doors
+                                    for months to plan a unique 'fireworks' display of heritage.
+                                </p>
+                            </div>
+                            <div class="md:col-span-12 mt-12 grid grid-cols-2 gap-4">
+                                <div class="lazy-img-wrapper aspect-[16/9]"><img
+                                        src="./img/works/2022/npm/be/NPM-14.png"
+                                        class="lazy-img w-full h-full object-cover"></div>
+                                <div class="lazy-img-wrapper aspect-[16/9]"><img
+                                        src="./img/works/2022/npm/be/NPM-13.gif"
+                                        class="lazy-img w-full h-full object-cover"></div>
+                            </div>
+                        </article>
+
+                        <!-- 2. Concept -->
+                        <article class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                            <div class="md:col-span-12">
+                                <h2
+                                    class="font-space text-5xl md:text-[6vw] font-bold leading-none mb-12 scramble-text">
+                                    Concept</h2>
+                            </div>
+                            <div class="md:col-span-5 md:col-start-8 mb-12">
+                                <h3 class="font-han-bold text-2xl mb-4 text-[var(--accent-color)]">雙龍盤</h3>
+                                <p class="font-han-UD text-base opacity-90 leading-loose mb-8">
+                                    經過長時間討論，導演選擇故宮博物院中的【明 萬曆 掐絲琺瑯 雙龍盤】作為創意的核心。在盤身中央雙龍拱衛著的團壽圖騰，象徵祥龍成雙為國慶祝壽。
+                                </p>
+                                <div class="w-full h-[1px] bg-[var(--border-color)] mb-8"></div>
+                                <p class="font-space text-sm opacity-50 leading-relaxed italic">
+                                    Chose the "Ming Wanli Cloisonne Plate with Double Dragon Decoration". The longevity
+                                    totem in the center, guarded by double dragons, symbolizes celebration.
+                                </p>
+                            </div>
+                            <div class="md:col-span-6 md:col-start-1 md:row-start-2">
+                                <div class="lazy-img-wrapper aspect-square"><img
+                                        src="./img/works/2022/npm/be/NPM-20.jpg"
+                                        class="lazy-img w-full h-full object-cover"></div>
+                            </div>
+                            <div class="md:col-span-12 mt-16">
+                                <div class="lazy-img-wrapper bg-black"><img src="./img/works/2022/npm/be/NPM-18.gif"
+                                        class="lazy-img w-full opacity-80 mix-blend-lighten"></div>
+                                <div class="font-mono text-[10px] mt-4 opacity-40">NPM_ASSET_18 / PARTICLES_EVOLUTION
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 3. Storyboard Modules (Full CN/EN List) -->
+                        <article class="w-full">
+                            <h2 class="font-space text-5xl md:text-[6vw] font-bold leading-none mb-24 scramble-text">
+                                Storyboard</h2>
+
+                            <!-- Scene 01 -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-b-line pb-24 mb-24">
+                                <div class="md:col-span-5">
+                                    <span class="font-mono text-xs text-[var(--accent-color)] block mb-4">SCENE 01 / ACT
+                                        1</span>
+                                    <h3 class="font-han-bold text-2xl mb-6">有生命力的文物</h3>
+                                    <p class="font-han-UD text-base opacity-80 mb-6 leading-loose">
+                                        質感的場域上擺放了許多文物，隨著鏡頭緩緩推進，雙龍盤中的團壽圖騰漸漸發亮，盤身的雙龍竟緩緩飄動並活了起來！
+                                    </p>
+                                    <p class="font-space text-xs opacity-40 italic leading-relaxed">
+                                        The camera slowly pushes forward, the longevity totem on the double dragon plate
+                                        lights up, and the dragons on the plate gradually float and come to life!
+                                    </p>
+                                </div>
+                                <div class="md:col-span-7 grid grid-cols-2 gap-4">
+                                    <div class="lazy-img-wrapper aspect-[3/4]"><img
+                                            src="./img/works/2022/npm/be/NPM-21.jpg"
+                                            class="lazy-img w-full h-full object-cover"></div>
+                                    <div class="lazy-img-wrapper aspect-[3/4]"><img
+                                            src="./img/works/2022/npm/be/NPM-22.jpg"
+                                            class="lazy-img w-full h-full object-cover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Scene 02 -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-b-line pb-24 mb-24">
+                                <div class="md:col-span-5 md:col-start-8">
+                                    <span class="font-mono text-xs text-[var(--accent-color)] block mb-4">SCENE 02 / ACT
+                                        2</span>
+                                    <h3 class="font-han-bold text-2xl mb-6">故宮文化與特色之美</h3>
+                                    <p class="font-han-UD text-base opacity-80 mb-6 leading-loose">
+                                        雙龍跟隨著光點穿越過畫面後呈現出平安如意，太平有象的字帖，並來到人氣國寶展、VR 沉浸式劇場、水舞及無人機表演夜景等故宮經典場域。
+                                    </p>
+                                    <p class="font-space text-xs opacity-40 italic leading-relaxed">
+                                        Following the dots, the flood dragons pass through calligraphy of "Peace &
+                                        Prosperity" and arrive at the popular national treasure exhibition, VR theater,
+                                        and
+                                        water dance show.
+                                    </p>
+                                </div>
+                                <div class="md:col-span-7 md:col-start-1 md:row-start-1">
+                                    <div class="lazy-img-wrapper aspect-video"><img
+                                            src="./img/works/2022/npm/be/NPM-26.png"
+                                            class="lazy-img w-full h-full object-cover"></div>
+                                </div>
+                            </div>
+
+                            <!-- Scene 03 -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-24">
+                                <div class="md:col-span-5">
+                                    <span class="font-mono text-xs text-[var(--accent-color)] block mb-4">SCENE 03 /
+                                        FINALE</span>
+                                    <h3 class="font-han-bold text-2xl mb-6">南焰之美</h3>
+                                    <p class="font-han-UD text-base opacity-80 mb-6 leading-loose">
+                                        最後光點不斷往上飛。在至高點後在南院的天空瞬間綻放成美麗的焰火，帶出標題與訊息。
+                                    </p>
+                                    <p class="font-space text-xs opacity-40 italic leading-relaxed">
+                                        Finally, the dots fly upwards. At the highest point, they instantly bloom into
+                                        fireworks in the sky of the Southern Branch, revealing the title and message.
+                                    </p>
+                                </div>
+                                <div class="md:col-span-7 grid grid-cols-2 gap-4">
+                                    <div class="lazy-img-wrapper aspect-square"><img
+                                            src="./img/works/2022/npm/be/NPM-29.png"
+                                            class="lazy-img w-full h-full object-cover"></div>
+                                    <div class="lazy-img-wrapper aspect-square"><img
+                                            src="./img/works/2022/npm/be/NPM-30.png"
+                                            class="lazy-img w-full h-full object-cover"></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 4. Blessing Message (Fixed Images Layout) -->
+                        <article
+                            class="bg-[var(--hi-bg-color)] p-6 md:p-12 -mx-6 md:-mx-12 rounded-sm text-[var(--bg-color)]">
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                                <!-- Adjusted Layout for 3 images -->
+                                <div class="md:col-span-6">
+                                    <div class="flex flex-col gap-4 bg-white/5 p-4 rounded-sm">
+                                        <div class="lazy-img-wrapper"><img src="./img/works/2022/npm/be/NPM-24.png"
+                                                class="lazy-img invert-0 w-full opacity-100"></div>
+                                        <div class="lazy-img-wrapper"><img src="./img/works/2022/npm/be/NPM-25.png"
+                                                class="lazy-img invert-0 w-full opacity-100"></div>
+                                        <div class="lazy-img-wrapper"><img src="./img/works/2022/npm/be/NPM-26.png"
+                                                class="lazy-img invert-0 w-full opacity-100"></div>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-6">
+                                    <h2 class="font-space text-4xl md:text-5xl font-bold mb-6 scramble-text">
+                                        Blessing Message</h2>
+                                    <h3 class="font-han-bold text-3xl mb-12 text-[var(--accent-color)]">平安如意 太平有象</h3>
+                                    <p class="font-han-UD text-base opacity-80 mb-12 leading-loose text-justify">
+                                        《平安如意 太平有象》為 2022 年故宮南院為台灣人民祈福的祝詞，其字帖來自王羲之的手筆，象徵平安度過疫情、吉祥如意以及國泰民安的意象。
+                                    </p>
+                                    <ul
+                                        class="font-han-UD text-sm space-y-6 opacity-60 border-t border-[var(--bg-color)]/20 pt-8">
+                                        <li class="flex justify-between border-b border-[var(--bg-color)]/10 pb-4">
+                                            <span>平安</span> <span>王羲之《平安何如奉橘三帖》</span>
+                                        </li>
+                                        <li class="flex justify-between border-b border-[var(--bg-color)]/10 pb-4">
+                                            <span>如意</span> <span>清 金鑲寶石萬壽如意</span>
+                                        </li>
+                                        <li class="flex justify-between border-b border-[var(--bg-color)]/10 pb-4">
+                                            <span>太平有象</span> <span>清 掐絲琺瑯太平有象</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 5. Animation -->
+                        <article class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                            <div class="md:col-span-12">
+                                <h2
+                                    class="font-space text-5xl md:text-[6vw] font-bold leading-none mb-12 scramble-text">
+                                    Animation Design
+                                </h2>
+                            </div>
+                            <div class="md:col-span-6">
+                                <p class="font-han-UD text-lg leading-loose text-justify opacity-90 mb-12">
+                                    在動畫設計中，我們讓兩隻蛟龍在故宮南院的院所中恣意遨遊，呈現出故宮南院不僅是文物的住所，更是乘載民眾闔家歡樂記憶的寶庫。
+                                </p>
+                            </div>
+                            <div class="md:col-span-6">
+                                <p class="font-space text-sm leading-relaxed opacity-50 text-justify">
+                                    In the animation design, we let two flood dragons roam freely in the Southern Branch
+                                    of
+                                    the National Palace Museum.
+                                </p>
+                            </div>
+                            <div class="md:col-span-12">
+                                <div class="lazy-img-wrapper"><img src="./img/works/2022/npm/be/NPM-44.gif"
+                                        class="lazy-img w-full"></div>
+                            </div>
+                        </article>
+
+                        <!-- 6. Logotype (Strict CN/EN) -->
+                        <article class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center border-t-line pt-24 mb-32">
+                            <div class="md:col-span-5">
+                                <h2 class="font-space text-4xl font-bold mb-8 uppercase tracking-widest scramble-text">
+                                    Logotype</h2>
+                                <p class="font-han-UD text-base opacity-80 mb-8 leading-relaxed">
+                                    「故宮國焰 精彩南院」是這次的標語，其中國「焰」也同時意味著一場盛大的視覺饗「宴」。我們將焰火與蛟龍的軌跡融入標語的筆劃之中。
+                                </p>
+                                <div class="w-12 h-[1px] bg-[var(--accent-color)] mb-8"></div>
+                                <p class="font-space text-xs opacity-50">
+                                    Integrated fireworks and the trajectory of the flood dragons into the slogan's
+                                    strokes.
+                                </p>
+                            </div>
+                            <div class="md:col-span-7">
+                                <div
+                                    class="lazy-img-wrapper p-12 border border-[var(--border-color)] flex justify-center items-center">
+                                    <img src="./img/works/2022/npm/be/NPM-36.png"
+                                        class="lazy-img w-full max-w-lg logo-adaptive">
+                                </div>
+                            </div>
+                        </article>
+
+                    </div> <!-- End Right Col -->
+                </div>
+            </section>
+
+            <!-- FULL EXHAUSTIVE CREDITS SECTION -->
+            <section
+                class="w-full bg-[var(--hi-bg-color)] py-24 border-t border-[var(--border-color)] text-[var(--bg-color)] relative z-20">
+                <div class="max-w-[1920px] mx-auto px-6 md:px-24">
+                    <h2
+                        class="font-space text-4xl font-bold mb-20 text-[var(--accent-color)] uppercase tracking-widest scramble-text">
+                        Credits</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-t border-[var(--bg-color)]/10 pt-12">
+                        <!-- Client -->
+                        <div class="col-span-12 md:col-span-4 lg:col-span-3">
+                            <h4 class="font-mono text-[10px] opacity-40 uppercase mb-8 tracking-widest">Client</h4>
+                            <p class="font-han-bold text-lg mb-2">國立故宮博物院</p>
+                            <p class="font-space text-xs opacity-60 mb-8">National Palace Museum</p>
+
+                            <ul class="font-mono text-xs space-y-4 opacity-80">
+                                <li><span class="opacity-40 block mb-1">SUPERVISOR</span> Uilin Wang</li>
+                                <li><span class="opacity-40 block mb-1">ACCOUNT</span> Julia Chua</li>
+                                <li><span class="opacity-40 block mb-1">PM</span> KT Chang</li>
+                            </ul>
+                        </div>
+
+                        <!-- Creative -->
+                        <div class="col-span-12 md:col-span-4 lg:col-span-3">
+                            <h4 class="font-mono text-[10px] opacity-40 uppercase mb-8 tracking-widest">Creative
+                                Direction
+                            </h4>
+                            <ul class="font-han-UD text-sm space-y-8">
+                                <li>
+                                    <strong
+                                        class="block font-mono text-[10px] text-[var(--accent-color)] mb-1 uppercase tracking-widest">Director</strong>
+                                    <span class="text-lg">Heqian Chen</span>
+                                    <span class="block opacity-40 text-xs mt-1">@studio.nonxo</span>
+                                </li>
+                                <li>
+                                    <strong
+                                        class="block font-mono text-[10px] text-[var(--accent-color)] mb-1 uppercase tracking-widest">Motion
+                                        Design</strong>
+                                    <span class="text-lg">@studio.nonxo</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Production -->
+                        <div class="col-span-12 md:col-span-4 lg:col-span-3">
+                            <h4 class="font-mono text-[10px] opacity-40 uppercase mb-8 tracking-widest">Production</h4>
+                            <ul class="font-han-UD text-sm space-y-6">
+                                <li>
+                                    <strong class="block font-mono text-[10px] opacity-40 mb-1 uppercase">VI
+                                        DESIGN</strong>
+                                    @studio.nonxo
+                                </li>
+                                <li>
+                                    <strong class="block font-mono text-[10px] opacity-40 mb-1 uppercase">3D MODEL &
+                                        TEXTURE</strong>
+                                    @studio.nonxo
+                                </li>
+                                <li>
+                                    <strong
+                                        class="block font-mono text-[10px] opacity-40 mb-1 uppercase">RENDERING</strong>
+                                    @studio.nonxo
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Assets & Sound -->
+                        <div class="col-span-12 md:col-span-4 lg:col-span-3">
+                            <h4 class="font-mono text-[10px] opacity-40 uppercase mb-8 tracking-widest">Assets & Sound
+                            </h4>
+                            <ul class="font-han-UD text-sm space-y-8">
+                                <li>
+                                    <strong class="block font-mono text-[10px] opacity-60 mb-1 uppercase">3D-SCAN
+                                        MODELS</strong>
+                                    <span class="text-xs">National Palace Museum Collections</span>
+                                </li>
+                                <li>
+                                    <strong class="block font-mono text-[10px] opacity-60 mb-1 uppercase">SOUND
+                                        MIXING</strong>
+                                    <span class="text-lg">HF.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STRICT COPY FOOTER FROM WORK.HTML -->
+            <Footer class="w-full bg-[var(--bg-color)] z-10 relative overflow-hidden transition-colors duration-600">
+                <div class="absolute top-0 left-0 w-full lazy-line lazy-trigger"></div>
+                <div class="swiss-grid-container">
+                    <div
+                        class="col-span-12 md:col-span-4 border-r md:border-b-0 border-[var(--border-color)] relative flex flex-col lazy-group lazy-trigger ">
+                        <div class="relative z-10 p-6 md:p-12">
+                            <div class="lazy-mask mb-4"><span
+                                    class="text-xs text-[var(--accent-color)] block lazy-text font-mono">///
+                                    MANIFESTO</span></div>
+                            <h2
+                                class="re-experience-title font-space text-4xl md:text-5xl font-bold uppercase break-words whitespace-normal lazy-fade-up font-brico">
+                                Reframing<br />Noise</h2>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-8 flex flex-col">
+                        <div class="w-full lazy-trigger"></div>
+                        <div class="p-6 md:p-12 flex flex-col justify-center lazy-group lazy-trigger ">
+                            <div class="lazy-mask">
+                                <p
+                                    class="text-xl/relaxed md:text-4xl/relaxed text-[var(--text-color)] lazy-text delay-200 text-justify">
+                                    故事的開端，往往是一團團未經整理的雜訊。<br class="hidden md:inline" />我們透過視覺、動態與敘事，<br />
+                                    <a href="./studio.html" class="sweep-link font-medium group">
+                                        <span class="text-4xl arrow-left text-[var(--accent-color)] rotate-90">↑</span>
+                                        <span class="text-[var(--accent-color)] scramble-text hidden md:inline"
+                                            data-value="於混亂之中，找出值得被看見的那一部分。">__________</span>
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-full lazy-line lazy-trigger"></div>
+                        <div class="grid grid-cols-2 md:grid-cols-2 w-full">
+                            <a href="https://www.behance.net/studiononxo" target="_blank"
+                                class="hover-trigger group block border-r md:border-r border-[var(--border-color)]">
+                                <div
+                                    class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                    <span class="block lazy-fade-up delay-100">
+                                        <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
+                                        <span
+                                            class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
+                                            <div class="text-xl rotate-45 inline-flex">↑</div>
+                                        </span>
+                                    </span>
+                                </div>
+                            </a>
+                            <a href="https://www.instagram.com/nonxo.studio/" target="_blank"
+                                class="hover-trigger group block">
+                                <div
+                                    class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                    <span class="block lazy-fade-up delay-200">
+                                        <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
+                                        <span
+                                            class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
+                                            <div class="text-xl rotate-45 inline-flex">↑</div>
+                                        </span>
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="footer-anchor"
+                        class="border-t border-[var(--border-color)] col-span-12 p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-12 relative overflow-hidden group cursor-pointer"
+                        onclick="handleEmailClick(event)">
+                        <div
+                            class="absolute inset-0 bg-[var(--text-color)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]">
+                        </div>
+                        <div class="relative z-10 transition-colors duration-500 group-hover:text-[var(--bg-color)]">
+                            <div
+                                class="font-mono text-[10px] text-[var(--accent-color)] mb-8 tracking-widest uppercase">
+                                ///
+                                START_PROJECT</div>
+                            <div class="mb-4">
+                                <h2 id="footer-email-link"
+                                    class="font-brico font-bold text-[clamp(3.5rem,14vw,18rem)] leading-[0.75] tracking-tighter break-all -ml-[0.05em]">
+                                    info@<br />nonxo.studio</h2>
+                            </div>
+                        </div>
+                        <div
+                            class="relative z-10 font-mono text-xs md:text-sm text-[var(--secondary-text)] text-left md:text-right shrink-0 group-hover:text-[var(--bg-color)] opacity-60">
+                            <div class="mb-1 uppercase tracking-widest">TAIPEI, TAIWAN</div>
+                            <div class="uppercase tracking-widest">©2026 STUDIO NONXO [TW]</div>
+                        </div>
+                    </div>
+                </div>
+            </Footer>
+
+        </main>
+
+        <script>
+            // --- 1. Init Lenis ---
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                smooth: true,
+                touchMultiplier: 2,
+            });
+            function render(time) {
+                lenis.raf(time);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+
+            // --- 2. Global Logic ---
+            const lazyObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+            window.addEventListener('load', () => {
+                // 0. Loader Out
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    gsap.to(loader, {
+                        y: "-100%",
+                        duration: 1.2,
+                        delay: 0.5,
+                        ease: "power4.inOut",
+                        onComplete: () => loader.style.display = "none"
+                    });
+                }
+
+                // Theme / Noise Init
+                if (document.getElementById('noise-layer')) {
+                    document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
+                }
+
+                // Lazy Observer
+                document.querySelectorAll('.lazy-img, .lazy-group, .lazy-trigger, .lazy-line, article, .reveal-up').forEach(el => {
+                    lazyObserver.observe(el);
+                });
+
+                // Scramble text init
+                document.querySelectorAll('.scramble-text').forEach(el => {
+                    const fx = new TextScramble(el);
+                    // Use textContent.trim() to avoid scrambling whitespace/newlines from HTML formatting
+                    const originalText = el.textContent.trim();
+                    let isHovering = false;
+                    el.addEventListener('mouseenter', () => {
+                        if (isHovering) return;
+                        isHovering = true;
+                        // Use trimmed text or data-value
+                        fx.setText(el.dataset.value || originalText);
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        isHovering = false;
+                        fx.setText(originalText);
+                    });
+                });
+            });
+
+            // --- 3. Cursor & Hover Logic ---
+            const cursor = document.getElementById('cursor');
+            const cursorDot = document.getElementById('cursor-dot');
+            let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+            let currentX = window.innerWidth / 2, currentY = window.innerHeight / 2;
+
+            function animateCursor() {
+                currentX += (mouseX - currentX) * 0.12;
+                currentY += (mouseY - currentY) * 0.12;
+
+                if (!window.matchMedia("(max-width: 768px)").matches) {
+                    if (cursor) cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+                    if (cursorDot) cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+                }
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            // Global Hover Delegation (Same as Index/Work)
+            document.addEventListener('mouseover', (e) => {
+                const target = e.target;
+                const isHoverable = target.closest('a') ||
+                    target.closest('button') ||
+                    target.closest('.magnetic-btn') ||
+                    target.closest('.hover-trigger') ||
+                    target.closest('.scramble-text');
+
+                if (isHoverable) {
+                    if (cursor) cursor.classList.add('active');
+                    if (cursorDot) cursorDot.style.opacity = '0';
+                } else {
+                    if (cursor) cursor.classList.remove('active');
+                    if (cursorDot) cursorDot.style.opacity = '1';
+                }
+            });
+
+            // Text Scramble Class
+            class TextScramble {
+                constructor(el) {
+                    this.el = el;
+                    this.chars = '!<>-_\\/[]{}—=+*^?#________';
+                    this.update = this.update.bind(this);
+                    this.isAnimating = false;
+                }
+                setText(newText) {
+                    const oldText = this.el.innerText;
+                    const length = Math.max(oldText.length, newText.length);
+                    const promise = new Promise((resolve) => this.resolve = resolve);
+                    this.queue = [];
+                    for (let i = 0; i < length; i++) {
+                        const from = oldText[i] || '';
+                        const to = newText[i] || '';
+                        const start = Math.floor(Math.random() * 5);
+                        const end = start + Math.floor(Math.random() * 40);
+                        this.queue.push({ from, to, start, end });
+                    }
+                    cancelAnimationFrame(this.frameRequest);
+                    this.frame = 0;
+                    this.isAnimating = true;
+                    this.update();
+                    return promise;
+                }
+                update() {
+                    let output = '';
+                    let complete = 0;
+                    for (let i = 0, n = this.queue.length; i < n; i++) {
+                        let { from, to, start, end, char } = this.queue[i];
+                        if (to === '\n') {
+                            output += '<br/>';
+                            if (this.frame >= end) complete++;
+                            continue;
+                        }
+                        if (this.frame >= end) {
+                            complete++;
+                            output += to;
+                        } else if (this.frame >= start) {
+                            if (!char || Math.random() < 0.28) {
+                                char = this.chars[Math.floor(Math.random() * this.chars.length)];
+                                this.queue[i].char = char;
+                            }
+                            output += `<span class="opacity-50">${char}</span>`;
+                        } else {
+                            output += from;
+                        }
+                    }
+                    this.el.innerHTML = output;
+                    if (complete === this.queue.length) {
+                        this.isAnimating = false;
+                        this.resolve();
+                    } else {
+                        this.frameRequest = requestAnimationFrame(this.update);
+                        this.frame++;
+                    }
+                }
+            }
+
+            class Magnetic {
+                constructor(el) { this.el = el; this.bind(); }
+                bind() {
+                    this.el.addEventListener('mousemove', (e) => {
+                        const rect = this.el.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        this.el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                    });
+                    this.el.addEventListener('mouseleave', () => {
+                        this.el.style.transform = `translate(0px, 0px)`;
+                    });
+                }
+            }
+            document.querySelectorAll('.magnetic-btn').forEach(el => new Magnetic(el));
+
+            function generateNoise(isLight = false) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 200; canvas.height = 200;
+                const ctx = canvas.getContext('2d');
+                const idata = ctx.createImageData(canvas.width, canvas.height);
+                const buffer32 = new Uint32Array(idata.data.buffer);
+                const pixelColor = isLight ? 0xffffffff : 0xff000000;
+                for (let i = 0; i < buffer32.length; i++) {
+                    if (Math.random() < 0.5) buffer32[i] = pixelColor;
+                }
+                ctx.putImageData(idata, 0, 0);
+                return canvas.toDataURL();
+            }
+
+            const toggleBtn = document.getElementById('system-toggle');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    const body = document.body;
+                    const isDark = body.getAttribute('data-theme') === 'dark';
+                    if (isDark) {
+                        body.removeAttribute('data-theme'); toggleBtn.innerText = 'SYSTEM: ONLINE';
+                        document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
+                    } else {
+                        body.setAttribute('data-theme', 'dark'); toggleBtn.innerText = 'SYSTEM: OFFLINE';
+                        document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
+                    }
+                });
+            }
+
+            function handleEmailClick(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                navigator.clipboard.writeText("info@nonxo.studio").then(() => {
+                    const link = document.getElementById('footer-email-link');
+                    if (link) {
+                        link.classList.add('is-copying');
+                        const originalText = link.innerHTML;
+                        link.innerHTML = "Email<br/>Copied!";
+                        setTimeout(() => {
+                            link.innerHTML = "info@<br/>nonxo.studio";
+                            link.classList.remove('is-copying');
+                        }, 2000);
+                    }
+                });
+            }
+
+            // Adobe fonts
+            (function (d) {
+                var config = {
+                    kitId: 'ubt0avx',
+                    scriptTimeout: 3000,
+                    async: true
+                },
+                    h = d.documentElement, t = setTimeout(function () { h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive"; }, config.scriptTimeout), tk = d.createElement("script"), f = false, s = d.getElementsByTagName("script")[0], a; h.className += " wf-loading"; tk.src = 'https://use.typekit.net/' + config.kitId + '.js'; tk.async = true; tk.onload = tk.onreadystatechange = function () { a = this.readyState; if (f || a && a != "complete" && a != "loaded") return; f = true; clearTimeout(t); try { Typekit.load(config) } catch (e) { } }; s.parentNode.insertBefore(tk, s)
+            })(document);
+        </script>
+</body>
+
+</html>

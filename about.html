@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT | STUDIO NONXO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/gvb3qwx.css">
+    <!-- [Hero Dependency] Studio Noise CSS -->
+    <link rel="stylesheet" href="./css/s-noise.css">
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <style>
+        /* --- CORE VARIABLES (Merged from Index/Studio) --- */
+        :root {
+            --cursor-size: 20px;
+            --cursor-hover-size: 80px;
+            /* LIGHT MODE DEFAULT */
+            --bg-color: #ebeae6;
+            --text-color: #1a1a1a;
+            --accent-color: #ff3300;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --secondary-text: #4b5563;
+            --logo-filter: invert(0);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #050505;
+            --text-color: #e0e0e0;
+            --accent-color: #CCFF00;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --secondary-text: #666;
+            --logo-filter: invert(1);
+        }
+
+        ::selection {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+        }
+
+        .font-brico {
+            font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif;
+        }
+
+        /* --- UTILS --- */
+        .strict-border {
+            border: 1px solid var(--border-color);
+        }
+
+        .strict-border-t {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .strict-border-b {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .strict-border-r {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .strict-border-l {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* --- CURSOR --- */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            border: 1px solid rgba(128, 128, 128, 0.5);
+            background: rgba(128, 128, 128, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        #cursor.active {
+            width: var(--cursor-hover-size);
+            height: var(--cursor-hover-size);
+            background: #ebeae6;
+            border: none;
+        }
+
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- HEADER --- */
+        .glass-header {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(235, 234, 230, 0.6);
+        }
+
+        [data-theme="dark"] .glass-header {
+            background: rgba(5, 5, 5, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-adaptive {
+            filter: var(--logo-filter);
+            transition: filter 0.6s;
+        }
+
+        /* --- HERO HUD (From Studio) --- */
+        .hud-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+            color: var(--accent-color);
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+        }
+
+        .hud-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .tl {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .tr {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .bl {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .br {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* --- SWISS GRID LAYOUTS --- */
+        .swiss-grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            width: 100%;
+        }
+
+        /* Magnetic Button Helper */
+        .magnetic-btn {
+            display: inline-block;
+            transition: transform 0.2s;
+            will-change: transform;
+        }
+
+        /* Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: textReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        /* --- FOOTER STYLES (Copied from Index) --- */
+        #main-footer {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border-color);
+            position: relative;
+            background-color: var(--bg-color);
+            transition: background-color 0.6s;
+        }
+
+        .footer-hero-text {
+            font-size: clamp(3rem, 9vw, 11rem);
+            line-height: 0.85;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-color);
+        }
+
+        .glitch {
+            position: relative;
+            mix-blend-mode: difference;
+        }
+
+        /* Noise */
+        .noise-overlay {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.05;
+            background-repeat: repeat;
+            animation: noise 0.2s infinite;
+        }
+    </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+</head>
+
+<body>
+    <!-- [Global] Noise & Cursor -->
+    <div class="noise-overlay" id="noise-layer"></div>
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <main class="relative w-full min-h-screen z-10 flex flex-col">
+
+        <!-- HEADER -->
+        <header
+            class="fixed top-0 left-0 w-full px-6 py-4 md:px-12 md:py-6 flex justify-between items-center z-[100] glass-header">
+            <a href="index.html" class="block">
+                <img src="./img/nonxo-logosymbol.svg" alt="STUDIO NONXO"
+                    class="h-8 w-auto block md:hidden logo-adaptive">
+                <img src="./img/nonxo-logo.svg" alt="STUDIO NONXO" class="h-8 w-auto hidden md:block logo-adaptive">
+            </a>
+            <div class="flex flex-col items-end gap-2">
+                <button id="system-toggle"
+                    class="magnetic-btn font-mono text-[10px] text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 uppercase tracking-widest hover:bg-[var(--accent-color)] hover:text-black transition-colors">
+                    THEME: SWITCH
+                </button>
+                <nav class="flex gap-6 text-xs font-bold uppercase tracking-wide" style="color: var(--text-color);">
+                    <a href="work.html" class="magnetic-btn hover:text-[var(--accent-color)] transition-colors">Work</a>
+                    <a href="studio.html"
+                        class="magnetic-btn hover:text-[var(--accent-color)] transition-colors">Studio</a>
+                    <a href="about.html" class="magnetic-btn text-[var(--accent-color)]">About</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 1. HERO: PARTICLE SYSTEM (Studio) -->
+        <section class="relative w-full h-[60vh] md:h-[70vh] border-b border-[var(--border-color)] overflow-hidden">
+            <!-- HUD DECO -->
+            <div class="hud-overlay opacity-30"></div>
+            <div
+                class="absolute inset-0 pointer-events-none z-30 p-8 flex flex-col justify-between font-mono text-[10px] text-[var(--accent-color)] opacity-70">
+                <div class="flex justify-between">
+                    <div>CPU: <span id="cpu-stat">--</span>%</div>
+                    <div>MEM: <span id="mem-stat">--</span>MB</div>
+                </div>
+                <div class="flex justify-between">
+                    <div>LOC: TAIPEI</div>
+                    <div id="time-stat">00:00:00</div>
+                </div>
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+            </div>
+
+            <!-- Canvas -->
+            <canvas id="particleCanvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+
+            <!-- Text Overlay -->
+            <div
+                class="relative z-20 h-full flex flex-col justify-center items-center pointer-events-none mix-blend-difference text-[var(--bg-color)] text-center">
+                <div class="font-mono text-xs mb-4 tracking-[0.5em] reveal-up">/// PROFILE_DATA</div>
+                <h1 class="text-[12vw] md:text-[8vw] leading-[0.85] tracking-tighter w-fit">
+                    <span class="block reveal-up delay-100">Digital</span>
+                    <span class="block reveal-up delay-200">Architects</span>
+                </h1>
+            </div>
+        </section>
+
+        <!-- 2. INTRODUCTION (Swiss Grid) -->
+        <section class="w-full bg-[var(--bg-color)] z-10">
+            <div class="swiss-grid-container border-b border-[var(--border-color)]">
+                <!-- Left Title -->
+                <div
+                    class="col-span-12 md:col-span-4 p-6 md:p-12 border-b md:border-b-0 md:border-r border-[var(--border-color)]">
+                    <span class="font-mono text-xs text-[var(--accent-color)] block mb-4">/// 01. IDENTITY</span>
+                    <h2 class="text-4xl md:text-5xl font-bold uppercase leading-tight tracking-tight">
+                        We Build<br>The Future
+                    </h2>
+                </div>
+                <!-- Right Content -->
+                <div class="col-span-12 md:col-span-8 p-6 md:p-12 flex flex-col justify-center">
+                    <p class="text-xl md:text-2xl leading-relaxed font-light text-[var(--secondary-text)]">
+                        Nonxo is a design studio positioned at the intersection of <span
+                            class="text-[var(--text-color)] border-b border-[var(--accent-color)]">art direction</span>
+                        and <span class="text-[var(--text-color)] border-b border-[var(--accent-color)]">creative
+                            technology</span>. We don't just design websites; we architect digital behaviors and
+                        ecosystems that define brands.
+                    </p>
+                    <div class="mt-8 font-mono text-xs flex gap-4 text-[var(--accent-color)]">
+                        <span>[ EST. 2025 ]</span>
+                        <span>[ TAIPEI_BASED ]</span>
+                        <span>[ GLOBAL_MINDSET ]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT / TEAM (Swiss Grid) -->
+        <section class="w-full bg-[var(--bg-color)] z-10">
+            <div class="swiss-grid-container border-b border-[var(--border-color)]">
+                <!-- Avatar / Visual -->
+                <div
+                    class="col-span-12 md:col-span-4 aspect-square md:aspect-auto border-b md:border-b-0 md:border-r border-[var(--border-color)] relative overflow-hidden group">
+                    <!-- Placeholder / Abstract Image -->
+                    <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=2787&auto=format&fit=crop"
+                        alt="Profile"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out transform group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 p-4 bg-black/50 backdrop-blur-sm w-full">
+                        <div class="font-mono text-xs text-white">FOUNDER / CREATIVE DIRECTOR</div>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div class="col-span-12 md:col-span-8">
+                    <!-- Top Row -->
+                    <div class="border-b border-[var(--border-color)] p-6 md:p-12">
+                        <span class="font-mono text-xs text-[var(--accent-color)] mb-4 block">/// 02. BIOGRAPHY</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="text-sm leading-relaxed text-[var(--secondary-text)]">
+                                <strong class="text-[var(--text-color)] block mb-2 text-lg">Cross-Disciplinary
+                                    Approach</strong>
+                                With a background in both industrial design and software engineering, we approach every
+                                project with a unique dual perspective: aesthetic precision and robust functionality.
+                            </div>
+                            <div class="text-sm leading-relaxed text-[var(--secondary-text)]">
+                                <strong class="text-[var(--text-color)] block mb-2 text-lg">Systematic Design</strong>
+                                We believe in systems, not just pages. Every component, color, and interaction is part
+                                of a larger, scalable language that grows with your brand.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bottom Row (Socials / Contact) -->
+                    <div class="grid grid-cols-2 h-full">
+                        <div
+                            class="p-8 border-r border-[var(--border-color)] hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-colors duration-300">
+                            <a href="#" class="block w-full h-full flex flex-col justify-between">
+                                <span class="font-mono text-xs opacity-50">LINKEDIN</span>
+                                <span class="text-lg font-bold">Connect →</span>
+                            </a>
+                        </div>
+                        <div
+                            class="p-8 hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-colors duration-300">
+                            <a href="#" class="block w-full h-full flex flex-col justify-between">
+                                <span class="font-mono text-xs opacity-50">INSTAGRAM</span>
+                                <span class="text-lg font-bold">Follow →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SELECTED PROJECTS (List View) -->
+        <section class="w-full bg-[var(--bg-color)] z-10">
+            <div class="p-6 md:px-12 md:py-8 border-b border-[var(--border-color)] flex justify-between items-end">
+                <h2 class="font-mono text-xs text-[var(--accent-color)] tracking-widest">/// 03. SELECTED_WORKS</h2>
+                <div class="font-mono text-[10px] text-[var(--secondary-text)]">ARCHIVE: 2023 - 2025</div>
+            </div>
+
+            <div class="flex flex-col">
+                <!-- Item 1 -->
+                <a href="#"
+                    class="group relative flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 md:py-8 border-b border-[var(--border-color)] hover:bg-[rgba(128,128,128,0.05)] transition-colors">
+                    <div class="flex items-baseline gap-4">
+                        <span class="font-mono text-xs text-[var(--accent-color)]">01</span>
+                        <h3
+                            class="text-3xl font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform duration-300">
+                            Neon Genesis</h3>
+                    </div>
+                    <div class="flex gap-8 mt-2 md:mt-0 font-mono text-xs text-[var(--secondary-text)]">
+                        <span>WEB DESIGN</span>
+                        <span>[2024]</span>
+                    </div>
+                </a>
+                <!-- Item 2 -->
+                <a href="#"
+                    class="group relative flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 md:py-8 border-b border-[var(--border-color)] hover:bg-[rgba(128,128,128,0.05)] transition-colors">
+                    <div class="flex items-baseline gap-4">
+                        <span class="font-mono text-xs text-[var(--accent-color)]">02</span>
+                        <h3
+                            class="text-3xl font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform duration-300">
+                            Cyber Punk</h3>
+                    </div>
+                    <div class="flex gap-8 mt-2 md:mt-0 font-mono text-xs text-[var(--secondary-text)]">
+                        <span>ART DIRECTION</span>
+                        <span>[2024]</span>
+                    </div>
+                </a>
+                <!-- Item 3 -->
+                <a href="#"
+                    class="group relative flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 md:py-8 border-b border-[var(--border-color)] hover:bg-[rgba(128,128,128,0.05)] transition-colors">
+                    <div class="flex items-baseline gap-4">
+                        <span class="font-mono text-xs text-[var(--accent-color)]">03</span>
+                        <h3
+                            class="text-3xl font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform duration-300">
+                            Void Null</h3>
+                    </div>
+                    <div class="flex gap-8 mt-2 md:mt-0 font-mono text-xs text-[var(--secondary-text)]">
+                        <span>DEV</span>
+                        <span>[2023]</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. CLIENT MATRIX (From Studio) -->
+        <section class="bg-[var(--bg-color)] border-b border-[var(--border-color)]">
+            <div class="p-6 md:p-8 border-b border-[var(--border-color)]">
+                <h2 class="font-mono text-sm tracking-widest text-[var(--accent-color)]">/// 04. CLIENT_NETWORK</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 font-mono text-xs md:text-sm">
+                <!-- Row 1 -->
+                <div
+                    class="p-8 border-r border-b border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    NIKE</div>
+                <div
+                    class="p-8 border-r border-b border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    APPLE</div>
+                <div
+                    class="p-8 border-r border-b border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    SONY</div>
+                <div
+                    class="p-8 border-b border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    TESLA</div>
+                <!-- Row 2 -->
+                <div
+                    class="p-8 border-r border-b md:border-b-0 border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    ADIDAS</div>
+                <div
+                    class="p-8 border-r border-b md:border-b-0 border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    GOOGLE</div>
+                <div
+                    class="p-8 border-r border-b md:border-b-0 border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    MICROSOFT</div>
+                <div
+                    class="p-8 border-b md:border-b-0 border-[var(--border-color)] hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-colors cursor-crosshair">
+                    NVIDIA</div>
+            </div>
+        </section>
+
+        <!-- FOOTER (Standardized from Index) -->
+        <footer id="footer" class="relative pt-24 pb-12 bg-[var(--bg-color)]">
+            <div class="w-full max-w-[90%] mx-auto px-6 flex flex-col gap-12">
+                <div class="flex flex-col md:flex-row justify-between items-start">
+                    <div class="glitch font-bold text-2xl" data-text="STUDIO NONXO [TW]">STUDIO NONXO [TW]</div>
+                    <div class="font-mono text-sm text-[var(--secondary-text)] mt-4 md:mt-0 text-right">
+                        TAIPEI, TAIWAN<br>
+                        EST. 2025
+                    </div>
+                </div>
+                <!-- Email Big -->
+                <div class="w-full text-center group pb-12 border-b border-[var(--border-color)]">
+                    <span id="copy-hint"
+                        class="font-mono text-sm text-[var(--accent-color)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">COPY_ADDRESS</span>
+                    <a href="mailto:info@nonxo.studio" onclick="handleEmailClick(event)"
+                        class="footer-hero-text hover:text-[var(--accent-color)] transition-colors cursor-pointer block"
+                        id="footer-email-link">INFO@NONXO</a>
+                </div>
+                <div class="flex justify-between font-mono text-xs text-[var(--secondary-text)]">
+                    <div>©2025 SYSTEM ONLINE</div>
+                    <div>ALL RIGHTS RESERVED</div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. LENIS SCROLL ---
+        const lenis = new Lenis({
+            duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), direction: 'vertical', smooth: true,
+        });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // --- 2. HUD & STATS (Hero) ---
+        function updateHUD() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-GB', { hour12: false });
+            document.getElementById('time-stat').innerText = timeStr;
+            // Fake Stats
+            if (Math.random() > 0.8) {
+                document.getElementById('cpu-stat').innerText = Math.floor(Math.random() * 30 + 10);
+                document.getElementById('mem-stat').innerText = Math.floor(Math.random() * 200 + 300);
+            }
+        }
+        setInterval(updateHUD, 1000);
+
+        // --- 3. CURSOR ---
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+        document.addEventListener('mousemove', (e) => {
+            if (window.matchMedia("(hover: hover)").matches) {
+                cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+                cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            }
+        });
+
+        // --- 4. MAGNETIC BTN ---
+        class Magnetic {
+            constructor(el) { this.el = el; this.bind(); }
+            bind() {
+                this.el.addEventListener('mousemove', (e) => {
+                    const rect = this.el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    this.el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                this.el.addEventListener('mouseleave', () => { this.el.style.transform = `translate(0px, 0px)`; });
+            }
+        }
+        document.querySelectorAll('.magnetic-btn').forEach(el => new Magnetic(el));
+
+        // --- 5. EMAIL COPY ---
+        function handleEmailClick(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText("info@nonxo.studio").then(() => {
+                const link = document.getElementById('footer-email-link');
+                link.innerText = "COPIED!";
+                setTimeout(() => { link.innerText = "INFO@NONXO"; }, 2000);
+            });
+        }
+
+        // --- 6. THEME TOGGLE ---
+        const toggleBtn = document.getElementById('system-toggle');
+        toggleBtn.addEventListener('click', () => {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            if (isDark) { body.removeAttribute('data-theme'); } else { body.setAttribute('data-theme', 'dark'); }
+        });
+
+        // Noise Generation
+        function generateNoise() {
+            const canvas = document.createElement('canvas'); canvas.width = 200; canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            const idata = ctx.createImageData(canvas.width, canvas.height);
+            const buffer32 = new Uint32Array(idata.data.buffer);
+            for (let i = 0; i < buffer32.length; i++) if (Math.random() < 0.5) buffer32[i] = 0xff000000;
+            ctx.putImageData(idata, 0, 0); return canvas.toDataURL();
+        }
+        document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise()})`;
+
+    </script>
+    <script src="./js/s-noise.js"></script>
+</body>
+
+</html>
