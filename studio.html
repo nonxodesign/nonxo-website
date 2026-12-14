@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STUDIO | STUDIO NONXO</title>
-    <meta name="description"
-        content="STUDIO NONXO - A creative motion design studio based in Taipei, specializing in motion graphics, CGI, VFX, and creative direction.">
-
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/gvb3qwx.css">
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
@@ -29,23 +27,21 @@
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
             /* LIGHT MODE */
-            --bg-color: #e8e8e8;
-            --hi-bg-color: #1a1a1a;
+            --bg-color: #ebeae6;
             --text-color: #1a1a1a;
             --accent-color: #ff3300;
             --border-color: rgba(0, 0, 0, 0.1);
-            --secondary-text: #323841;
+            --secondary-text: #4b5563;
             --logo-filter: invert(0);
         }
 
         [data-theme="dark"] {
             /* DARK MODE */
-            --bg-color: #080808;
-            --hi-bg-color: #e8e8e8;
-            --text-color: #e8e8e8;
+            --bg-color: #17171a;
+            --text-color: #ececea;
             --accent-color: #CCFF00;
-            --border-color: rgba(255, 255, 255, 0.15);
-            --secondary-text: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --secondary-text: #9a9ca3;
             --logo-filter: invert(1);
         }
 
@@ -54,50 +50,32 @@
             color: var(--bg-color);
         }
 
-        html.lenis,
-        html.lenis body {
-            height: auto;
-        }
-
-        .lenis.lenis-smooth {
-            scroll-behavior: auto !important;
-        }
-
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
-            letter-spacing: 0.02em;
+            font-family: 'Space Grotesk', sans-serif;
             overflow-x: hidden;
             cursor: none;
             -webkit-font-smoothing: antialiased;
             transition: background-color 0.6s var(--ease-out-expo), color 0.6s var(--ease-out-expo);
         }
 
-        .font-han-UD {
-            font-family: "ZevHeiTC-N Web", sans-serif;
-            font-weight: 900;
-            line-height: 1.8;
-            font-size: .92em;
-            letter-spacing: 0.1em;
-        }
-
         .font-mono {
-            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
-            letter-spacing: 0.05em;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .font-brico {
-            font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif;
+            font-family: 'Bricolage Grotesque', sans-serif;
         }
 
-        /* --- Grid & Utilities --- */
+        /* --- Swiss Grid Layout --- */
         .swiss-grid-container {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
             width: 100%;
         }
 
+        /* --- Borders & Utils --- */
         .strict-border-b {
             border-bottom: 1px solid var(--border-color);
         }
@@ -110,23 +88,11 @@
             border-left: 1px solid var(--border-color);
         }
 
-        /* --- Header --- */
-        .glass-header {
-            backdrop-filter: blur(10px);
-            background: rgba(235, 235, 235, 0.6);
-            border-bottom: 1px solid var(--border-color);
+        .cursor-crosshair {
+            cursor: crosshair !important;
         }
 
-        [data-theme="dark"] .glass-header {
-            background: rgba(8, 8, 8, 0.75);
-        }
-
-        .logo-adaptive {
-            filter: var(--logo-filter);
-            transition: filter 0.6s;
-        }
-
-        /* --- Noise & Cursor --- */
+        /* --- Noise Overlay --- */
         .noise-overlay {
             position: fixed;
             top: -50%;
@@ -137,8 +103,12 @@
             z-index: 90;
             opacity: 0.05;
             background-repeat: repeat;
+            will-change: transform;
+            transition: opacity 0.3s;
+            background-size: 200px 200px;
         }
 
+        /* --- Cursor --- */
         #cursor {
             position: fixed;
             top: 0;
@@ -159,7 +129,7 @@
         #cursor.active {
             width: var(--cursor-hover-size);
             height: var(--cursor-hover-size);
-            background: #e8e8e8;
+            background: #ebeae6;
             border: none;
         }
 
@@ -177,26 +147,7 @@
             will-change: transform;
         }
 
-        /* --- Loader --- */
-        #loader {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-color);
-            z-index: 10000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
-        }
-
-        #loader.hidden {
-            transform: translateY(-100%);
-            pointer-events: none;
-        }
-
-        /* --- Reveal Animations --- */
+        /* --- Animations & Transitions --- */
         .lazy-mask {
             overflow: hidden;
             display: block;
@@ -207,7 +158,6 @@
             transform: translateY(110%);
             opacity: 0;
             transition: transform 1.2s var(--ease-out-expo), opacity 1.2s var(--ease-out-expo);
-            will-change: transform, opacity;
         }
 
         .in-view .lazy-text {
@@ -267,12 +217,45 @@
             animation-delay: 0.3s;
         }
 
-        .delay-400 {
-            transition-delay: 0.4s;
-            animation-delay: 0.4s;
+        .hover-trigger {
+            backface-visibility: hidden;
+            transform: translateZ(0);
         }
 
-        /* --- Particle Canvas --- */
+        /* --- Header --- */
+        .glass-header {
+            backdrop-filter: blur(10px);
+            background: rgba(235, 234, 230, 0.6);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .glass-header {
+            background: rgba(23, 23, 26, 0.72);
+        }
+
+        .logo-adaptive {
+            filter: var(--logo-filter);
+            transition: filter 0.6s;
+        }
+
+        /* --- Loader --- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        #loader.hidden {
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        /* --- Specific Studio Elements --- */
         #particleCanvas {
             width: 100%;
             height: 100%;
@@ -281,70 +264,7 @@
             left: 0;
         }
 
-        /* --- Service Row Hover --- */
-        .service-row {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-row::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 100%;
-            background: var(--accent-color);
-            opacity: 0.05;
-            transition: width 0.6s var(--ease-out-expo);
-            z-index: -1;
-        }
-
-        .service-row:hover::before {
-            width: 100%;
-        }
-
-        .service-row:hover h3 {
-            color: var(--accent-color);
-        }
-
-        /* --- Process Phase Card --- */
-        .phase-card {
-            position: relative;
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .phase-card:hover {
-            background-color: var(--text-color);
-            color: var(--bg-color);
-        }
-
-        .phase-card:hover .phase-icon {
-            color: var(--bg-color);
-            transform: scale(1.1);
-        }
-
-        .phase-card:hover .phase-number {
-            color: var(--bg-color);
-        }
-
-        .phase-icon {
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        /* --- Client Logo Grid --- */
-        .client-logo {
-            opacity: 0.4;
-            filter: grayscale(100%);
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .client-logo:hover {
-            opacity: 1;
-            filter: grayscale(0%);
-        }
-
-        /* --- Manifesto Section --- */
+        /* --- Footer / Manifesto Special Styles (移植自 Index) --- */
         .diagonal-line {
             position: relative;
             overflow: hidden;
@@ -369,39 +289,79 @@
             clip-path: inset(0 0 0 0);
         }
 
-        /* --- Footer Email --- */
-        #footer-email-link.is-copying {
-            color: var(--accent-color) !important;
-            transition: color 0.3s ease;
+        .sweep-link {
+            background-color: var(--accent-color);
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2em 0.5em;
+            margin-left: -0.5em;
+            color: var(--text-color);
+            text-decoration: none;
+            z-index: 1;
+            transition: transform 0.6s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
         }
 
-        /* --- Marquee --- */
-        @keyframes marquee {
-            0% {
-                transform: translateX(0);
+        .sweep-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--text-color);
+            z-index: -1;
+            transition: width 0.6s var(--ease-out-expo);
+        }
+
+        .arrow-left {
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            transition: all 0.6s var(--ease-out-expo);
+        }
+
+        .sweep-link:hover {
+            transform: translateX(40px);
+            color: var(--bg-color) !important;
+        }
+
+        .sweep-link:hover::before {
+            width: 100%;
+        }
+
+        .sweep-link:hover .arrow-left {
+            opacity: 1;
+            left: -30px;
+        }
+
+        .re-experience-title {
+            line-height: 0.85;
+        }
+
+        /* --- Media Queries --- */
+        @media (min-width: 2000px) {
+
+            .swiss-grid-container,
+            header,
+            .max-w-6xl {
+                max-width: 1800px;
+                margin: 0 auto;
             }
 
-            100% {
-                transform: translateX(-50%);
+            .glass-header {
+                left: 0 !important;
+                right: 0 !important;
             }
         }
 
-        .marquee-track {
-            display: flex;
-            animation: marquee 30s linear infinite;
-        }
-
-        .marquee-track:hover {
-            animation-play-state: paused;
-        }
-
-        /* --- Mobile --- */
         @media (max-width: 768px) {
-
-            #particleCanvas {
-                display: none;
+            #hero-container h1 {
+                font-size: 15vw !important;
             }
 
+            /* Footer adjustments for mobile */
             .diagonal-line::before {
                 display: none;
             }
@@ -417,42 +377,34 @@
             body {
                 cursor: auto !important;
             }
-        }
 
-        /* Large screens */
-        @media (min-width: 2000px) {
-
-            .swiss-grid-container,
-            header {
-                max-width: 1800px;
-                margin: 0 auto;
-            }
-
-            .glass-header {
-                max-width: 1900px;
-                left: 0 !important;
-                right: 0 !important;
-                margin: 0 auto !important;
-                border-radius: 0 0 20px 20px;
-                border-left: 1px solid var(--border-color);
-                border-right: 1px solid var(--border-color);
+            .sweep-link {
+                background-color: transparent !important;
             }
         }
     </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+    <!-- Adobe Fonts：Brisbane（只用它的箭頭字元，見 css/nx-arrow.css） -->
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'ubt0avx',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
 </head>
 
-<body>
+<body data-theme="dark">
 
     <div class="noise-overlay" id="noise-layer"></div>
     <div id="cursor"></div>
     <div id="cursor-dot"></div>
 
-    <div id="loader">
+    <div id="loader" style="display:none">
         <div id="loader-text" class="font-mono text-xs tracking-widest">INITIALIZING STUDIO...</div>
-        <div class="w-32 h-[1px] bg-[var(--border-color)] relative overflow-hidden">
-            <div class="absolute inset-0 bg-[var(--accent-color)] animate-pulse"></div>
-        </div>
     </div>
 
     <main class="relative w-full min-h-screen flex flex-col justify-between z-10">
@@ -467,22 +419,17 @@
             </a>
 
             <div class="flex flex-col items-end gap-2">
-                <button id="system-toggle"
-                    class="magnetic-btn font-mono text-[10px] md:text-xs text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 md:px-3 hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-all cursor-pointer uppercase font-bold tracking-widest">
-                    SYSTEM: ONLINE
-                </button>
                 <nav class="flex gap-4 md:gap-6 text-[10px] md:text-sm font-bold" style="color: var(--text-color);">
                     <a href="work.html"
                         class="magnetic-btn hover-trigger hover:underline decoration-1 underline-offset-4">Work</a>
-                    <a href="studio.html"
-                        class="magnetic-btn hover-trigger text-[var(--accent-color)] decoration-1 underline-offset-4">Studio</a>
+                    <a href="studio.html" class="magnetic-btn hover-trigger underline decoration-1 underline-offset-4"
+                        style="text-decoration-color: var(--accent-color);">Studio</a>
                     <a href="#footer-anchor" onclick="scrollToContact(event)"
                         class="magnetic-btn hover-trigger hover:underline decoration-1 underline-offset-4">Contact</a>
                 </nav>
             </div>
         </header>
 
-        <!-- Hero Section -->
         <section class="pt-24 md:pt-32 w-full bg-[var(--bg-color)] relative z-10">
             <svg class="absolute w-0 h-0 pointer-events-none" style="z-index: -1;">
                 <defs>
@@ -504,11 +451,13 @@
                         style="filter: url('#liquid-filter');"></canvas>
 
                     <div class="relative z-10 pointer-events-none w-full h-full flex flex-col justify-between">
-                        <div class="font-mono text-xs text-[var(--accent-color)] mb-4 reveal-up tracking-widest">///
-                            ENTITY_PROFILE</div>
-                        <h1 class="text-[12vw] md:text-[7vw] leading-[0.85] tracking-tighter w-fit mt-auto">
-                            <div><span class="block reveal-up delay-100">Where<br />Design</span></div>
-                            <div><span class="block reveal-up delay-200 text-[var(--accent-color)]">Stays clear.</span>
+                        <div class="font-mono text-xs text-[var(--secondary-text)] mb-4 reveal-up">/// ENTITY PROFILE
+                        </div>
+                        <h1 class="text-[12vw] md:text-[8vw] leading-[0.85] tracking-tighter w-fit mt-auto">
+                            <div class=""><span class="block reveal-up delay-100">Where
+                                    <br />Design</span></div>
+                            <div class=""><span class="block reveal-up delay-200 text-[var(--accent-color)]">Stays
+                                    clear.</span>
                             </div>
                         </h1>
                     </div>
@@ -538,25 +487,6 @@
             </div>
         </section>
 
-        <!-- Philosophy Marquee -->
-        <section class="w-full border-y border-[var(--border-color)] py-6 overflow-hidden bg-[var(--text-color)]">
-            <div class="marquee-track whitespace-nowrap">
-                <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--bg-color)] mx-8">過濾雜訊 ·
-                    透視本質</span>
-                <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--bg-color)] mx-8">DESIGN WITHOUT
-                    NOISE</span>
-                <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--bg-color)] mx-8">過濾雜訊 ·
-                    透視本質</span>
-                <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--bg-color)] mx-8">DESIGN WITHOUT
-                    NOISE</span>
-                <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--bg-color)] mx-8">過濾雜訊 ·
-                    透視本質</span>
-                <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--bg-color)] mx-8">DESIGN WITHOUT
-                    NOISE</span>
-            </div>
-        </section>
-
-        <!-- Core Capabilities -->
         <section class="w-full bg-[var(--bg-color)] z-10">
             <div class="swiss-grid-container relative">
                 <div class="absolute top-0 left-0 w-full lazy-line lazy-trigger"></div>
@@ -573,11 +503,10 @@
 
                 <div class="col-span-12 md:col-span-9 flex flex-col">
                     <div
-                        class="service-row p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-color)] lazy-group lazy-trigger group">
+                        class="p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-color)] hover:bg-[rgba(128,128,128,0.05)] transition-colors duration-300 lazy-group lazy-trigger group service-row">
                         <div class="mb-4 md:mb-0">
                             <span class="font-mono text-xs text-[var(--accent-color)] mb-1 block">01</span>
-                            <h3 class="text-2xl font-bold transition-colors duration-300">Branding</h3>
-                            <p class="font-han-UD text-sm text-[var(--secondary-text)] mt-2">品 牌 傳 達</p>
+                            <h3 class="text-2xl font-bold scramble-text" data-value="品 牌 傳 達">Branding</h3>
                         </div>
                         <div class="max-w-md text-sm text-[var(--secondary-text)] font-mono text-right md:text-right">
                             Brand Film ｜ Art Direction ｜ Visual Identity
@@ -585,11 +514,11 @@
                     </div>
 
                     <div
-                        class="service-row p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-color)] lazy-group lazy-trigger group">
+                        class="p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-color)] hover:bg-[rgba(128,128,128,0.05)] transition-colors duration-300 lazy-group lazy-trigger group service-row">
                         <div class="mb-4 md:mb-0">
                             <span class="font-mono text-xs text-[var(--accent-color)] mb-1 block">02</span>
-                            <h3 class="text-2xl font-bold transition-colors duration-300">Motion & Design</h3>
-                            <p class="font-han-UD text-sm text-[var(--secondary-text)] mt-2">動 態 圖 像 設 計</p>
+                            <h3 class="text-2xl font-bold scramble-text" data-value="動 態 圖 像 設 計">Motion & Design
+                            </h3>
                         </div>
                         <div class="max-w-md text-sm text-[var(--secondary-text)] font-mono text-right md:text-right">
                             2D Motion Graphics ｜ 3D Animation ｜ Projection Design
@@ -597,11 +526,10 @@
                     </div>
 
                     <div
-                        class="service-row p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-color)] lazy-group lazy-trigger group">
+                        class="p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-color)] hover:bg-[rgba(128,128,128,0.05)] transition-colors duration-300 lazy-group lazy-trigger group service-row">
                         <div class="mb-4 md:mb-0">
                             <span class="font-mono text-xs text-[var(--accent-color)] mb-1 block">03</span>
-                            <h3 class="text-2xl font-bold transition-colors duration-300">Visual FX</h3>
-                            <p class="font-han-UD text-sm text-[var(--secondary-text)] mt-2">視 覺 特 效</p>
+                            <h3 class="text-2xl font-bold scramble-text" data-value="視 覺 特 效">Visual FX</h3>
                         </div>
                         <div class="max-w-md text-sm text-[var(--secondary-text)] font-mono text-right md:text-right">
                             VFX ｜ Compositing ｜ Retouching ｜ Post Editing | AI
@@ -609,11 +537,10 @@
                     </div>
 
                     <div
-                        class="service-row p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center lazy-group lazy-trigger group">
+                        class="p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-[rgba(128,128,128,0.05)] transition-colors duration-300 lazy-group lazy-trigger group service-row">
                         <div class="mb-4 md:mb-0">
                             <span class="font-mono text-xs text-[var(--accent-color)] mb-1 block">04</span>
-                            <h3 class="text-2xl font-bold transition-colors duration-300">Advertising</h3>
-                            <p class="font-han-UD text-sm text-[var(--secondary-text)] mt-2">廣 告 製 作</p>
+                            <h3 class="text-2xl font-bold scramble-text" data-value="廣 告 製 作">Advertising</h3>
                         </div>
                         <div class="max-w-md text-sm text-[var(--secondary-text)] font-mono text-right md:text-right">
                             Director | Commercial Film ｜ Advertising Strategy
@@ -623,7 +550,6 @@
             </div>
         </section>
 
-        <!-- Process System -->
         <section class="w-full bg-[var(--bg-color)] z-10">
             <div class="swiss-grid-container border-t border-[var(--border-color)]">
                 <div class="col-span-12 p-6 md:p-8 border-b border-[var(--border-color)] lazy-group lazy-trigger">
@@ -632,91 +558,50 @@
                 </div>
 
                 <div
-                    class="phase-card col-span-12 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-[var(--border-color)] lazy-group lazy-trigger flex flex-col justify-between min-h-[280px]">
+                    class="col-span-12 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-[var(--border-color)] group hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-all duration-500 lazy-group lazy-trigger flex flex-col justify-between min-h-[240px]">
                     <div class="lazy-fade-up delay-100">
-                        <div class="phase-icon w-10 h-10 mb-6 text-[var(--accent-color)]">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"
-                                stroke-linecap="square">
-                                <path d="M12 2a10 10 0 0 1 10 10M12 22a10 10 0 0 1-10-10" stroke-dasharray="2 4" />
-                                <path d="M2 12a10 10 0 0 1 3-7" />
-                                <path d="M22 12a10 10 0 0 1-3 7" />
-                                <circle cx="12" cy="12" r="3" stroke-width="1" />
-                                <circle cx="12" cy="12" r="1" fill="currentColor" />
-                                <path d="M12 6v2 M12 16v2 M6 12h2 M16 12h2" />
-                            </svg>
-                        </div>
-                        <div class="phase-number font-mono text-xs text-[var(--secondary-text)] mb-4">PHASE_01</div>
+                        <div class="font-mono text-xs text-[var(--secondary-color)] mb-4">PHASE_01</div>
                         <h3 class="text-xl font-bold mb-2">Briefing &<br>Decode</h3>
-                        <p class="font-han-UD text-xs opacity-70 mt-4 leading-relaxed">
+                        <p class="font-mono text-xs opacity-70 mt-4 leading-relaxed">
                             需求解碼與核心概念提取。<br>我們將雜訊過濾，定義專案座標。
                         </p>
                     </div>
                 </div>
 
                 <div
-                    class="phase-card col-span-12 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-[var(--border-color)] lazy-group lazy-trigger flex flex-col justify-between min-h-[280px]">
+                    class="col-span-12 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-[var(--border-color)] group hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-all duration-500 lazy-group lazy-trigger flex flex-col justify-between min-h-[240px]">
                     <div class="lazy-fade-up delay-200">
-                        <div class="phase-icon w-10 h-10 mb-6 text-[var(--accent-color)]">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9">
-                                <rect x="11" y="0" width="12" height="12" stroke-dasharray="3 2" opacity="0.6" />
-                                <rect x="6" y="6" width="12" height="12" stroke-width="0.7" />
-                                <circle cx="6" cy="6" r="1" fill="currentColor" />
-                                <circle cx="18" cy="18" r="1" fill="currentColor" />
-                                <circle cx="18" cy="6" r=".7" stroke="currentColor" />
-                            </svg>
-                        </div>
-                        <div class="phase-number font-mono text-xs text-[var(--secondary-text)] mb-4">PHASE_02</div>
+                        <div
+                            class="font-mono text-xs text-[var(--secondary-text)] group-hover:text-[var(--bg-color)] mb-4">
+                            PHASE_02</div>
                         <h3 class="text-xl font-bold mb-2">Styleframe &<br>Prototype</h3>
-                        <p class="font-han-UD text-xs opacity-70 mt-4 leading-relaxed">
+                        <p class="font-mono text-xs opacity-70 mt-4 leading-relaxed">
                             視覺定調與動態腳本。<br>建立藍圖，預覽最終樣貌。
                         </p>
                     </div>
                 </div>
 
                 <div
-                    class="phase-card col-span-12 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-[var(--border-color)] lazy-group lazy-trigger flex flex-col justify-between min-h-[280px]">
+                    class="col-span-12 md:col-span-3 p-8 border-b md:border-b-0 md:border-r border-[var(--border-color)] group hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-all duration-500 lazy-group lazy-trigger flex flex-col justify-between min-h-[240px]">
                     <div class="lazy-fade-up delay-300">
-                        <div class="phase-icon w-10 h-10 mb-6 text-[var(--accent-color)]">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".95">
-                                <g opacity="0.3">
-                                    <circle cx="7" cy="6" r="2.5" />
-                                </g>
-                                <g opacity="0.6">
-                                    <circle cx="11" cy="9" r="3.5" />
-                                </g>
-                                <g opacity="1">
-                                    <circle cx="18" cy="13" r="5" />
-                                </g>
-                                <g opacity=".5">
-                                    <circle cx="18" cy="13" r="1" />
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="phase-number font-mono text-xs text-[var(--secondary-text)] mb-4">PHASE_03</div>
+                        <div
+                            class="font-mono text-xs text-[var(--secondary-text)] group-hover:text-[var(--bg-color)] mb-4">
+                            PHASE_03</div>
                         <h3 class="text-xl font-bold mb-2">Production &<br>Simulation</h3>
-                        <p class="font-han-UD text-xs opacity-70 mt-4 leading-relaxed">
+                        <p class="font-mono text-xs opacity-70 mt-4 leading-relaxed">
                             執行製作與動態模擬。<br>將靜態設計轉化為有機的視覺體驗。
                         </p>
                     </div>
                 </div>
 
                 <div
-                    class="phase-card col-span-12 md:col-span-3 p-8 lazy-group lazy-trigger flex flex-col justify-between min-h-[280px]">
-                    <div class="lazy-fade-up delay-400">
-                        <div class="phase-icon w-10 h-10 mb-6 text-[var(--accent-color)]">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
-                                <path d="M12 21l-9-5V8l9-5l9 5v8l-9 5z" />
-                                <path d="M12 21V12" stroke-dasharray="2 2" />
-                                <path d="M12 3v9" />
-                                <path d="M3 8l9 4l9-4" />
-                                <path d="M12 15l-3-1.5v-3l3-1.5l3 1.5v3l-3 1.5z" fill="currentColor" stroke="none"
-                                    opacity="0.2" />
-                                <path d="M12 15l-3-1.5v-3l3-1.5l3 1.5v3l-3 1.5z" stroke-width="0.5" />
-                            </svg>
-                        </div>
-                        <div class="phase-number font-mono text-xs text-[var(--secondary-text)] mb-4">PHASE_04</div>
+                    class="col-span-12 md:col-span-3 p-8 group hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-all duration-500 lazy-group lazy-trigger flex flex-col justify-between min-h-[240px]">
+                    <div class="lazy-fade-up delay-300">
+                        <div
+                            class="font-mono text-xs text-[var(--secondary-text)] group-hover:text-[var(--bg-color)] mb-4">
+                            PHASE_04</div>
                         <h3 class="text-xl font-bold mb-2">Delivery &<br>Archive</h3>
-                        <p class="font-han-UD text-xs opacity-70 mt-4 leading-relaxed">
+                        <p class="font-mono text-xs opacity-70 mt-4 leading-relaxed">
                             成品交付與資產歸檔。<br>確保所有訊號清晰傳遞。
                         </p>
                     </div>
@@ -724,215 +609,258 @@
             </div>
         </section>
 
-        <!-- Clients / Partners -->
-        <section class="w-full bg-[var(--bg-color)] z-10 border-t border-[var(--border-color)]">
-            <div class="swiss-grid-container">
-                <div class="col-span-12 p-6 md:p-8 border-b border-[var(--border-color)] lazy-group lazy-trigger">
-                    <h2 class="font-mono text-xs text-[var(--accent-color)] tracking-widest lazy-fade-up">/// 04.
-                        TRUSTED_PARTNERS</h2>
-                </div>
-
-                <div class="col-span-12 p-8 md:p-12">
-                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 md:gap-12">
-                        <div class="client-logo flex items-center justify-center h-16 lazy-group lazy-trigger">
-                            <span class="font-han-UD text-lg text-center lazy-fade-up">日月光 ASE</span>
-                        </div>
-                        <div class="client-logo flex items-center justify-center h-16 lazy-group lazy-trigger">
-                            <span class="font-han-UD text-lg text-center lazy-fade-up delay-100">國立故宮博物院</span>
-                        </div>
-                        <div class="client-logo flex items-center justify-center h-16 lazy-group lazy-trigger">
-                            <span class="font-han-UD text-lg text-center lazy-fade-up delay-200">衛武營</span>
-                        </div>
-                        <div class="client-logo flex items-center justify-center h-16 lazy-group lazy-trigger">
-                            <span class="font-han-UD text-lg text-center lazy-fade-up delay-300">台灣設計展</span>
-                        </div>
-                        <div class="client-logo flex items-center justify-center h-16 lazy-group lazy-trigger">
-                            <span class="font-han-UD text-lg text-center lazy-fade-up delay-400">新北市政府</span>
-                        </div>
-                        <div class="client-logo flex items-center justify-center h-16 lazy-group lazy-trigger">
-                            <span class="font-mono text-sm text-center lazy-fade-up delay-400">& MORE...</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Manifesto Section -->
         <section class="w-full bg-[var(--bg-color)] z-10 relative border-t border-[var(--border-color)]">
             <div class="swiss-grid-container">
                 <div
                     class="col-span-12 md:col-span-4 border-r border-b md:border-b-0 border-[var(--border-color)] relative flex flex-col lazy-group lazy-trigger diagonal-line">
                     <div class="relative z-10 p-6 md:p-12">
-                        <div class="lazy-mask mb-4">
-                            <span class="text-xs text-[var(--accent-color)] block lazy-text font-mono">/// 05.
-                                MANIFESTO</span>
-                        </div>
-                        <h2
-                            class="text-4xl md:text-5xl font-bold uppercase break-words whitespace-normal lazy-fade-up leading-[0.85]">
-                            Reframing<br />Noise
-                        </h2>
-                        <p class="font-han-UD text-lg mt-4 lazy-fade-up delay-100">重構框架</p>
+                        <div class="lazy-mask mb-4"><span
+                                class="text-xs text-[var(--accent-color)] block lazy-text font-mono">/// 04.
+                                MANIFESTO</span></div>
+                        <h2 class="re-experience-title text-4xl md:text-5xl font-bold uppercase break-words whitespace-normal lazy-fade-up scramble-text"
+                            data-value="重構框架">
+                            Reframing<br />Noise</h2>
                     </div>
                 </div>
 
                 <div class="col-span-12 md:col-span-8 flex flex-col">
-                    <div class="swiss-grid-container">
-                        <div
-                            class="col-span-12 md:col-span-6 p-6 md:p-10 lazy-group lazy-trigger border-b md:border-b-0 md:border-r border-[var(--border-color)]">
-                            <div class="lazy-mask mb-2">
-                                <span class="font-mono text-xs text-[var(--accent-color)] block lazy-text">///
-                                    THE_NOISE</span>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-4 lazy-fade-up">Decode & Extract</h3>
-                            <p class="font-han-UD text-sm mb-2 lazy-fade-up delay-100">解碼 & 萃取</p>
-                            <p
-                                class="text-[var(--secondary-text)] leading-relaxed text-justify lazy-fade-up delay-200 text-sm">
-                                故事的開端，往往是一團團未經整理的雜訊。
-                                我們透過視覺、動態與敘事，
-                                於混亂之中，找出值得被看見的那一部分，讓畫面準確承載核心訊息，並留下感受。
-                            </p>
-                        </div>
+                    <section class="w-full bg-[var(--bg-color)] z-10 border-t border-[var(--border-color)]">
+                        <div class="swiss-grid-container">
 
-                        <div class="col-span-12 md:col-span-6 p-6 md:p-10 lazy-group lazy-trigger">
-                            <div class="lazy-mask mb-2">
-                                <span class="font-mono text-xs text-[var(--accent-color)] block lazy-text">///
-                                    THE_SIGNAL</span>
+                            <div
+                                class="col-span-12 md:col-span-6 p-6 md:p-10   border-[var(--border-color)] lazy-group lazy-trigger">
+                                <div class="lazy-mask mb-2">
+                                    <span class="font-mono text-xs text-[var(--accent-color)] block lazy-text">/// 01.
+                                        THE_NOISE</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 lazy-fade-up scramble-text" data-value="解碼 & 萃取">
+                                    Decode & Extract</h3>
+                                <p
+                                    class="text-[var(--secondary-text)] leading-relaxed text-justify lazy-fade-up delay-100">
+                                    故事的開端，往往是一團團未經整理的雜訊。
+                                    我們透過視覺、動態與敘事，
+                                    於混亂之中，找出值得被看見的那一部分，讓畫面準確承載核心訊息，並留下感受。
+                                </p>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4 lazy-fade-up delay-200">Reconstruct & Resonate</h3>
-                            <p class="font-han-UD text-sm mb-2 lazy-fade-up delay-300">再構建 & 共鳴</p>
-                            <p
-                                class="text-[var(--secondary-text)] leading-relaxed text-justify lazy-fade-up delay-300 text-sm">
-                                從概念釐清到視覺整合，
-                                我們多元的製作經驗，讓每個專案都能找到適合的形式，讓訊息都能夠被準確傳遞。
-                                並在合適的情境中，與觀者產生共鳴。
-                            </p>
-                        </div>
-                    </div>
 
+                            <div
+                                class="col-span-12 md:col-span-6 p-6 md:p-10 lazy-group lazy-trigger border-b border-[var(--border-color)]">
+                                <div class="lazy-mask mb-2">
+                                    <span class="font-mono text-xs text-[var(--accent-color)] block lazy-text">/// 02.
+                                        THE_SIGNAL</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 lazy-fade-up delay-200 scramble-text"
+                                    data-value="再構建 & 共鳴">Reconstruct & Resonate</h3>
+                                <p
+                                    class="text-[var(--secondary-text)] leading-relaxed text-justify lazy-fade-up delay-300">
+                                    從概念釐清到視覺整合，
+                                    我們多元的製作經驗，讓每個專案都能找到適合的形式，讓訊息都能夠被準確傳遞。
+                                    並在合適的情境中，與觀者產生共鳴。<br /> <br /> 若有任何合作想法，歡迎與我們聯繫！ </p>
+                            </div>
+
+                        </div>
+                    </section>
                     <div class="w-full lazy-line lazy-trigger"></div>
 
-                    <div class="grid grid-cols-2 w-full">
-                        <a href="https://www.behance.net/studiononxo" target="_blank"
-                            class="hover-trigger group block border-r border-[var(--border-color)]">
+                    <div class="grid grid-cols-2 md:grid-cols-2 w-full">
+                        <a href="https://www.behance.net/studiononxo"
+                            class="hover-trigger group block border-r border-b md:border-b-0 md:border-r border-[var(--border-color)]">
                             <div
                                 class="p-8 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-100">
                                     <span class="text-2xl opacity-50 block mb-2">Behance</span>
                                     <span
                                         class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
-                                        ↗</span>
+                                        <i class="nx-arrow nx-ur"></i></span>
                                 </span>
                             </div>
                         </a>
-                        <a href="https://www.instagram.com/nonxo.studio/" target="_blank"
-                            class="hover-trigger group block">
+                        <a href="https://www.instagram.com/nonxo.studio/" class="hover-trigger group block">
                             <div
                                 class="p-8 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-200">
                                     <span class="text-2xl opacity-50 block mb-2">Instagram</span>
                                     <span
                                         class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
-                                        ↗</span>
+                                        <i class="nx-arrow nx-ur"></i></span>
                                 </span>
                             </div>
                         </a>
+                    </div>
+
+                    <div class="w-full lazy-line lazy-trigger"></div>
+
+                    <div id="footer-anchor"
+                        class="p-8 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-8 lazy-group lazy-trigger">
+                        <div class="group">
+                            <div class="lazy-mask mb-2">
+                                <div class="font-mono text-xs text-[var(--accent-color)] lazy-text">/// START_PROJECT
+                                </div>
+                            </div>
+                            <a href="mailto:info@nonxo.com" onclick="handleEmailClick(event)"
+                                class="text-2xl md:text-4xl font-bold tracking-tight hover:text-[var(--accent-color)] transition-colors cursor-pointer block lazy-fade-up delay-100"
+                                id="footer-email-link">info@nonxo.com</a>
+                        </div>
+                        <div
+                            class="font-mono text-xs text-[var(--secondary-text)] text-right lazy-fade-up delay-200 self-end">
+                            <div class="mb-1">TAIPEI, TAIWAN</div>
+                            <div>©2026 STUDIO NONXO [TW]</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <div id="footer-anchor"
-            class="border-t border-[var(--border-color)] col-span-12 p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-12 relative overflow-hidden group cursor-pointer"
-            onclick="handleEmailClick(event)">
-
-            <div
-                class="absolute inset-0 bg-[var(--text-color)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]">
-            </div>
-
-            <div class="relative z-10 transition-colors duration-500 group-hover:text-[var(--bg-color)]">
-                <div class="font-mono text-[10px] text-[var(--accent-color)] mb-8 tracking-widest uppercase">///
-                    START_PROJECT</div>
-                <div class="mb-4">
-                    <h2 id="footer-email-link"
-                        class="font-brico font-bold text-[clamp(3.5rem,14vw,18rem)] leading-[0.75] tracking-tighter break-all -ml-[0.05em]">
-                        info@<br />nonxo.studio
-                    </h2>
-                </div>
-            </div>
-
-            <div
-                class="relative z-10 font-mono text-xs md:text-sm text-[var(--secondary-text)] text-left md:text-right shrink-0 group-hover:text-[var(--bg-color)] opacity-60">
-                <div class="mb-1 uppercase tracking-widest">TAIPEI, TAIWAN</div>
-                <div class="uppercase tracking-widest">©2026 STUDIO NONXO [TW]</div>
-            </div>
-        </div>
     </main>
 
     <script>
-        // --- 1. Init Lenis ---
+        // --- 0. Initialize Lenis (Scroll) ---
         const lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: 'vertical',
-            smooth: true,
-            touchMultiplier: 2,
+            direction: 'vertical', smooth: true, mouseMultiplier: 1,
+            smoothTouch: false, touchMultiplier: 2,
         });
+
+        // --- 1. Utility Functions ---
+        function generateNoise(isLight = false) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 200; canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            const idata = ctx.createImageData(canvas.width, canvas.height);
+            const buffer32 = new Uint32Array(idata.data.buffer);
+            const pixelColor = isLight ? 0xffffffff : 0xff000000;
+            for (let i = 0; i < buffer32.length; i++) {
+                if (Math.random() < 0.5) buffer32[i] = pixelColor;
+            }
+            ctx.putImageData(idata, 0, 0);
+            return canvas.toDataURL();
+        }
+
+        // --- 2. Text Scramble Class (From Index) ---
+        class TextScramble {
+            constructor(el) {
+                this.el = el;
+                this.chars = '!<>-_\\/[]{}—=+*^?#________';
+                this.update = this.update.bind(this);
+            }
+            setText(newText) {
+                const oldText = this.el.innerText;
+                const length = Math.max(oldText.length, newText.length);
+                const promise = new Promise((resolve) => this.resolve = resolve);
+                this.queue = [];
+                for (let i = 0; i < length; i++) {
+                    const from = oldText[i] || '';
+                    const to = newText[i] || '';
+                    const start = Math.floor(Math.random() * 5);
+                    const end = start + Math.floor(Math.random() * 40);
+                    this.queue.push({ from, to, start, end });
+                }
+                cancelAnimationFrame(this.frameRequest);
+                this.frame = 0;
+                this.update();
+                return promise;
+            }
+            update() {
+                let output = '';
+                let complete = 0;
+                for (let i = 0, n = this.queue.length; i < n; i++) {
+                    let { from, to, start, end, char } = this.queue[i];
+                    if (this.frame >= end) {
+                        complete++;
+                        output += to;
+                    } else if (this.frame >= start) {
+                        if (!char || Math.random() < 0.28) {
+                            char = this.chars[Math.floor(Math.random() * this.chars.length)];
+                            this.queue[i].char = char;
+                        }
+                        output += `<span class="opacity-50">${char}</span>`;
+                    } else {
+                        output += from;
+                    }
+                }
+                this.el.innerHTML = output;
+                if (complete === this.queue.length) {
+                    this.resolve();
+                } else {
+                    this.frameRequest = requestAnimationFrame(this.update);
+                    this.frame++;
+                }
+            }
+        }
+
+        // --- 3. Animation Loop & Mouse Logic (Ported from Index) ---
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let currentMouseX = window.innerWidth / 2, currentMouseY = window.innerHeight / 2;
+        let dotX = window.innerWidth / 2, dotY = window.innerHeight / 2;
+        let scrollY = 0, currentScrollY = 0;
+        const isMobile = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+        // Cache DOM
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+        const noiseLayer = document.getElementById('noise-layer');
 
         function render(time) {
             lenis.raf(time);
+
+            currentScrollY += (scrollY - currentScrollY) * 0.1;
+
+            // Mouse Smoothing Physics (Same as Index)
+            if (!isMobile) {
+                currentMouseX += (mouseX - currentMouseX) * 0.075;   // 外圈：約 0.5s 跟上
+                currentMouseY += (mouseY - currentMouseY) * 0.075;
+                dotX += (mouseX - dotX) * 0.275;                     // 綠點：約 0.12s 跟上
+                dotY += (mouseY - dotY) * 0.275;
+
+                // Parallax Noise Layer
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                const offsetX = currentMouseX - centerX;
+                const offsetY = currentMouseY - centerY;
+
+                if (noiseLayer) {
+                    noiseLayer.style.transform = `translate3d(${offsetX * -0.05}px, ${offsetY * -0.05}px, 0)`;
+                }
+
+                // Cursor Update
+                if (cursor && cursorDot) {
+                    cursor.style.transform = `translate3d(${currentMouseX}px, ${currentMouseY}px, 0) translate3d(-50%, -50%, 0)`;
+                    cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate3d(-50%, -50%, 0)`;
+                }
+            }
             requestAnimationFrame(render);
         }
-        requestAnimationFrame(render);
 
-        // --- 2. Lazy Load Observer ---
-        const lazyObserver = new IntersectionObserver((entries) => {
+        // --- 4. Observers & Event Listeners ---
+        const lazyObserver = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('in-view');
+                    obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        }, { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
 
-        document.querySelectorAll('.lazy-group, .lazy-trigger, .lazy-line').forEach(el => lazyObserver.observe(el));
+        document.querySelectorAll('.lazy-group, .lazy-trigger, .diagonal-line').forEach(el => lazyObserver.observe(el));
 
-        // --- 3. Cursor Logic ---
-        const cursor = document.getElementById('cursor');
-        const cursorDot = document.getElementById('cursor-dot');
-        let mouseX = 0, mouseY = 0;
-        let currentMouseX = 0, currentMouseY = 0;
+        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+        window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
 
-        function animateCursor() {
-            currentMouseX += (mouseX - currentMouseX) * 0.1;
-            currentMouseY += (mouseY - currentMouseY) * 0.1;
-
-            if (cursor) {
-                cursor.style.transform = `translate(${currentMouseX}px, ${currentMouseY}px) translate(-50%, -50%)`;
-            }
-            if (cursorDot) {
-                cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-            }
-            requestAnimationFrame(animateCursor);
+        // Footer Interactions
+        function handleEmailClick(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText("info@nonxo.com").then(() => {
+                const link = document.getElementById('footer-email-link');
+                link.innerText = "Copied!"; setTimeout(() => { link.innerText = "info@nonxo.com"; }, 2000);
+            });
         }
-        animateCursor();
+        function scrollToContact(e) { if (e) e.preventDefault(); lenis.scrollTo('#footer-anchor'); }
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
+        // Theme Toggle
+        // 全站固定炭灰深色（已移除深淺切換）
 
-        document.querySelectorAll('.hover-trigger, a, button').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.classList.add('active');
-                cursorDot.style.opacity = '0';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.classList.remove('active');
-                cursorDot.style.opacity = '1';
-            });
-        });
-
-        // --- 4. Magnetic Buttons ---
+        // Magnetic Buttons
         class Magnetic {
             constructor(el) { this.el = el; this.bind(); }
             bind() {
@@ -949,137 +877,75 @@
         }
         document.querySelectorAll('.magnetic-btn').forEach(el => new Magnetic(el));
 
-        // --- 5. Noise Generation ---
-        function generateNoise(isLight = false) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 200; canvas.height = 200;
-            const ctx = canvas.getContext('2d');
-            const idata = ctx.createImageData(canvas.width, canvas.height);
-            const buffer32 = new Uint32Array(idata.data.buffer);
-            const pixelColor = isLight ? 0xffffffff : 0xff000000;
-            for (let i = 0; i < buffer32.length; i++) {
-                if (Math.random() < 0.5) buffer32[i] = pixelColor;
-            }
-            ctx.putImageData(idata, 0, 0);
-            return canvas.toDataURL();
-        }
-        document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
-
-        // --- 6. Theme Toggle ---
-        const toggleBtn = document.getElementById('system-toggle');
-        toggleBtn.addEventListener('click', () => {
-            const body = document.body;
-            const isDark = body.getAttribute('data-theme') === 'dark';
-            if (isDark) {
-                body.removeAttribute('data-theme');
-                toggleBtn.innerText = 'SYSTEM: ONLINE';
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
-            } else {
-                body.setAttribute('data-theme', 'dark');
-                toggleBtn.innerText = 'SYSTEM: OFFLINE';
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
-            }
+        // Hover Effects (Cursor Scale)
+        document.querySelectorAll('.hover-trigger, a').forEach(el => {
+            el.addEventListener('mouseenter', () => { if (cursor) cursor.classList.add('active'); if (cursorDot) cursorDot.style.opacity = '0'; });
+            el.addEventListener('mouseleave', () => { if (cursor) cursor.classList.remove('active'); if (cursorDot) cursorDot.style.opacity = '1'; });
         });
 
-        // --- 7. Loader ---
-        function hideLoader() {
-            document.getElementById('loader').classList.add('hidden');
-        }
-        window.addEventListener('load', hideLoader);
-        setTimeout(hideLoader, 1200);
+        // --- 5. Initialization ---
+        window.addEventListener('load', () => {
+            // Loader Out
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 500);
 
-        // --- 8. Particle Canvas ---
-        const canvas = document.getElementById('particleCanvas');
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const particleCount = 60;
+            // Init Noise
+            document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
 
-            function resizeCanvas() {
-                const container = canvas.parentElement;
-                canvas.width = container.offsetWidth;
-                canvas.height = container.offsetHeight;
-            }
+            // Init Text Scramble for "Core Capabilities"
+            // 我們監聽父層 (.service-row) 的 hover，來觸發子層 (.scramble-text) 的特效
 
-            function createParticle(x, y) {
-                return {
-                    x: x || Math.random() * canvas.width,
-                    y: y || Math.random() * canvas.height,
-                    radius: Math.random() * 20 + 10,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5,
-                    life: 1
-                };
-            }
+            // Init Text Scramble for "Core Capabilities"
+            document.querySelectorAll('.service-row').forEach(row => {
+                const textEl = row.querySelector('.scramble-text');
+                if (textEl) {
+                    const fx = new TextScramble(textEl);
 
-            function initParticles() {
-                particles = [];
-                for (let i = 0; i < particleCount; i++) {
-                    particles.push(createParticle());
-                }
-            }
+                    // 1. 儲存原始文字 (例如: "Branding")
+                    const originalText = textEl.innerText;
 
-            function drawParticles() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    // 2. 設定目標文字 (如果有 data-value 就用，沒有就用原文字，這樣即使文字一樣也會有亂碼過場)
+                    const targetText = textEl.getAttribute('data-value') || originalText;
 
-                const isDark = document.body.getAttribute('data-theme') === 'dark';
-                const fillColor = isDark ? 'rgba(204, 255, 0, 0.15)' : 'rgba(255, 51, 0, 0.08)';
+                    row.addEventListener('mouseenter', () => {
+                        // 滑鼠進入：變換成目標文字 (產生亂碼特效)
+                        fx.setText(targetText);
+                    });
 
-                particles.forEach(p => {
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = fillColor;
-                    ctx.fill();
-
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                });
-
-                requestAnimationFrame(drawParticles);
-            }
-
-            canvas.addEventListener('mousemove', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                if (Math.random() > 0.7) {
-                    particles.push(createParticle(x, y));
-                    if (particles.length > 100) particles.shift();
+                    row.addEventListener('mouseleave', () => {
+                        // [修改處] 滑鼠離開：變回原始文字 (再次產生亂碼特效並歸位)
+                        fx.setText(originalText);
+                    });
                 }
             });
 
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-            initParticles();
-            drawParticles();
-        }
-
-        // --- 9. Utilities ---
-        function scrollToContact(e) {
-            if (e) e.preventDefault();
-            lenis.scrollTo('#footer-anchor');
-        }
-
-        function handleEmailClick(e) {
-            e.preventDefault();
-            const link = document.getElementById('footer-email-link');
-            if (link.classList.contains('is-copying')) return;
-
-            navigator.clipboard.writeText("info@nonxo.studio").then(() => {
-                link.classList.add('is-copying');
-                link.innerHTML = "Email<br/>Copied!";
-
-                setTimeout(() => {
-                    link.innerHTML = "info@<br/>nonxo.studio";
-                    link.classList.remove('is-copying');
-                }, 2000);
+            // Footer Manifesto Scramble (The "[          ]" link)
+            document.querySelectorAll('.scramble-text').forEach(el => {
+                // 如果不是在 service-row 裡面的（例如 footer 的連結），單獨處理
+                if (!el.closest('.service-row')) {
+                    const fx = new TextScramble(el);
+                    const originalText = el.innerText;
+                    let isHovering = false;
+                    el.addEventListener('mouseenter', () => {
+                        if (isHovering) return; isHovering = true;
+                        fx.setText(el.dataset.value || originalText);
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        isHovering = false;
+                        fx.setText(originalText);
+                    });
+                }
             });
-        }
+
+            // Start Loop
+            requestAnimationFrame(render);
+        });
+
     </script>
+
+    <script src="./js/s-noise.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,43 @@
+/* 全站箭頭：Adobe Fonts「Brisbane」Medium 字體裡的箭頭字元（HC 指定）
+   字體由各頁 <head> 的 Adobe Fonts 專案 ubt0avx 載入；專案的 Language support 必須是 All Characters，否則箭頭字元會被裁掉
+   顏色跟文字走（currentColor）
+   用法：<i class="nx-arrow"></i>（向右）
+   方向：nx-d 向下、nx-u 向上、nx-l 向左、nx-ur 右上、nx-dr 右下 */
+.nx-arrow {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.12em;
+    font-style: normal;
+    speak: never;
+}
+/* Brisbane 的箭頭本身只有約 0.6em 寬；原本放大 1.5 倍填滿 1em 方框，HC 要小一點，改成 1.125 倍（75%），方框大小不變、筆畫置中 */
+.nx-arrow::before {
+    content: "\2192";                              /* → */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-family: "brisbane", sans-serif;
+    font-weight: 500;
+    font-size: 1.125em;                            /* HC：原本 1.5em，縮小到 75% */
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    --dy: -0.035em;
+    transform: translate(-50%, -50%) translateY(var(--dy));
+}
+.nx-arrow.nx-d::before { content: "\2193"; --dy: -0.045em; }   /* ↓ */
+.nx-arrow.nx-u::before { content: "\2191"; --dy: -0.025em; }   /* ↑ */
+.nx-arrow.nx-l::before { content: "\2190"; }                   /* ← */
+.nx-arrow.nx-ur::before { content: "\2197"; --dy: 0.05em; }    /* ↗ */
+.nx-arrow.nx-dr::before { content: "\2198"; --dy: -0.12em; }   /* ↘ */
+
+/* 字體還在載入時先不顯示，避免先閃一下系統內建的箭頭 */
+.wf-loading .nx-arrow::before { visibility: hidden; }
+
+/* 宣言「於混亂之中」前面的箭頭稍微小一點，不要撞到文字 */
+.arrow-left > .nx-arrow {
+    font-size: 0.75em;
+}

@@ -1,29 +1,42 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUDIO NONXO | Digital Experience</title>
+    <title>nonxo studio | Design Without Noise</title>
+    <meta name="description" content="Studio NONXO 是位於台北的動態設計與藝術指導工作室，專注於動畫、投影光雕、品牌影像與視覺敘事。於混亂之中，找出值得被看見的那一部分。">
+    <link rel="icon" type="image/svg+xml" href="./img/nonxo-logosymbol.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="STUDIO NONXO">
+    <meta property="og:title" content="nonxo studio | Design Without Noise">
+    <meta property="og:description" content="設計，只留該留的。台北動態設計與藝術指導工作室，專注於動畫、投影光雕、品牌影像與視覺敘事。">
+    <meta property="og:url" content="https://nonxo.studio/">
+    <meta property="og:image" content="https://nonxo.studio/img/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Tailwind 預先編譯好的 CSS（取代瀏覽器端即時編譯的 cdn.tailwindcss.com）。改了 class 要重新產生，見 css/README-tailwind.md -->
+    <link rel="stylesheet" href="./css/tailwind-index.css?v=4">
+    <!-- Adobe Fonts：Brisbane（只用它的箭頭字元，見 css/nx-arrow.css） -->
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'ubt0avx',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
         rel="stylesheet">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+    <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
     <style>
         /* =========================================
            1. CORE VARIABLES & THEME
@@ -46,13 +59,13 @@
         }
 
         [data-theme="dark"] {
-            /* DARK MODE */
-            --bg-color: #080808;
-            --hi-bg-color: #e8e8e8;
-            --text-color: #e8e8e8;
+            /* DARK MODE：炭灰（原本 #080808 太暗沉） */
+            --bg-color: #17171a;
+            --hi-bg-color: #ececea;
+            --text-color: #ececea;
             --accent-color: #CCFF00;
-            --border-color: rgba(255, 255, 255, 0.15);
-            --secondary-text: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --secondary-text: #9a9ca3;
             --logo-filter: invert(1);
         }
 
@@ -76,7 +89,6 @@
         .lenis.lenis-smooth [data-lenis-prevent] {
             overscroll-behavior: contain;
         }
-
 
         /* Base Body */
         body {
@@ -107,11 +119,6 @@
             letter-spacing: 0.05em;
         }
 
-        .font-space {
-            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
-            letter-spacing: 0.05em;
-        }
-
         .font-brico {
             font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif;
         }
@@ -120,23 +127,6 @@
             display: grid;
             grid-template-columns: repeat(12, 1fr);
             width: 100%;
-        }
-
-        /* Borders & Utilities */
-        .strict-border-b {
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .strict-border-r {
-            border-right: 1px solid var(--border-color);
-        }
-
-        .cursor-crosshair {
-            cursor: crosshair !important;
-        }
-
-        .rounded-4xl {
-            border-radius: 2rem;
         }
 
         .hover-trigger {
@@ -177,9 +167,20 @@
             pointer-events: none;
             z-index: 9999;
             transform: translate(-50%, -50%);
-            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.25s;
             mix-blend-mode: difference;
             will-change: transform;
+        }
+
+        /* 桌機隱藏系統游標，只用自訂的綠點＋外圈（帶延遲，HC：鼠標本身也要慢一點） */
+        @media (hover: hover) and (pointer: fine) {
+            html, html * {
+                cursor: none !important;
+            }
+        }
+
+        #cursor.ring-off {
+            opacity: 0;
         }
 
         #cursor.active {
@@ -205,62 +206,20 @@
 
         /* Header & Logo */
         .glass-header {
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             background: rgba(235, 235, 235, 0.6);
             border-bottom: 1px solid var(--border-color);
+            border-radius: 0;
         }
 
         [data-theme="dark"] .glass-header {
-            background: rgba(8, 8, 8, 0.75);
+            background: rgba(23, 23, 26, 0.72);
         }
 
         .logo-adaptive {
             filter: var(--logo-filter);
             transition: filter 0.6s;
-        }
-
-        .hero-bg-logo {
-            position: relative;
-            opacity: 0.03;
-            filter: var(--logo-filter);
-            transition: filter 0.6s;
-        }
-
-        /* Preview Window */
-        #row-preview-container {
-            position: fixed;
-            width: 360px;
-            height: 200px;
-            z-index: 60;
-            pointer-events: none;
-            opacity: 0;
-            transform-origin: center center;
-            transition: opacity 0.3s var(--ease-out-expo);
-            overflow: hidden;
-            background: #000;
-            will-change: transform, opacity;
-        }
-
-        #row-preview-container.active {
-            opacity: 1;
-        }
-
-        #row-preview-container img,
-        #row-preview-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-
-        .preview-media {
-            display: none;
-        }
-
-        .preview-media.show {
-            display: block;
         }
 
         /* =========================================
@@ -310,31 +269,6 @@
             transform: translateY(0);
         }
 
-        /* Image/Card Hover Effects */
-        .lazy-img-wrapper {
-            overflow: hidden;
-            background-color: var(--bg-color);
-            transition: transform 0.6s var(--ease-out-expo);
-        }
-
-        .lazy-img {
-            transform: scale(1.15);
-            opacity: 0;
-            transition: transform 1.8s var(--ease-out-expo), opacity 1s ease, filter 0.6s ease;
-            will-change: transform, filter;
-        }
-
-        .in-view .lazy-img {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        .lazy-img-wrapper:hover .lazy-img,
-        .group:hover .lazy-img {
-            filter: grayscale(0%);
-            transform: scale(1.05);
-        }
-
         /* Text Scramble & Hero */
         .hero-title-line {
             opacity: 0;
@@ -371,10 +305,6 @@
 
         .delay-300 {
             transition-delay: 0.3s;
-        }
-
-        .delay-400 {
-            transition-delay: 0.4s;
         }
 
         /* Spinner */
@@ -509,8 +439,9 @@
             transition: width 0.3s, height 0.3s;
         }
 
+        /* 圈圈聚在中心時露出的那圈：跟文字同色（白），hue-rotate 對白色無效，所以不會變色 */
         .blob-solid {
-            background-color: #00d9ff;
+            background-color: var(--text-color);
             opacity: 1;
             z-index: 10;
             mix-blend-mode: normal;
@@ -576,7 +507,6 @@
             border-radius: 35%;
             border: 1px solid var(--border-color);
             opacity: 1;
-            will-change: transform, background, opacity;
             pointer-events: none;
             transition: background-color 0.6s var(--ease-out-expo), color 0.6s var(--ease-out-expo);
         }
@@ -584,122 +514,6 @@
         [data-theme="dark"] .bg-bubble {
             background: var(--bg-color);
             opacity: 0.2;
-        }
-
-        /* =========================================
-           5. SECTION SPECIFIC LAYOUTS
-           ========================================= */
-
-        /* Floating Works */
-        .floating-works-container {
-            position: relative;
-            height: 300vh;
-            width: 100%;
-            margin-top: 10vh;
-        }
-
-        .work-float-item {
-            opacity: 0;
-            pointer-events: none;
-            overflow: hidden;
-            border-radius: 10px;
-
-            /* 套用超圓角 */
-            clip-path: url(#squircle);
-            background: #000;
-            will-change: transform, opacity;
-            transition: filter 0.8s var(--ease-out-expo);
-        }
-
-        .work-float-item video,
-        .work-float-item img {
-            filter: grayscale(100%);
-            transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 2s var(--ease-out-expo);
-            transform: scale(1.01);
-
-            box-shadow: 0 0 50px var(--accent-color);
-        }
-
-        .work-float-item.hovering {
-            box-shadow: 0 0 25px rgb(from var(--text-color) r g b / 0.2);
-        }
-
-        .work-float-item.hovering video,
-        .work-float-item.hovering img {
-            filter: grayscale(0%);
-            transform: scale(1.3);
-        }
-
-        .work-float-item.zoom-special img,
-        .work-float-item.zoom-special video {
-            transform: scale(1.17) !important;
-            /* 預設 1.5 */
-        }
-
-        .work-float-item.zoom-special.hovering img,
-        .work-float-item.zoom-special.hovering video {
-            transform: scale(1.5) !important;
-            /* 滑入變成 1.7 */
-        }
-
-
-        /* Project Info Overlay */
-        #project-info-overlay {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            pointer-events: none;
-            z-index: 500;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        #info-client {
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            color: var(--accent-color);
-            /* 確保有顏色 */
-            margin-bottom: 0;
-            text-transform: uppercase;
-            font-weight: 700;
-            min-height: 1rem;
-            /* 確保就算沒文字也有高度，避免版面跳動 */
-        }
-
-        #info-name {
-            display: block;
-            max-width: 80vw;
-            white-space: pre-line;
-            font-size: clamp(2.5rem, 7vw, 5.5rem);
-            line-height: 1;
-            margin-bottom: .5rem;
-        }
-
-        /* Diagonal Line Reveal */
-        .diagonal-line {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .diagonal-line::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--border-color) 50%, transparent calc(50% + .5px));
-            pointer-events: none;
-            z-index: 0;
-            clip-path: inset(0 100% 0 0);
-            transition: clip-path 1.5s var(--ease-out-expo);
-        }
-
-        .in-view.diagonal-line::before,
-        .in-view .diagonal-line::before {
-            clip-path: inset(0 0 0 0);
         }
 
         /* Sweep Links */
@@ -738,6 +552,58 @@
             transition: all 0.6s var(--ease-out-expo);
         }
 
+        /* Behance / Instagram：hover 白底上保持黑字，確保高對比可讀 */
+        .social-cta {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .group:hover .social-cta {
+            color: #111;
+        }
+
+        /* Manifesto 區塊：進場自動解碼顯示核心金句，hover/focus 時觸發箭頭與位移回饋 */
+        /* 手機版理念句：整句一行不換行，字級依螢幕寬度縮放（HC） */
+        .manifesto-key-m {
+            white-space: nowrap;
+            font-size: min(1em, calc((100vw - 3.5rem) / 18.4));
+        }
+
+        #manifesto-block {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* 金句底色：平常白色（跟文字同色），hover 才變萊姆綠（HC） */
+        #manifesto-block .sweep-link {
+            background-color: var(--text-color);
+            border-radius: 0;
+            transition: background-color 0.4s var(--ease-out-expo), transform 0.6s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+        }
+
+        #manifesto-block .sweep-link .scramble-text,
+        #manifesto-block .sweep-link .manifesto-key-m {
+            color: #111 !important;
+        }
+
+        @media (min-width: 768px) {
+            #manifesto-block:hover .sweep-link,
+            #manifesto-block:focus-visible .sweep-link {
+                transform: translateX(40px);
+                background-color: var(--accent-color);
+            }
+            #manifesto-block:hover .sweep-link .scramble-text,
+            #manifesto-block:focus-visible .sweep-link .scramble-text {
+                color: #111 !important;
+            }
+            #manifesto-block:hover .sweep-link .arrow-left,
+            #manifesto-block:focus-visible .sweep-link .arrow-left {
+                opacity: 1;
+                left: -30px;
+            }
+            #manifesto-block .sweep-link::before {
+                display: none;
+            }
+        }
+
         .sweep-link:hover {
             transform: translateX(40px);
             color: var(--bg-color) !important;
@@ -756,74 +622,10 @@
             line-height: 0.85;
         }
 
-        /* =========================================
-           6. MEDIA QUERIES
-           ========================================= */
-
-        /* Desktop Positioning */
-        @media (min-width: 769px) {
-            .work-float-item {
-                position: absolute;
-            }
-
-            .float-1 {
-                width: 400px;
-                height: 260px;
-                top: 5%;
-                left: 5%;
-                z-index: 10;
-            }
-
-            .float-2 {
-                width: 350px;
-                height: 500px;
-                top: 15%;
-                right: 5%;
-                z-index: 5;
-            }
-
-            .float-3 {
-                width: 650px;
-                height: 450px;
-                top: 35%;
-                left: 15%;
-                z-index: 20;
-            }
-
-            .float-4 {
-                width: 320px;
-                height: 320px;
-                top: 60%;
-                right: 0%;
-                z-index: 15;
-            }
-
-            .float-5 {
-                width: 450px;
-                height: 240px;
-                top: 85%;
-                left: 0%;
-                z-index: 12;
-            }
-
-            .project-wave-item:hover {
-                padding-left: 0;
-            }
-        }
-
         /* Mobile Adjustments */
         /* --- 手機版：圓圈堆疊與文字顯示優化 --- */
         /* --- 手機版：雜誌風有機排版 --- */
         @media (max-width: 768px) {
-            .floating-works-container {
-                height: auto;
-                display: flex;
-                flex-direction: column;
-                gap: 60px;
-                /* 拉開間距，讓每個作品有呼吸空間 */
-                padding: 40px 20px;
-                overflow: visible;
-            }
 
             /* 作品看板手機版優化 (Works Dashboard) */
             #works-dashboard .col-span-12:first-child {
@@ -840,8 +642,8 @@
             .project-info {
                 position: absolute !important;
                 inset: 0 !important;
-                padding: 1.5rem 1.5rem !important;
-                /* 減少上方襯距 */
+                padding: 1.5rem 2rem !important;
+                /* 左右與上方 FEATURED CASE 列對齊 */
                 justify-content: flex-start !important;
                 /* 從上方開始排列，避免中間擠壓 */
                 height: 100% !important;
@@ -857,28 +659,21 @@
                 letter-spacing: -0.02em !important;
             }
 
-            .project-info h3 {
+            .project-info :is(.pi-client, .pi-zh, .pi-desc-title) {
                 font-size: 0.85rem !important;
                 margin-bottom: 0.15rem !important;
                 /* 縮小間距 */
                 line-height: 1.2 !important;
             }
 
-            .project-info .font-han-UD.text-2xl {
-                font-size: 1.2rem !important;
-                margin-bottom: 1.2rem !important;
-                /* 縮小間距，讓下方描述文字往上提 */
-                line-height: 1.1 !important;
-                letter-spacing: 0.15em !important;
-            }
-
             .info-details {
                 padding-left: 1rem !important;
                 width: 100% !important;
                 margin-bottom: 0 !important;
+                margin-top: 0.75rem !important;
             }
 
-            .info-details h3 {
+            .info-details .pi-desc-title {
                 font-size: 1.1rem !important;
                 margin-bottom: 0.6rem !important;
                 line-height: 1.4 !important;
@@ -907,6 +702,7 @@
                 display: flex !important;
                 pointer-events: none;
                 /* 防止遮擋 info */
+                padding-left: 0 !important;
             }
 
             .project-credits>div {
@@ -923,149 +719,9 @@
                 pointer-events: auto;
             }
 
-            .work-float-item {
-                border-radius: 0 !important;
-                clip-path: url(#squircle);
-                /* 對應上面的 id */
-                box-shadow: none !important;
-                filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25));
-                /* 建議陰影 */
-            }
-
-            /* 確保影像填滿且有遮罩效果讓文字更清楚 */
-            .work-float-item video,
-            .work-float-item img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                border-radius: 0 !important;
-                /* 圓角由父層控制 */
-                filter: brightness(0.85);
-                /* 稍微壓暗影像，讓白字更凸顯 */
-            }
-
-            /* --- 定義隨機感佈局 (透過 nth-child 模擬) --- */
-
-            /* 1. 第一個：寬版大器 (靠左) */
-            .float-1 {
-                width: 95% !important;
-                aspect-ratio: 16/10;
-                /* 寬螢幕比例 */
-                border-radius: 60px !important;
-                align-self: flex-start;
-            }
-
-            /* 2. 第二個：瘦長優雅 (靠右) */
-            .float-2 {
-                width: 75% !important;
-                aspect-ratio: 9/14;
-                /* 直立海報比例 */
-                border-radius: 100px !important;
-                /* 更圓潤 */
-                align-self: flex-end;
-                margin-top: -40px;
-                /* 稍微往上疊 */
-            }
-
-            /* 3. 第三個：巨型方圓 (置中) */
-            .float-3 {
-                width: 100% !important;
-                aspect-ratio: 1/1;
-                /* 正方形 */
-                border-radius: 40px !important;
-                align-self: center;
-            }
-
-            /* 4. 第四個：小巧精緻 (靠左偏中) */
-            .float-4 {
-                width: 70% !important;
-                aspect-ratio: 4/5;
-                border-radius: 120px 120px 0 120px !important;
-                /* 特殊不規則圓角 */
-                align-self: flex-start;
-                margin-left: 10%;
-            }
-
-            /* 5. 第五個：超寬膠囊 (靠右) */
-            .float-5 {
-                width: 90% !important;
-                aspect-ratio: 16/9;
-                border-radius: 100px !important;
-                align-self: flex-end;
-            }
-
-            /* --- 文字標籤樣式 (疊加在泡泡上) --- */
-            .mobile-project-label {
-                display: flex !important;
-                flex-direction: column;
-                justify-content: flex-end;
-                /* 文字沉在底部 */
-                position: absolute;
-                inset: 0;
-                /* 撐滿整個泡泡 */
-                padding: 24px;
-                z-index: 10;
-                color: #fff;
-                /* 強制白字 */
-                background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
-                /* 底部漸層確保可讀性 */
-            }
-
-            .mobile-project-label h3 {
-                font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif;
-                font-size: 2rem;
-                line-height: 0.9;
-                font-weight: 700;
-                margin-bottom: 8px;
-                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-            }
-
-            .mobile-project-label .meta {
-                font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
-                font-size: 10px;
-                letter-spacing: 1px;
-                opacity: 0.8;
-                margin-bottom: 12px;
-                text-transform: uppercase;
-                color: var(--accent-color);
-                /* 強調色 */
-            }
-
-            .mobile-project-label .desc {
-                font-size: 13px;
-                line-height: 1.4;
-                opacity: 0.9;
-                font-weight: 300;
-                max-width: 90%;
-                display: -webkit-box;
-                -webkit-line-clamp: 4;
-                /* 最多顯示3行 */
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-
-
-
-            /* 預設隱藏手機標籤 */
-            .mobile-project-label {
-                display: none;
-            }
-
-            #hero-bg-logo,
-            .hero-bg-logo {
-                filter: var(--logo-filter) invert(1) !important;
-                opacity: 0.05 !important;
-            }
-
-            [data-theme="dark"] #hero-bg-logo {
-                filter: invert(0) !important;
-                opacity: 0.05 !important;
-            }
-
             /* No cursor on touch */
             #cursor,
-            #cursor-dot,
-            #row-preview-container {
+        #cursor-dot {
                 display: none !important;
             }
 
@@ -1076,21 +732,26 @@
             .sweep-link {
                 background-color: transparent !important;
             }
+            #manifesto-block .sweep-link {
+                background-color: var(--accent-color) !important;
+                color: #111 !important;
+                padding: 0.12em 0.45em;
+            }
         }
 
         /* --- Tablet & iPad Mini Optimization (768px - 1024px) --- */
-        @media (min-width: 768px) and (max-width: 1024px) {
+        @media (min-width: 769px) and (max-width: 1024px) {
 
             /* 1. 強制網格為 6:6 分割，避免圖片與文字擠壓 */
             #works-dashboard .col-span-12.md\:col-span-7 {
                 grid-column: span 6 / span 6 !important;
-                height: 100vh !important;
+                height: 100% !important;
             }
 
             #works-dashboard .col-span-12.md\:col-span-5 {
                 grid-column: span 6 / span 6 !important;
                 border-left: 1px solid var(--border-color);
-                height: 100vh !important;
+                height: 100% !important;
             }
 
             /* 2. 修正內距，防止文字撞到邊界 */
@@ -1100,17 +761,15 @@
                 /* 從上方排版，避免垂直置中造成的重疊 */
             }
 
+            .project-info .pi-client {
+                font-size: 0.95rem !important;
+            }
+
             /* 3. 縮小標題字級，這是目前截圖中崩壞的主因 */
             .project-info h2 {
                 font-size: clamp(2.5rem, 6vw, 4rem) !important;
                 line-height: 1.1 !important;
                 margin-bottom: 1rem !important;
-            }
-
-            .project-info h3.font-han-UD.text-2xl {
-                font-size: 1.4rem !important;
-                margin-bottom: 2rem !important;
-                letter-spacing: 0.15em !important;
             }
 
             /* 4. 調整描述文字寬度 */
@@ -1125,6 +784,11 @@
                 grid-template-columns: repeat(2, 1fr) !important;
                 /* 改為兩欄排版 */
                 display: grid !important;
+                padding-left: 0 !important;
+            }
+
+            .project-credits>div:first-child {
+                padding-left: 2rem !important;
             }
 
             .project-credits>div:nth-child(3),
@@ -1141,12 +805,33 @@
             }
         }
 
+        /* 精選區文字：上下留白（桌機）。標題固定從同一高度開始，內文緊接在標題下方 */
+        @media (min-width: 769px) {
+            /* 標題＋內文整塊垂直置中，中心對齊左側圖片（--pi-shift 由 JS 依圖片位置計算） */
+            #project-info-container .project-info {
+                justify-content: center;
+                padding-top: calc(4vh + var(--pi-shift, 0px));
+                padding-bottom: calc(4vh - var(--pi-shift, 0px));
+            }
+        }
+        /* 螢幕較矮時（例如 1440×900），內文最多 4 行，確保下方仍有留白 */
+        @media (min-width: 769px) and (max-height: 950px) {
+            #project-info-container .project-info { padding-top: calc(3vh + var(--pi-shift, 0px)); padding-bottom: calc(3vh - var(--pi-shift, 0px)); }
+            .info-details p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+        }
+        /* 更矮（例如 1280×720）：留白再縮、內文 3 行 */
+        @media (min-width: 769px) and (max-height: 800px) {
+            #project-info-container .project-info { padding-top: calc(2vh + var(--pi-shift, 0px)); padding-bottom: calc(2vh - var(--pi-shift, 0px)); }
+            .project-info h2 { margin-bottom: 1rem !important; font-size: clamp(2.2rem, 4vw, 5rem) !important; }
+            .info-details .pi-desc-title { margin-bottom: 1rem !important; }
+            .info-details p { -webkit-line-clamp: 3; }
+        }
+
         /* 4K / Ultra-Wide Fixes */
         @media (min-width: 2000px) {
 
             .swiss-grid-container,
-            #works-section,
-            section.h-screen .flex.justify-between {
+        section.h-screen .flex.justify-between {
                 max-width: 1800px;
                 margin: 0 auto;
             }
@@ -1162,51 +847,53 @@
                 left: 0 !important;
                 right: 0 !important;
                 margin: 0 auto !important;
-                border-radius: 0 0 20px 20px;
-                border-left: 1px solid var(--border-color);
-                border-right: 1px solid var(--border-color);
+                border-radius: 0;
             }
 
             #hero-title-container h1 {
                 font-size: 16rem !important;
             }
 
-            #hero-canvas {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                z-index: -1;
-                /* 強制放到最底層，低於所有文字 */
-                pointer-events: none;
-                /* 確保滑鼠可以穿透它，點擊到後方的連結 */
-                overflow: hidden;
-            }
-
-            /* 確保父層 section 是相對定位，畫布才不會跑出去 */
-            section.relative {
-                position: relative;
-            }
         }
 
-        .super-rounded {
-            /* 取消原本的 border-radius */
-            border-radius: 0 !important;
-
-            /* 套用 SVG 裁切 */
-            clip-path: url(#squircle-clip);
-
-            /* ⚠️ 陰影修正：因為 clip-path 會把 box-shadow 切掉，
-       所以要改用 drop-shadow 加在父層或自身 */
-            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+        /* 滑鼠在 Email 區時，游標右側顯示 COPY EMAIL */
+        #copy-hint {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            pointer-events: none;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: #e8e8e8;
+            background: #111;
+            padding: 6px 10px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        #copy-hint.show {
+            opacity: 1;
         }
 
         #footer-email-link.is-copying {
-            color: var(--accent-color) !important;
-            /* line-height: 1.1 !important; */
-            /* 稍微放寬行距，防止 Email 與 Copied! 疊在一起 */
+            color: var(--text-color);
             transition: color 0.3s ease;
+        }
+
+        #footer-anchor:hover #footer-email-link.is-copying {
+            color: #111 !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         #hero-canvas {
@@ -1216,29 +903,804 @@
             pointer-events: none;
             /* 這裡可以依你的需求調整網點的透明度與混合模式 */
         }
+
+        /* =========================================
+           5. SELECTED WORKS (1:1 參照 work.html 版型) & HOVER PREVIEW
+           ========================================= */
+        #selected-works {
+            position: relative;
+            width: 100%;
+            background-color: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            z-index: 20;
+            /* 上緣內陰影：讓作品選集像凹陷下去（HC） */
+            box-shadow:
+                inset 0 28px 36px -18px rgba(0, 0, 0, 0.75),
+                inset 0 90px 120px -60px rgba(0, 0, 0, 0.55);
+            padding: calc(var(--header-h, 88px) + 2.5rem) 1.5rem 6rem;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            #selected-works {
+                padding: calc(var(--header-h, 96px) + 3.5rem) 3rem 8rem;
+            }
+        }
+
+        .sw-inner {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 2000px) {
+            .sw-inner {
+                max-width: 1800px;
+            }
+        }
+
+        .sw-hero {
+            margin-bottom: 3rem;
+        }
+
+        .sw-hero-top {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .sw-hero-top {
+                flex-direction: row;
+                align-items: flex-end;
+            }
+        }
+
+        .sw-heading {
+            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
+            font-weight: 700;
+            font-size: 3.75rem;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            mix-blend-mode: difference;
+        }
+
+        @media (min-width: 768px) {
+            .sw-heading {
+                font-size: clamp(5rem, 8.5vw, 8rem);
+            }
+        }
+
+        .sw-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .sw-filter-bar {
+                gap: 1rem;
+                margin-top: 0;
+                font-size: 12px;
+            }
+        }
+
+        .filter-btn {
+            opacity: 0.5;
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid transparent;
+            padding: 0.2rem 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: opacity 0.3s, color 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            opacity: 1;
+            color: var(--accent-color);
+            background: rgba(128, 128, 128, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        /* --- View All Works（精選表格結尾的大型 CTA，hover 時螢光綠由下往上填滿） --- */
+        .sw-view-all {
+            position: relative;
+            display: block;
+            margin-top: 4rem;
+            border-top: 1px solid var(--text-color);
+            border-bottom: 1px solid var(--text-color);
+            color: var(--text-color);
+            text-decoration: none;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .sw-view-all-fill {
+            position: absolute;
+            inset: 0;
+            background: var(--accent-color);
+            transform: scaleY(0);
+            transform-origin: bottom center;
+            transition: transform 0.6s var(--ease-out-expo);
+            z-index: -1;
+        }
+        .sw-view-all-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            padding: 2rem 0 1.75rem;
+            transition: padding 0.5s var(--ease-out-expo), color 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .sw-view-all { margin-top: 6rem; }
+            .sw-view-all-inner { padding: 2.5rem 0 2.25rem; }
+        }
+        .sw-view-all-label {
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .sw-view-all-label { font-size: 12px; }
+        }
+        .sw-view-all-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .sw-view-all-text {
+            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.25rem, 7.5vw, 7.5rem);
+            line-height: 0.9;
+            letter-spacing: -0.045em;
+            white-space: nowrap;
+        }
+        .sw-view-all-btn {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: clamp(2.25rem, 6vw, 6rem);
+            line-height: 1;
+            transition: color 0.3s ease, transform 0.5s var(--ease-out-expo);
+        }
+        .sw-view-all:hover .sw-view-all-fill,
+        .sw-view-all:focus-visible .sw-view-all-fill {
+            transform: scaleY(1);
+        }
+        .sw-view-all:hover .sw-view-all-inner,
+        .sw-view-all:focus-visible .sw-view-all-inner {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            color: #111;
+        }
+        .sw-view-all:hover .sw-view-all-label,
+        .sw-view-all:focus-visible .sw-view-all-label {
+            color: #111;
+        }
+        .sw-view-all:hover .sw-view-all-btn,
+        .sw-view-all:focus-visible .sw-view-all-btn {
+            color: #111;
+            transform: translate(0.12em, -0.12em);
+        }
+
+        .sw-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--secondary-text);
+            opacity: 0.7;
+        }
+
+        .sw-table-head {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--secondary-text);
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .sw-col-no { grid-column: span 1 / span 1; }
+        .sw-col-proj { grid-column: span 7 / span 7; }
+        .sw-col-cat { grid-column: span 2 / span 2; }
+        .sw-col-year { grid-column: span 2 / span 2; text-align: right; }
+
+        /* 手機：上排「編號・分類・年份」，下排標題與副標佔滿寬度，避免標題被擠到斷行 */
+        @media (max-width: 767px) {
+            .sw-table-head { display: none; }
+            .project-list-item .project-list-content {
+                grid-template-columns: auto 1fr auto;
+                grid-template-areas: "no cat year" "proj proj proj";
+                column-gap: 1rem;
+                row-gap: 0.9rem;
+                align-items: baseline;
+            }
+            .project-list-content .sw-col-no { grid-area: no; padding-top: 0; }
+            .project-list-content .sw-col-cat { grid-area: cat; padding-top: 0; }
+            .project-list-content .sw-col-year { grid-area: year; padding-top: 0; }
+            .project-list-content .sw-col-proj { grid-area: proj; }
+            .project-list-content .project-title { font-size: clamp(1.75rem, 8.4vw, 2.25rem); }
+        }
+        .project-subtitle {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+        /* 手機版宣言：按語句分行，不在詞中間斷開，也不左右撐開 */
+        @media (max-width: 767px) {
+            #manifesto-block p { text-align: left !important; }
+            #manifesto-block .nb-m { white-space: nowrap; }
+        }
+
+        /* --- List Item (1:1 參照 work.html .project-list-item) --- */
+        .project-list-item {
+            display: block;
+            width: 100%;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-color);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            border-bottom-color: transparent;
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Lazy 進場（HC：要更明顯）：底線從左畫出 → 編號／標題／副標／分類依序由下浮上並去模糊 */
+        .project-list-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: var(--border-color);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 1.2s var(--ease-out-expo) var(--sw-d, 0s);
+        }
+
+        .project-list-item .sw-col-no,
+        .project-list-item .project-title-row,
+        .project-list-item .project-subtitle,
+        .project-list-item .project-meta-cell {
+            opacity: 0;
+            transform: translateY(60px);
+            filter: blur(8px);
+            transition:
+                opacity 0.9s var(--ease-out-expo),
+                transform 1.1s var(--ease-out-expo),
+                filter 0.9s var(--ease-out-expo);
+            transition-delay: calc(var(--sw-d, 0s) + var(--sw-k, 0s));
+        }
+        .project-list-item .project-title-row { --sw-k: 0.08s; }
+        .project-list-item .project-subtitle { --sw-k: 0.2s; }
+        .project-list-item .project-meta-cell { --sw-k: 0.28s; }
+
+        .project-list-item .sw-mobile-thumb {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1.1s var(--ease-out-expo) calc(var(--sw-d, 0s) + 0.12s);
+        }
+
+        .project-list-item.in-view::after {
+            transform: scaleX(1);
+        }
+
+        .project-list-item.in-view .sw-col-no,
+        .project-list-item.in-view .project-title-row,
+        .project-list-item.in-view .project-subtitle,
+        .project-list-item.in-view .project-meta-cell {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+
+        .project-list-item.in-view .sw-mobile-thumb {
+            clip-path: inset(0 0 0 0);
+        }
+
+        .project-list-item.in-view .project-subtitle {
+            opacity: 0.6;
+        }
+
+        .project-list-item.in-view .project-meta-cell.opacity-50 {
+            opacity: 0.5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project-list-item::after,
+            .project-list-item .sw-col-no,
+            .project-list-item .project-title-row,
+            .project-list-item .project-subtitle,
+            .project-list-item .project-meta-cell,
+            .project-list-item .sw-mobile-thumb {
+                transition: none !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .project-list-item {
+                padding: 2.5rem 0;
+            }
+        }
+
+        .project-list-item.is-hidden {
+            display: none;
+        }
+
+        .project-list-content {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            width: 100%;
+            align-items: start;
+            transition: transform 0.4s var(--ease-out-expo), padding-left 0.4s var(--ease-out-expo);
+            will-change: transform;
+        }
+
+        .project-list-item:hover {
+            background-color: rgba(128, 128, 128, 0.03);
+        }
+
+        .project-list-item:hover .project-list-content {
+            padding-left: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .project-list-item:hover .project-list-content {
+                padding-left: 0;
+            }
+        }
+
+        .project-title-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .project-title {
+                font-size: 3rem;
+            }
+        }
+
+        .project-list-item:hover .project-title {
+            color: var(--accent-color);
+        }
+
+        .project-arrow {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.4s var(--ease-out-expo);
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .project-arrow {
+                display: inline-block;
+            }
+        }
+
+        /* 作品列 hover 箭頭：跟標題字一樣大（HC）——字級同標題，字形放大到約等於大寫字高 */
+        .project-list-item .project-arrow {
+            font-size: 1.875rem;
+            line-height: 1;
+        }
+        @media (min-width: 768px) {
+            .project-list-item .project-arrow { font-size: 3rem; }
+        }
+        .project-list-item .project-arrow .nx-arrow::before {
+            font-size: 1.2em;
+        }
+
+        .project-list-item:hover .project-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .project-subtitle {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--secondary-text);
+            opacity: 0.6;
+            letter-spacing: 0.08em;
+        }
+
+        .project-meta-cell {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            padding-top: 0.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .project-meta-cell {
+                font-size: 12px;
+            }
+        }
+
+        /* 手機版沒有 hover，每列自動顯示乾淨的 16:9 預覽畫面 */
+        .sw-mobile-thumb {
+            display: block;
+            margin-top: 1rem;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: #000;
+        }
+
+        .sw-mobile-thumb img,
+        .sw-mobile-thumb video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .sw-mobile-thumb {
+                display: none;
+            }
+        }
+
+        /* 桌機版 Hover 浮動影片預覽窗（1:1 參照 work.html 480x270，改硬角） */
+        #row-preview-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 480px;
+            height: 270px;
+            max-width: 38vw;
+            z-index: 65;
+            pointer-events: none;
+            opacity: 0;
+            border-radius: 0;
+            background: #000;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            will-change: transform, opacity;
+            transition: opacity 0.4s var(--ease-out-expo);
+        }
+
+        #row-preview-container.active {
+            opacity: 1;
+        }
+
+        #row-preview-container img,
+        #row-preview-container video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        #row-preview-container .preview-media.show {
+            display: block;
+        }
+
+        @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+            #row-preview-container {
+                display: none !important;
+            }
+        }
+
+        /* Contact 頁最上面的「看全部作品」：滿版橫條 */
+        .all-works-dock {
+            padding: 1.75rem 1.5rem;
+            border-bottom: 0;
+        }
+        @media (min-width: 768px) {
+            .all-works-dock {
+                padding: clamp(1.1rem, 2.8vh, 2.5rem) 3rem;
+            }
+        }
+        .all-works-dock > div {
+            flex-direction: row !important;
+            align-items: baseline;
+            gap: 1rem !important;
+        }
+        @media (max-width: 767px) {
+            .all-works-dock > div {
+                flex-direction: column !important;
+                align-items: flex-start;
+                gap: 0.5rem !important;
+            }
+        }
+        /* hover 反相後，萊姆綠小標和箭頭在淺底上看不清楚，改跟文字同色 */
+        .all-works-dock:hover > div > span:first-child,
+        .all-works-dock:focus-visible > div > span:first-child {
+            color: var(--bg-color);
+            opacity: 0.6;
+        }
+        .all-works-dock:hover .all-works-arrow,
+        .all-works-dock:focus-visible .all-works-arrow {
+            color: var(--bg-color);
+        }
+        .all-works-dock .all-works-title {
+            font-size: clamp(1.1rem, 1.9vw, 1.9rem);
+        }
+        .all-works-dock .all-works-arrow {
+            font-size: clamp(1.25rem, 2.2vw, 2.25rem);
+        }
+
+        /* 精選區左邊的圖片直接貼齊 header 底線，上面不留空 */
+        #works-dashboard .featured-visual-col {
+            padding-top: var(--header-h, 6rem);
+        }
+        #works-dashboard .featured-corner-top {
+            top: calc(var(--header-h, 6rem) + 1.5rem);
+        }
+
+        /* Contact 轉場：像一張卡片疊上精選作品，內容一層一層浮現 */
+        #site-footer {
+            z-index: 30;
+            box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.35);
+        }
+        #works-dashboard .sticky-viewport {
+            will-change: transform;
+        }
+        #works-dashboard .stack-shade {
+            position: absolute;
+            inset: 0;
+            background: #000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+        #site-footer [data-layer] {
+            opacity: 0;
+            transform: translateY(56px);
+            /* 只有浮現（opacity / transform）有延遲，hover 變色不受影響 */
+            transition-property: opacity, transform, color, background-color, border-color;
+            transition-duration: 0.9s, 1.2s, 0.4s, 0.3s, 0.3s;
+            transition-timing-function: ease, cubic-bezier(0.16, 1, 0.3, 1), ease, ease, ease;
+            transition-delay: 0s;
+        }
+        #site-footer.is-in [data-layer] {
+            opacity: 1;
+            transform: none;
+            --d: calc(var(--layer, 0) * 0.14s + 0.25s);
+            transition-delay: var(--d), var(--d), 0s, 0s, 0s;
+        }
+        /* 手機上跳過分層（內容較長，直接顯示） */
+        @media (max-width: 767px) {
+            #site-footer [data-layer] { opacity: 1; transform: none; }
+        }
+
+        /* 滿版 Contact：footer 至少一個螢幕高，聯絡區撐滿剩下的空間 */
+        #site-footer {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--header-h, 0px);
+        }
+        #site-footer > .swiss-grid-container {
+            flex: 1;
+            grid-template-rows: auto auto auto auto 1fr;
+            align-content: stretch;
+        }
+        @media (min-width: 768px) {
+            #site-footer > .swiss-grid-container {
+                grid-template-rows: auto auto auto 1fr;
+            }
+        }
+
+        /* 桌機：滿版 Contact 的垂直留白跟著螢幕高度縮放，讓整塊剛好放進一個畫面 */
+        @media (min-width: 768px) {
+            #site-footer .clients-strip {
+                padding-top: clamp(1.4rem, 3.6vh, 3.5rem);
+                padding-bottom: clamp(1.4rem, 3.6vh, 3.5rem);
+            }
+            #site-footer .clients-list {
+                font-size: 12px;
+            }
+            #site-footer .clients-list {
+                gap: 0.5rem 0.9rem;
+            }
+            #site-footer .clients-track .clients-list {
+                padding-right: 0.9rem;
+            }
+            #site-footer .re-experience-title {
+                font-size: clamp(1.75rem, min(3.4vw, 5vh), 3rem);
+            }
+            #site-footer .col-span-12.md\:col-span-4 > div,
+            #manifesto-block {
+                padding-top: clamp(1.25rem, 4vh, 3rem) !important;
+                padding-bottom: clamp(1.25rem, 4vh, 3rem) !important;
+            }
+            #manifesto-block p {
+                font-size: clamp(1.25rem, min(2.5vw, 3.6vh), 2.25rem) !important;
+                line-height: 1.6 !important;
+            }
+            #site-footer .grid > a > div {
+                padding-top: clamp(1rem, 3.2vh, 3rem) !important;
+                padding-bottom: clamp(1rem, 3.2vh, 3rem) !important;
+            }
+            #footer-anchor {
+                padding-top: clamp(1.25rem, 4vh, 3rem) !important;
+                padding-bottom: clamp(1.25rem, 4vh, 3rem) !important;
+            }
+        }
+
+        .clients-strip {
+            grid-column: span 12 / span 12;
+            border-bottom: 1px solid var(--border-color);
+            padding: 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .clients-strip {
+                padding: 1.75rem 3rem;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+        }
+
+        .clients-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1.75rem;
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--secondary-text);
+        }
+
+        .clients-list span {
+            white-space: nowrap;
+        }
+
+        /* Worked With 跑馬燈：兩份相同清單接在一起，往左移 50% 無縫無限循環不中斷 */
+        .clients-marquee {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+        .clients-track {
+            display: flex;
+            width: max-content;
+            animation: clients-marquee 38s linear infinite;
+            will-change: transform;
+        }
+        .clients-track .clients-list {
+            flex: none;
+            flex-wrap: nowrap;
+            padding-right: 1.75rem;
+        }
+        @keyframes clients-marquee {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .clients-track { animation: none; width: 100%; }
+            .clients-track .clients-list { flex-wrap: wrap; flex: 1 1 auto; }
+            .clients-track .clients-list[aria-hidden] { display: none; }
+            .clients-marquee { -webkit-mask-image: none; mask-image: none; }
+        }
+
+        .clients-sep {
+            opacity: 0.3;
+        }
+
+        .footer-mailto-link {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 5px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--secondary-text);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        @media (min-width: 768px) {
+            .footer-mailto-link {
+                top: 3rem;
+                right: 3rem;
+            }
+        }
+
+        #footer-anchor:hover .footer-mailto-link {
+            color: #111;
+            border-color: rgba(17, 17, 17, 0.45);
+        }
+
+        .footer-mailto-link:hover {
+            background-color: #111;
+            color: var(--accent-color) !important;
+            border-color: #111 !important;
+        }
+
+        .footer-inquiry-note {
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            opacity: 0.75;
+            margin-top: 0.5rem;
+        }
     </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css" media="print" onload="this.media='all'">
 </head>
 
-<body>
+<body data-theme="dark">
+    <!-- 深淺模式在繪製前套用，避免重整或換頁閃爍 -->
+    <script>document.body.setAttribute('data-theme', 'dark');</script>
 
     <div id="fade-overlay"
         style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#fff; z-index:10001; pointer-events:none; opacity:0;">
     </div>
     <div id="global-bg-bubbles" style="position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden;">
     </div>
-    <div id="row-preview-container">
-        <img id="preview-img" class="preview-media" alt="Preview">
-        <video id="preview-video" class="preview-media" loop muted playsinline></video>
-    </div>
-
     <div class="noise-overlay" id="noise-layer"></div>
     <div id="cursor"></div>
     <div id="cursor-dot"></div>
+    <div id="row-preview-container" aria-hidden="true">
+        <img id="preview-img" class="preview-media" alt="">
+        <video id="preview-video" class="preview-media" loop muted playsinline preload="none"></video>
+    </div>
 
     <div id="loader">
         <div id="loader-text" class="font-mono text-xs tracking-widest uppercase">Initializing Studio NONXO...</div>
     </div>
+    <!-- 載入畫面只在這次瀏覽第一次進站時顯示 -->
 
     <main class="relative w-full min-h-screen flex flex-col justify-between z-10">
         <div class="absolute inset-0 z-0 blueprint-bg pointer-events-none opacity-50"></div>
@@ -1252,11 +1714,7 @@
                     class="h-8 md:h-10 w-auto hidden md:block logo-adaptive">
             </a>
 
-            <div class="flex flex-col items-end gap-2">
-                <button id="system-toggle"
-                    class="magnetic-btn font-mono text-[10px] md:text-xs text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 md:px-3 hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-all cursor-pointer uppercase font-bold tracking-widest">
-                    SYSTEM: ONLINE
-                </button>
+            <div class="flex items-center gap-4 md:gap-6">
                 <nav class="flex gap-4 md:gap-6 text-[10px] md:text-sm font-bold" style="color: var(--text-color);">
                     <a href="work.html"
                         class="magnetic-btn hover-trigger hover:underline decoration-1 underline-offset-4">Work</a>
@@ -1267,7 +1725,8 @@
                 </nav>
             </div>
         </header>
-        <section class="relative w-full h-screen overflow-hidden px-6 md:px-12 pt-32 pb-12">
+        <!-- isolate：讓主視覺的混合模式（mix-blend）只在這區塊內作用，header 的模糊才能正確套到大標題上 -->
+        <section class="relative isolate w-full h-screen overflow-hidden px-6 md:px-12 pt-32 pb-12">
             <div id="hero-canvas"
                 class="absolute inset-0 z-0 pointer-events-none opacity-60 mix-blend-multiply dark:mix-blend-screen">
             </div>
@@ -1328,86 +1787,74 @@
                                 data-value="Noise.">Noise.</span></div>
                     </h1>
                     <p class="mt-8 font-mono text-xs text-[var(--secondary-text)] max-w-md reveal-up delay-100 pl-1">
-                        [ 過
-                        濾 雜 訊 ， 透 視 本 質 ]</p>
+                         設 計 ， 只 留 該 留 的 </p>
                 </div>
 
                 <div class="absolute bottom-0 right-0 z-20 reveal-up delay-300">
-                    <a href="#works-dashboard" onclick="scrollToNext(event)"
+                    <a href="#selected-works" onclick="scrollToNext(event)"
                         class="flex flex-col items-center group cursor-pointer magnetic-btn">
                         <span
                             class="text-[10px] font-mono text-[var(--secondary-text)] mb-2 vertical-text tracking-widest opacity-50 group-hover:opacity-100 transition-opacity ">EXPLORE</span>
                         <span
-                            class="font-bold font-brico text-[3rem] md:text-[5rem] leading-none text-[var(--text-color)] group-hover:text-[var(--accent-color)] transition-colors">↓</span>
+                            class="font-bold font-brico text-[3rem] md:text-[5rem] leading-none text-[var(--text-color)] group-hover:text-[var(--accent-color)] transition-colors"><i class="nx-arrow nx-d"></i></span>
                     </a>
                 </div>
             </div>
         </section>
-        <section id="works-dashboard" class="relative w-full bg-[var(--bg-color)]  z-20">
 
-            <div class="trigger-container h-[400vh]">
-
-                <div class="sticky-viewport sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-center">
-
-                    <div class="swiss-grid-container h-full">
-
-                        <div
-                            class="col-span-12 md:col-span-7 h-[40vh] md:h-full relative  border-[var(--border-color)]  overflow-hidden flex flex-col pt-24 md:pt-[7rem]">
-
-                            <div
-                                class="absolute top-[calc(6rem+1.5rem)] md:top-[calc(8rem+1.5rem)] left-6 w-3 h-3 border-t border-l border-white/50 z-20">
-                            </div>
-                            <div
-                                class="absolute top-[calc(6rem+1.5rem)] md:top-[calc(8rem+1.5rem)] right-6 w-3 h-3 border-t border-r border-white/50 z-20">
-                            </div>
-                            <div class="absolute bottom-6 left-6 w-3 h-3 border-b border-l border-white/50 z-20">
-                            </div>
-                            <div class="absolute bottom-6 right-6 w-3 h-3 border-b border-r border-white/50 z-20">
-                            </div>
-
-                            <div class="w-full flex-1 relative flex items-center justify-center overflow-hidden"
-                                id="project-visuals-container">
-                                <!-- Dynamic Visuals -->
-                            </div>
+        <!-- 精選作品索引列表（完全參照 work.html 版型） -->
+        <section id="selected-works" aria-label="Selected Works">
+            <div class="sw-inner">
+                <div class="sw-hero lazy-group lazy-trigger">
+                    <div class="sw-hero-top">
+                        <div>
+                            <div class="font-mono text-xs text-[var(--accent-color)] mb-4 tracking-widest">/// ARCHIVE_INDEX</div>
+                            <h2 class="sw-heading lazy-fade-up scramble-text hover-trigger" data-value="精選&#10;作品">Selected<br>Works</h2>
                         </div>
-
-                        <div
-                            class="col-span-12 md:col-span-5 h-[50vh] md:h-full relative bg-[var(--bg-color)] flex flex-col justify-between pt-24 md:pt-[8.5rem]">
-
-                            <div
-                                class="w-full px-8 md:px-12 pb-4 border-b border-[var(--border-color)] flex justify-between items-end z-20 shrink-0">
-                                <span
-                                    class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">Featured
-                                    Case</span>
-                                <span
-                                    class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--secondary-text)]">
-                                    NO. <span id="page-counter">001</span> / <span id="total-counter">004</span>
-                                </span>
-                            </div>
-
-                            <div class="relative flex-1 w-full overflow-hidden">
-                                <div class="relative w-full h-full" id="project-info-container">
-                                    <!-- Dynamic Info -->
-                                </div>
-                            </div>
-
-                            <div class="w-full border-t border-[var(--border-color)] z-20 shrink-0">
-                                <div class="relative w-full h-auto" id="project-credits-container">
-                                    <!-- Dynamic Credits -->
-                                </div>
-                            </div>
-                        </div>
-
+                    </div>
+                    <div class="sw-meta-bar">
+                        <span>ARCHIVE: 2021-2026</span>
+                        <span id="project-count">Featured 6 of 8 Projects</span>
                     </div>
                 </div>
-            </div>
+
+                <div class="sw-table-head">
+                    <div class="sw-col-no">NO.</div>
+                    <div class="sw-col-proj">PROJECT</div>
+                    <div class="sw-col-cat">CATEGORY</div>
+                    <div class="sw-col-year">YEAR</div>
+                </div>
+
+                <div id="selected-works-list">
+                    <!-- Rendered dynamically from js/works-data.js（featured: true 的作品） -->
+                </div>
+
+                <a href="./work.html" class="sw-view-all hover-trigger lazy-trigger lazy-fade-up" aria-label="View all works">
+                    <span class="sw-view-all-fill" aria-hidden="true"></span>
+                    <span class="sw-view-all-inner">
+                        <span class="sw-view-all-label">/// FULL_ARCHIVE — 2021–2026</span>
+                        <span class="sw-view-all-row">
+                            <span class="sw-view-all-text">View All Works</span>
+                            <span class="sw-view-all-btn"><i class="nx-arrow nx-ur"></i></span>
+                        </span>
+                    </span>
+                </a>
             </div>
         </section>
 
-        <Footer class="w-full bg-[var(--bg-color)] z-10 relative mt-12">
-            <div class="absolute top-0 left-0 w-full lazy-line lazy-trigger"></div>
+        <!-- 結尾區（滿版 Contact）：合作客戶 → 宣言 → 社群 → 聯絡 -->
+        <footer id="site-footer" class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative">
             <div class="swiss-grid-container">
-                <div
+                <div class="clients-strip lazy-group lazy-trigger" data-layer style="--layer:0">
+                    <span class="font-mono text-[10px] md:text-xs tracking-widest uppercase text-[var(--accent-color)] shrink-0">/// WORKED_WITH</span>
+                    <div class="clients-marquee lazy-fade-up" aria-label="Dior / VOGUE / ASE 日月光 / 國立故宮博物院 / 衛武營 / 高雄電影節 / 台灣設計展 / Volkswagen / MINI / Jaguar / Heineken / Hahow">
+                        <div class="clients-track">
+                            <div class="clients-list"><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>ASE 日月光</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow</span><span class="clients-sep" aria-hidden="true">/</span></div>
+                            <div class="clients-list" aria-hidden="true"><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>ASE 日月光</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow</span><span class="clients-sep" aria-hidden="true">/</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div data-layer style="--layer:1"
                     class="col-span-12 md:col-span-4 border-r md:border-b-0 border-[var(--border-color)] relative flex flex-col lazy-group lazy-trigger ">
                     <div class="relative z-10 p-6 md:p-12">
                         <div class="lazy-mask mb-4"><span
@@ -1419,44 +1866,46 @@
                     </div>
                 </div>
                 <div class="col-span-12 md:col-span-8 flex flex-col">
-                    <div class="p-6 md:p-12 flex flex-col justify-center lazy-group lazy-trigger">
+                    <div id="manifesto-block" data-layer style="--layer:2" tabindex="0" role="link" aria-label="了解 Studio NONXO" class="hover-trigger cursor-pointer p-6 md:p-12 flex flex-col justify-center lazy-group lazy-trigger"
+                        onclick="if (!event.target.closest('a')) location.href='./studio.html'"
+                        onkeydown="if (event.key === 'Enter') location.href='./studio.html'">
                         <div class="lazy-mask">
                             <p
                                 class="text-xl/relaxed md:text-4xl/relaxed text-[var(--text-color)] lazy-text delay-200 text-justify">
-                                故事的開端，往往是一團團未經整理的雜訊。<br class="hidden md:inline" />我們透過視覺、動態與敘事，<br />
+                                <span class="nb-m">故事的開端，</span><span class="nb-m">往往是一團團未經整理的雜訊。</span><br class="hidden md:inline" /><span class="nb-m">我們透過視覺、動態與敘事，</span><br />
                                 <a href="./studio.html" class="sweep-link font-medium group">
-                                    <span class="text-4xl arrow-left text-[var(--accent-color)] rotate-90">↑</span>
-                                    <span class="text-[var(--accent-color)] scramble-text hidden md:inline"
-                                        data-value="於混亂之中，找出值得被看見的那一部分。">__________</span>
+                                    <span class="text-4xl arrow-left text-[var(--accent-color)]"><i class="nx-arrow"></i></span>
+                                    <span class="scramble-text hidden md:inline"
+                                        data-value="於混亂之中，找出值得被看見的那一部分。">於混亂之中，找出值得被看見的那一部分。</span>
                                     <span
-                                        class="dark:bg-gray-800 rounded text-[var(--accent-color)] md:hidden">於混亂之中，<br />找出值得被看見的那一部分。</span>
+                                        class="manifesto-key-m text-[var(--text-color)] md:hidden">於混亂之中，找出值得被看見的那一部分。</span>
                                 </a>
                             </p>
                         </div>
                     </div>
                     <div class="w-full lazy-line lazy-trigger"></div>
-                    <div class="grid grid-cols-2 md:grid-cols-2 w-full">
-                        <a href="https://www.behance.net/studiononxo"
+                    <div class="grid grid-cols-2 md:grid-cols-2 w-full" data-layer style="--layer:3">
+                        <a href="https://www.behance.net/studiononxo" rel="noopener noreferrer"
                             class="hover-trigger group block border-r border-b md:border-b-0 md:border-r border-[var(--border-color)]">
                             <div
                                 class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-100">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
                                     <span
-                                        class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
-                                        <div class="text-xl rotate-45 inline-flex">↑</div>
+                                        class="social-cta text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
+                                        <div class="text-xl inline-flex"><i class="nx-arrow nx-ur"></i></div>
                                     </span>
                                 </span>
                             </div>
                         </a>
-                        <a href="https://www.instagram.com/nonxo.studio/" class="hover-trigger group block">
+                        <a href="https://www.instagram.com/nonxo.studio/" rel="noopener noreferrer" class="hover-trigger group block">
                             <div
                                 class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-200">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
                                     <span
-                                        class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
-                                        <div class="text-xl rotate-45 inline-flex">↑</div>
+                                        class="social-cta text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
+                                        <div class="text-xl inline-flex"><i class="nx-arrow nx-ur"></i></div>
                                     </span>
                                 </span>
                             </div>
@@ -1464,49 +1913,52 @@
                     </div>
 
                 </div>
-                <div id="footer-anchor"
+                <div id="footer-anchor" tabindex="0" role="button" aria-label="點擊複製聯絡信箱 info@nonxo.studio"
                     class="border-t border-[var(--border-color)] col-span-12 p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-12 relative overflow-hidden group cursor-pointer"
-                    onclick="handleEmailClick(event)">
+                    onclick="handleEmailClick(event)"
+                    onkeydown="if (event.key === 'Enter' || event.key === ' ') handleEmailClick(event)">
 
                     <div
-                        class="absolute inset-0 bg-[var(--text-color)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]">
+                        class="absolute inset-0 bg-[var(--accent-color)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]">
                     </div>
 
-                    <div class="relative z-10 transition-colors duration-500 group-hover:text-[var(--bg-color)]">
-                        <div class="font-mono text-[10px] text-[var(--accent-color)] mb-8 tracking-widest uppercase">
-                            ///
-                            START_PROJECT</div>
+                    <a href="mailto:info@nonxo.studio?subject=%5BProject%20Inquiry%5D%20Studio%20NONXO"
+                        onclick="event.stopPropagation()"
+                        class="footer-mailto-link hover-trigger" data-layer style="--layer:6">Open Mail App <i class="nx-arrow nx-ur"></i></a>
+
+                    <div id="footer-email-box" data-layer style="--layer:5" class="relative z-10 transition-colors duration-500 group-hover:text-[#111] min-w-0 w-full md:w-auto md:flex-1">
+                        <div class="font-mono text-[10px] text-[var(--accent-color)] group-hover:text-[#111] transition-colors duration-500 mb-6 tracking-widest uppercase">
+                            /// START_PROJECT</div>
 
                         <div class="mb-4">
                             <h2 id="footer-email-link"
-                                class="font-brico font-bold text-[clamp(3.5rem,14vw,18rem)] leading-[0.75] tracking-tighter break-all -ml-[0.05em]">
+                                class="font-brico font-bold text-[clamp(2.5rem,12vw,18rem)] leading-[0.75] tracking-tighter whitespace-nowrap -ml-[0.05em]">
                                 info@<br />nonxo.studio
                             </h2>
                         </div>
                     </div>
 
-                    <div
-                        class="relative z-10 font-mono text-xs md:text-sm text-[var(--secondary-text)] text-left md:text-right shrink-0 group-hover:text-[var(--bg-color)] opacity-60">
+                    <div data-layer style="--layer:6"
+                        class="relative z-10 font-mono text-xs md:text-sm text-[var(--secondary-text)] text-left md:text-right shrink-0 group-hover:text-[#111] opacity-80">
                         <div class="mb-1 uppercase tracking-widest">TAIPEI, TAIWAN</div>
                         <div class="uppercase tracking-widest">©2026 STUDIO NONXO [TW]</div>
                     </div>
                 </div>
             </div>
 
-        </Footer>
+        </footer>
+        <div id="copy-hint" aria-hidden="true">Copy Email</div>
         <!-- <div class="w-full border-t border-[var(--border-color)] p-4 md:p-6 overflow-hidden">
             <img src="./img/nonxo-logosymbol.svg" alt="STUDIO NONXO"
                 class="w-[50%] h-auto block logo-adaptive opacity-100">
         </div> -->
     </main>
 
-    <div id="project-info-overlay">
-        <h3 id="info-client" class="font-mono"></h3>
-
-        <h2 id="info-name" class="font-brico"></h2>
-        <p id="info-category" class="font-mono"></p>
-    </div>
-
+    <!-- 動畫程式庫放在內容之後載入，不擋住第一個畫面 -->
+    <script src="./js/works-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
         // --- 0. Core Logic & Variables ---
         const HOVER_RADIUS = 250;
@@ -1514,16 +1966,60 @@
         let cachedBubbles = []; // Cache for performance
         let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
         let currentMouseX = window.innerWidth / 2, currentMouseY = window.innerHeight / 2;
+        let dotX = window.innerWidth / 2, dotY = window.innerHeight / 2;
         let scrollY = 0, currentScrollY = 0;
         const isMobile = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+        // 使用者在系統設定「減少動態」時：關閉平滑捲動、背景泡泡等大量動畫
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         // Initialize Lenis
         const lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: 'vertical', smooth: true, mouseMultiplier: 1,
+            direction: 'vertical', smooth: !reduceMotion, smoothWheel: !reduceMotion, mouseMultiplier: 1,
             smoothTouch: false, touchMultiplier: 2,
         });
+        // 讓 ScrollTrigger 跟 Lenis 用同一個捲動位置，避免中間區塊位置算錯、跳版
+        lenis.on('scroll', () => { if (window.ScrollTrigger) ScrollTrigger.update(); });
+
+        // 先慢後快再慢的緩動，精選區關鍵幀和選單跳轉共用
+        const nxEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        // 選單、EXPLORE 等按鈕觸發的長距離捲動：途中不要被「一滾一格」打斷
+        let nxAuto = false, nxAutoToken = 0;
+        function nxGo(target, opts = {}) {
+            const my = ++nxAutoToken, dur = opts.duration ?? 1.5;
+            const end = () => { if (my === nxAutoToken) nxAuto = false; };
+            nxAuto = true;
+            lenis.scrollTo(target, { duration: dur, easing: nxEase, lock: true, force: true, immediate: reduceMotion, onComplete: end });
+            setTimeout(end, dur * 1000 + 400);
+        }
+
+        // header 高度給滿版 Contact 留位置
+        function setHeaderH() {
+            const h = document.querySelector('.glass-header');
+            if (h) document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px');
+        }
+        setHeaderH();
+        addEventListener('resize', setHeaderH);
+
+        // Contact 像卡片疊上精選作品（精選作品往後退、變暗），內容一層一層浮現
+        (function () {
+            const footer = document.getElementById('site-footer');
+            const sticky = document.querySelector('#works-dashboard .sticky-viewport');
+            const shade = document.querySelector('#works-dashboard .stack-shade');
+            if (!footer) return;
+            function stack() {
+                const top = footer.getBoundingClientRect().top, vh = innerHeight;
+                const p = Math.min(1, Math.max(0, (vh - top) / vh));   // 0 = Contact 還沒出現，1 = 完全蓋上
+                if (sticky) sticky.style.transform = p > 0 && p < 1 ? `translate3d(0, ${(p * vh * 0.6).toFixed(1)}px, 0) scale(${(1 - 0.06 * p).toFixed(4)})` : '';
+                if (shade) shade.style.opacity = (p * 0.7).toFixed(3);
+                if (p > 0.35) footer.classList.add('is-in');
+                else if (p === 0) footer.classList.remove('is-in');
+                return { top, vh };
+            }
+            lenis.on('scroll', stack);
+            stack();
+        })();
 
         // --- 1. Utility Functions ---
         function generateNoise(isLight = false) {
@@ -1545,7 +2041,7 @@
             const container = document.getElementById('global-bg-bubbles');
             if (!container) return;
             const palette = ['var(--accent-color)', '#999'];
-            const bubbleCount = isMobile ? 0 : 150; // Reduce count on mobile
+            const bubbleCount = (isMobile || reduceMotion) ? 0 : 70; // 降低桌機 DOM 負載，手機與「減少動態」不產生泡泡
 
             for (let i = 0; i < bubbleCount; i++) {
                 const bubble = document.createElement('div');
@@ -1587,7 +2083,7 @@
                 const r = b.el.getBoundingClientRect();
                 b.baseX = r.left + r.width / 2;
                 b.baseY = r.top + r.height / 2;
-                b.tx = 0; b.ty = 0; b.hover = null;
+                b.tx = 0; b.ty = 0; b.hover = null; b.visible = null; b.opacity = null;
             });
         }
         window.addEventListener('resize', () => { if (cachedBubbles.length) measureBubbleBases(); }, { passive: true });
@@ -1607,14 +2103,37 @@
         const cursorDot = document.getElementById('cursor-dot');
         const rootStyle = getComputedStyle(document.body);
 
+        // Hero 進場：三顆圈圈從中心外 11–20em（位置各不同）各自用不同速度 ease-in 匯集到中心（越近中心越快），最慢的 1.5 秒到；載入畫面一開始離開就啟動
+        const HERO_INTRO_MS = [1500, 1150, 850];
+        const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        let heroIntroStart = reduceMotion ? -1e9 : null;   // null = 還沒開始（保持散開），數字 = 開始時間
+        let heroIntroDone = reduceMotion;
+        function startHeroIntro() { if (heroIntroStart === null) heroIntroStart = performance.now(); }
+        function heroIntroAmounts(now) {
+            if (heroIntroDone) return [0, 0, 0];
+            if (heroIntroStart === null) return [1, 1, 1];
+            const out = HERO_INTRO_MS.map(d => {
+                const p = Math.min(1, Math.max(0, (now - heroIntroStart) / d));
+                return 1 - p * p;                            // ease-in：一開始慢慢動，越靠近中心越快，最後聚攏（HC 還原）
+            });
+            if (out.every(v => v <= 0)) heroIntroDone = true;
+            return out;
+        }
+
         function render(time) {
+            if (document.hidden) {
+                requestAnimationFrame(render);
+                return;
+            }
             lenis.raf(time);
             const t = time * 0.001;
 
             currentScrollY += (scrollY - currentScrollY) * 0.1;
             if (!isMobile) {
-                currentMouseX += (mouseX - currentMouseX) * 0.08;
-                currentMouseY += (mouseY - currentMouseY) * 0.08;
+                currentMouseX += (mouseX - currentMouseX) * 0.075;   // 外圈：約 0.5s 跟上
+                currentMouseY += (mouseY - currentMouseY) * 0.075;
+                dotX += (mouseX - dotX) * 0.275;                     // 綠點＝鼠標本身：約 0.12s 跟上
+                dotY += (mouseY - dotY) * 0.275;
             } else {
                 // [修改] 手機版：模擬滑鼠繞著螢幕四個角落移動 (左上 -> 右上 -> 右下 -> 左下)
 
@@ -1672,8 +2191,15 @@
 
                 // Batch transforms
                 b.tx = driftX + pushX; b.ty = yParallax + driftY + pushY;
+                const screenY = b.baseY + b.ty;
+                const onScreen = screenY > -300 && screenY < window.innerHeight + 300;
+                if (!onScreen) {
+                    if (b.visible !== false) { b.visible = false; b.el.style.visibility = 'hidden'; }
+                    return;
+                }
+                if (b.visible !== true) { b.visible = true; b.el.style.visibility = ''; }
                 b.el.style.transform = `translate3d(${b.tx}px, ${b.ty}px, 0) scale(${targetScale})`;
-                b.el.style.opacity = targetOpacity;
+                if (b.opacity !== targetOpacity) { b.opacity = targetOpacity; b.el.style.opacity = targetOpacity; }
                 const isHover = distance < HOVER_RADIUS && !isMobile;
                 if (b.hover !== isHover) {
                     b.hover = isHover;
@@ -1690,7 +2216,11 @@
             const dist = Math.sqrt(offsetX * offsetX + offsetY * offsetY);
             const maxDist = Math.sqrt(centerX * centerX + centerY * centerY);
             const intensity = Math.min(dist / maxDist, 1);
-            const easeIntensity = Math.pow(intensity, 2);
+            const introWasRunning = !heroIntroDone;
+            const intros = heroIntroAmounts(performance.now());
+            const intro = Math.max(...intros);
+            const easeIntensity = Math.max(Math.pow(intensity, 2), intro * 0.5);   // 圈圈散開 11–20em，光暈效果開一半
+            const mouseEase = Math.pow(intensity, 2);
 
             if (auraWrapper && blobAnchors.length >= 3) {
                 const followX = offsetX * 0.1;
@@ -1715,13 +2245,19 @@
                     gradBlobs.forEach(blob => blob.style.opacity = Math.min(1, Math.max(0, (easeIntensity - 0.05) * 2)));
                 }
 
-                if (!isMobile) {
+                if (!isMobile || intro > 0 || introWasRunning) {
                     const mouseAngle = Math.atan2(offsetY, offsetX);
-                    const spreadDistance = easeIntensity * 500;
+                    const spreadDistance = (isMobile ? 0 : mouseEase) * 500;
                     const fanOffsets = [0, -0.4, 0.4];
+                    const introAngles = [-1.9, 0.35, 2.55];          // 三顆起點方向不規則：左上偏上、右偏下、左下
+                    const introEm = [20, 15, 11];                      // 起點離中心的距離（em），每顆不同（HC：再遠一點才看得到動態）
                     blobAnchors.forEach((anchor, i) => {
                         const currentAngle = (mouseAngle + Math.PI) + fanOffsets[i % 3];
-                        anchor.style.transform = `translate3d(${Math.cos(currentAngle) * spreadDistance}px, ${1.5 * Math.sin(currentAngle) * spreadDistance}px, 0)`;
+                        const a = introAngles[i % 3];
+                        const d = introEm[i % 3] * remPx * intros[i % 3];
+                        const x = Math.cos(currentAngle) * spreadDistance + Math.cos(a) * d;
+                        const y = 1.5 * Math.sin(currentAngle) * spreadDistance + Math.sin(a) * d;
+                        anchor.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
                     });
                 }
             }
@@ -1731,7 +2267,23 @@
 
             if (!isMobile && cursor && cursorDot) {
                 cursor.style.transform = `translate3d(${currentMouseX}px, ${currentMouseY}px, 0) translate3d(-50%, -50%, 0)`;
-                cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate3d(-50%, -50%, 0)`;
+                cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate3d(-50%, -50%, 0)`;
+            }
+
+            if (!isMobile && window._swPreviewActive && window._swPreviewEl) {
+                const box = window._swPreviewEl;
+                const pw = box.offsetWidth || 440;
+                const ph = box.offsetHeight || 248;
+                const margin = 24;
+                const offsetX = 36;
+                // 若右側放不下，自動翻到游標左側，確保預覽窗永不超框
+                let px = currentMouseX + offsetX;
+                if (px + pw + margin > window.innerWidth) px = currentMouseX - pw - offsetX;
+                px = Math.max(margin, Math.min(window.innerWidth - pw - margin, px));
+                let py = currentMouseY - ph / 2;
+                py = Math.max(margin + 64, Math.min(window.innerHeight - ph - margin, py));
+                const tilt = ((currentMouseX - window.innerWidth / 2) / 140).toFixed(2);
+                box.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${tilt}deg)`;
             }
 
             requestAnimationFrame(render);
@@ -1744,28 +2296,9 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const t = entry.target;
-                    if (t.classList.contains('work-float-item')) {
-                        // 1. 動畫開始前加上鎖定，防止滑鼠視差干擾導致抖動
-                        t.classList.add('is-popping');
-
-                        gsap.fromTo(t,
-                            { opacity: 0, scale: 0.5, y: 50 },
-                            {
-                                opacity: 1, scale: 1, y: 0,
-                                duration: 1.2,
-                                ease: "back.out(1.2)", // 降低彈跳係數減少抖動
-                                pointerEvents: "auto",
-                                overwrite: "auto",
-                                onComplete: () => {
-                                    t.classList.remove('is-popping'); // 2. 動畫結束才解鎖
-                                    t.classList.add('in-view');
-                                }
-                            }
-                        );
-                    } else if (t.classList.contains('project-wave-container')) {
-                        t.querySelectorAll('.project-wave-item').forEach((item, i) => setTimeout(() => item.classList.add('in-view'), i * 150));
-                    } else {
-                        t.classList.add('in-view');
+                    t.classList.add('in-view');
+                    if (t.id === 'manifesto-block' && !reduceMotion && typeof t._autoDecode === 'function') {
+                        t._autoDecode();
                     }
                     obs.unobserve(t);
                 }
@@ -1778,25 +2311,18 @@
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                e.preventDefault(); lenis.scrollTo(this.getAttribute('href'));
+                e.preventDefault(); nxGo(this.getAttribute('href'));
             });
         });
 
-        document.querySelectorAll('.lazy-group, .lazy-trigger, .project-wave-container').forEach(el => lazyObserver.observe(el));
+        document.querySelectorAll('.lazy-group, .lazy-trigger').forEach(el => lazyObserver.observe(el));
 
-        // System Toggle
-        const toggleBtn = document.getElementById('system-toggle');
-        toggleBtn.addEventListener('click', () => {
-            const body = document.body;
-            const isDark = body.getAttribute('data-theme') === 'dark';
-            if (isDark) {
-                body.removeAttribute('data-theme'); toggleBtn.innerText = 'SYSTEM: ONLINE';
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
-            } else {
-                body.setAttribute('data-theme', 'dark'); toggleBtn.innerText = 'SYSTEM: OFFLINE';
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
-            }
-        });
+        // 全站固定炭灰深色（已移除深淺切換）
+        function applyTheme() {
+            document.body.setAttribute('data-theme', 'dark');
+            const noise = document.getElementById('noise-layer');
+            if (noise) noise.style.backgroundImage = `url(${generateNoise(true)})`;
+        }
 
         // Text Scramble Class
         class TextScramble {
@@ -1883,65 +2409,159 @@
         }
         document.querySelectorAll('.magnetic-btn').forEach(el => new Magnetic(el));
 
+        const FOOTER_EMAIL_HTML = document.getElementById('footer-email-link').innerHTML;
+        function copyTextSafe(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            }
+            return Promise.resolve(fallbackCopy(text));
+        }
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) { }
+            document.body.removeChild(ta);
+        }
         function handleEmailClick(e) {
             e.preventDefault();
             const link = e.currentTarget.querySelector('h2');
             if (!link || link.classList.contains('is-copying')) return;
 
-            navigator.clipboard.writeText("info@nonxo.studio").then(() => {
+            copyTextSafe("info@nonxo.studio").then(() => {
                 // 1. 加入變橘色的 class
                 link.classList.add('is-copying');
                 // 2. 直接換字
                 link.innerHTML = "Email<br/>Copied!";
+                const hint = document.getElementById('copy-hint');
+                if (hint) hint.textContent = 'Copied ✓';
+                fitFooterEmail();
 
                 setTimeout(() => {
                     // 3. 2秒後換回原本的 Email
-                    link.innerHTML = "info@<br/>nonxo.studio";
+                    link.innerHTML = FOOTER_EMAIL_HTML;
+                    const hint = document.getElementById('copy-hint');
+                    if (hint) hint.textContent = 'Copy Email';
+                    fitFooterEmail();
                     // 4. 移除變橘色的 class
                     link.classList.remove('is-copying');
                 }, 2000);
             });
         }
+        // Footer 大字 Email：依容器寬度自動縮放，不會超框
+        function fitFooterEmail() {
+            const box = document.getElementById('footer-email-box');
+            const el = document.getElementById('footer-email-link');
+            if (!box || !el) return;
+            el.style.fontSize = '';
+            const max = parseFloat(getComputedStyle(el).fontSize);
+            const avail = box.clientWidth;
+            const need = el.scrollWidth;
+            if (need > avail && need > 0) el.style.fontSize = Math.floor(max * avail / need * 0.98) + 'px';
+            // 桌機：滿版 Contact 要剛好一個螢幕高，放不下時把 Email 字級再縮
+            const footer = document.getElementById('site-footer');
+            if (footer && innerWidth >= 768 && !el.classList.contains('is-copying')) {
+                for (let i = 0; i < 3; i++) {
+                    const over = footer.scrollHeight - innerHeight;
+                    if (over <= 1) break;
+                    const size = parseFloat(getComputedStyle(el).fontSize);
+                    el.style.fontSize = Math.max(56, Math.floor(size - over / 1.5 - 2)) + 'px';
+                }
+            }
+        }
+        addEventListener('resize', () => requestAnimationFrame(fitFooterEmail));
+        let lastFooterBoxWidth = 0;
+        if (window.ResizeObserver) new ResizeObserver(([entry]) => {
+            const w = Math.round(entry.contentRect.width);
+            if (w !== lastFooterBoxWidth) { lastFooterBoxWidth = w; fitFooterEmail(); }
+        }).observe(document.getElementById('footer-email-box'));
+        window.addEventListener('resize', fitFooterEmail, { passive: true });
+
         function scrollToNext(e) {
             if (e) e.preventDefault();
-            lenis.scrollTo('#works-dashboard');
+            nxGo('#selected-works');
         }
-        function scrollToContact(e) { if (e) e.preventDefault(); lenis.scrollTo('#footer-anchor'); }
+        // COPY EMAIL 提示跟著游標（只在有滑鼠的裝置）
+        (function () {
+            const area = document.getElementById('footer-anchor');
+            const hint = document.getElementById('copy-hint');
+            if (!area || !hint || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            const move = (e) => { hint.style.transform = `translate(${e.clientX + 22}px, ${e.clientY - hint.offsetHeight / 2}px)`; };
+            area.addEventListener('mouseenter', (e) => { move(e); hint.classList.add('show'); });
+            area.addEventListener('mousemove', move, { passive: true });
+            area.addEventListener('mouseleave', () => hint.classList.remove('show'));
+        })();
+        function scrollToContact(e) { if (e) e.preventDefault(); nxGo('#site-footer'); }
 
         // --- 5. Main Initialization ---
-        window.addEventListener('load', () => {
+        // 不再等所有影片、圖片下載完（window load）才開始，HTML 準備好就啟動，畫面會早很多出現
+        function onReady(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+        window.addEventListener('load', () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); fitFooterEmail(); });
+        onReady(() => {
             // Loader Out
             const loader = document.getElementById('loader');
-            const fx = new TextScramble(document.getElementById('loader-text'));
-            fx.setText("SYSTEM READY. ACCESSING NONXO...").then(() => {
-                setTimeout(() => {
-                    gsap.to(loader, { y: "-100%", duration: 1.2, ease: "power4.inOut", onComplete: () => loader.style.display = "none" });
-                }, 500);
-            });
+            if (loader.style.display !== 'none') {
+                try { sessionStorage.setItem('nonxo-visited', '1'); } catch (e) { }
+                const fx = new TextScramble(document.getElementById('loader-text'));
+                fx.setText("SYSTEM READY. ACCESSING NONXO...").then(() => {
+                    setTimeout(() => {
+                        startHeroIntro();   // 載入畫面一開始往上離開，圈圈就同時開始移動
+                        gsap.to(loader, { y: "-100%", duration: 1.2, ease: "power4.inOut", onComplete: () => { loader.style.display = "none"; } });
+                    }, 500);
+                });
+            }
 
-            // Init Components
-            document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
+            if (loader.style.display === 'none') requestAnimationFrame(() => requestAnimationFrame(startHeroIntro));
+
+            // Init Components（同步已儲存的深淺模式與雜訊層）
+            applyTheme();
             createBackgroundBubbles();
 
-            // 找到原本處理 .scramble-text 的地方（約第 760 行）
+            // 亂碼特效初始化（Manifesto 進場自動解碼一次，hover 可重播且不隱藏文字；支援多行 <br> 換行）
             document.querySelectorAll('.scramble-text').forEach(el => {
                 const fx = new TextScramble(el);
-                const originalText = el.innerHTML;
+                const originalText = el.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
+                const targetText = el.dataset.value || originalText;
+                const manifestoBlock = el.closest('#manifesto-block');
                 let isHovering = false;
+                const trigger = manifestoBlock || el;
 
-                el.addEventListener('mouseenter', () => {
-                    // [修正] 如果正在顯示 Copied!，滑鼠移入不要動
+                // 鎖定多行標題（如 Selected Works → 精選作品）最小寬高，避免字數變短時 hover 區域縮水造成反覆彈跳
+                if (el.classList.contains('sw-heading')) {
+                    const lockBox = () => {
+                        if (isHovering) return;
+                        el.style.minWidth = '';
+                        el.style.minHeight = '';
+                        el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px';
+                        el.style.minHeight = Math.ceil(el.getBoundingClientRect().height) + 'px';
+                    };
+                    lockBox();
+                    window.addEventListener('resize', lockBox, { passive: true });
+                    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockBox);
+                }
+
+                if (manifestoBlock) {
+                    manifestoBlock._autoDecode = () => {
+                        fx.setText(targetText);
+                    };
+                }
+
+                const enter = () => {
                     if (isHovering || el.classList.contains('is-copying')) return;
                     isHovering = true;
-                    fx.setText(el.dataset.value || el.innerText);
-                });
-
-                el.addEventListener('mouseleave', () => {
-                    // [修正] 如果正在顯示 Copied!，滑鼠離開時不要執行還原動畫
+                    fx.setText(targetText);
+                };
+                const leave = () => {
                     if (el.classList.contains('is-copying')) return;
                     isHovering = false;
-                    fx.setText(originalText);
-                });
+                    if (!manifestoBlock) fx.setText(originalText);
+                };
+                trigger.addEventListener('mouseenter', enter);
+                trigger.addEventListener('mouseleave', leave);
+                if (trigger !== el) { trigger.addEventListener('focus', enter); trigger.addEventListener('blur', leave); }
             });
 
             // Hover Effects (全域事件委派 - 解決鼠標卡住 Bug)
@@ -1950,14 +2570,17 @@
                 const target = e.target;
 
                 // 定義所有需要觸發放大效果的選擇器
-                // 包含：連結(a), 按鈕(button), 磁吸按鈕, hover-trigger, 以及您的作品圓圈(.work-float-item)
+                // 包含：連結(a), 按鈕(button), 磁吸按鈕, hover-trigger
                 const isHoverable = target.closest('a') ||
                     target.closest('button') ||
                     target.closest('.magnetic-btn') ||
-                    target.closest('.hover-trigger') ||
-                    target.closest('.work-float-item');
+                    target.closest('.hover-trigger');
 
-                if (isHoverable) {
+                // Hover 作品列／View All Works：隱藏外圈，只留綠點（HC）
+                const onWork = target.closest('.project-list-item, .sw-view-all');
+                if (cursor) cursor.classList.toggle('ring-off', !!onWork);
+
+                if (isHoverable && !onWork) {
                     if (cursor) cursor.classList.add('active');
                     if (cursorDot) cursorDot.style.opacity = '0';
                 } else {
@@ -1967,350 +2590,289 @@
             });
 
 
-            const infoOverlay = document.getElementById('project-info-overlay');
-
-            // 抓取元素
-            const infoClient = document.getElementById('info-client');
-            const infoName = document.getElementById('info-name');
-            const infoCat = document.getElementById('info-category');
-
-            // 初始化特效物件 (加上防呆檢查：確認元素存在才執行 new TextScramble)
-            let clientFx, nameFx, catFx;
-            if (infoClient) clientFx = new TextScramble(infoClient);
-            if (infoName) nameFx = new TextScramble(infoName);
-            if (infoCat) catFx = new TextScramble(infoCat);
-
-            document.querySelectorAll('.work-float-item').forEach(item => {
-                item.addEventListener('mouseenter', () => {
-                    // 1. 讀取資料
-                    const client = item.getAttribute('data-cli') || ""; // 客戶名稱
-                    const name = (item.getAttribute('data-name') || "").replace(/%/g, "\n");
-                    const cat = item.getAttribute('data-cat') || "";
-
-                    // 2. 顯示 Overlay
-                    if (infoOverlay) infoOverlay.style.opacity = '1';
-
-                    // 3. 執行文字動畫 (加上防呆檢查：確認物件存在才 setText)
-                    if (clientFx) clientFx.setText(client);
-                    if (nameFx) nameFx.setText(name);
-                    if (catFx) catFx.setText(`[ ${cat} ]`);
-
-                    // 4. 執行縮放動畫
-                    gsap.to(item, { scale: 1.15, duration: 0.4, ease: "back.out(1.5)", overwrite: "auto" });
-                    item.classList.add('hovering');
-                });
-
-                item.addEventListener('mouseleave', () => {
-                    if (infoOverlay) infoOverlay.style.opacity = '0';
-                    gsap.to(item, { scale: 1, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-                    item.classList.remove('hovering');
-                });
-            });
-
-            // 滑鼠視差 Parallax (防止進場時抖動)
-            if (!isMobile) {
-                window.addEventListener('mousemove', (e) => {
-                    const moveX = e.clientX - window.innerWidth / 2;
-                    const moveY = e.clientY - window.innerHeight / 2;
-
-                    document.querySelectorAll('.work-float-item').forEach(item => {
-                        // 修正：如果正在 Pop 進場動畫中，跳過視差計算以防抖動
-                        if (item.classList.contains('is-popping')) return;
-
-                        const speed = parseFloat(item.getAttribute('data-speed')) || 0.05;
-                        gsap.to(item, {
-                            x: moveX * speed * 2,
-                            y: moveY * speed * 2,
-                            duration: 2,
-                            ease: "power2.out",
-                            overwrite: "auto"
-                        });
-                    });
-                });
-            }
-
             // Start Animation Loop
             requestAnimationFrame(render);
             // 註冊 ScrollTrigger
 
 
-            // --- Featured Projects Database ---
-            const FEATURED_PROJECTS = [
-                {
-                    id: 1,
-                    client: "日月光",
-                    subtitle: "ASE 40 Aniversary",
-                    chineseTitle: "摩爾定律",
-                    englishTitle: "Moore's <br />Law",
-                    descTitle: "在不斷擴張中，看見未來",
-                    desc: "我們集結了台灣 10 位新銳藝術家，攜手為日月光創作這部 40 週年紀念動畫。以無限縮放串連藝術家們的創作視角，讓每一幅畫成為下一個起點。這支動畫將科技的演進轉化為一場不斷擴張的視覺旅程，映照日月光 40 年持續累積、從未停下的創新能量。",
-                    visual: "./img/works/2023/ASE40/IG/2.mp4",
-                    role: "AD / MG",
-                    deliverables: "Commercial",
-                    production: "Redbit",
-                    link: "#",
-                    btnClass: "bg-[#000000] hover:bg-[var(--accent-color)]",
-                    btnTextClass: "text-white group-hover:text-black"
-                },
-                {
-                    id: 2,
-                    client: "國立故宮博物院",
-                    subtitle: "National Palace Museum",
-                    chineseTitle: "故宮國焰‧精彩南院",
-                    englishTitle: "The Palace Museum",
-                    descTitle: "以文物為起點，<br />化作一場屬於南院的國慶盛焰。",
-                    desc: "這是一場讓文物「活過來」的國慶焰火動畫。我們以故宮典藏〈明萬曆鋪絲琺瑯雙龍盤〉為核心，結合無人機、焰火、水舞與建築場域，讓雙龍穿梭故宮南院，將靜態文物轉化為一場專屬於嘉義、屬於國慶的文化盛焰。",
-                    visual: "./img/works/2022/npm/npm-ig-2.mp4",
-                    role: "AD & D / MG / VI",
-                    deliverables: "Commercial",
-                    production: "Redbit",
-                    link: "#",
-                    btnClass: "bg-[#000000] hover:bg-[var(--accent-color)]",
-                    btnTextClass: "text-white group-hover:text-black"
-                },
-                {
-                    id: 3,
-                    client: "衛武營國家藝術文化中心",
-                    subtitle: "NPAC Weiwuying",
-                    chineseTitle: "虛實光影戲劇 -《船愛》",
-                    englishTitle: "Maritime<br />Glow",
-                    descTitle: "我們在高雄，讓歷史、戲曲與光影共鳴",
-                    desc: "我們依據導演與藝術總監的整體構想，負責整場演出的 2D 與 3D 動畫設計，將高雄的歷史、戲曲與音樂轉譯為能與建築對話的舞台影像。透過影像節奏、空間比例與投影結構的設計，讓表演不只是背景，而是成為敘事的一部分，與演員、音樂共同構成屬於台灣的——《船愛》。",
-                    visual: "./img/works/2023/marine/marine-index.png",
-                    role: "2D‧3D / MG & Design",
-                    deliverables: "Projection Visuals",
-                    production: "NONXO",
-                    link: "#",
-                    btnClass: "bg-[#000000] hover:bg-[var(--accent-color)]",
-                    btnTextClass: "text-white group-hover:text-black"
-                },
-                {
-                    id: 4,
-                    client: "台灣設計展",
-                    subtitle: "Taiwan Design Expo '23",
-                    chineseTitle: "新北O起來：城事之視",
-                    englishTitle: "Single<br />Line",
-                    descTitle: "新北：一線之間",
-                    desc: "我們為 2023 台灣設計展「新北 O 起來 」—— 衛星展區打造主題動畫，透過流暢的單線繪畫風格，串連各個站點，生動展現新北市環狀線如何連結城市的過去、現在與未來，詮釋出城市的文化活力與創新精神。",
-                    visual: "./img/works/2024/newcity/city_gif_2.mp4",
-                    role: "AD & D / MG",
-                    deliverables: "City Branding",
-                    production: "Studio NONXO",
-                    link: "https://www.behance.net/gallery/214103825/-Single-Line-New-Taipei-Stories-in-Motion-23",
-                    btnClass: "bg-[#000000] hover:bg-[var(--accent-color)]",
-                    btnTextClass: "text-white group-hover:text-black"
+            // --- Selected Works（資料在 js/works-data.js，與 work.html 共用） ---
+            const SW_CATEGORIES = window.NONXO_CATEGORIES || [];
+            const SW_ALL_WORKS = window.NONXO_WORKS || [];
+            const SELECTED_WORKS = SW_ALL_WORKS
+                .filter(w => w.featured)
+                .slice(0, window.NONXO_FEATURED_MAX || 6)
+                .map((w, i) => ({ ...w, no: String(i + 1).padStart(2, '0') }));
+
+            function renderSelectedWorks() {
+                const listEl = document.getElementById('selected-works-list');
+                const filterContainer = document.getElementById('filter-container');
+                const countDisplay = document.getElementById('project-count');
+                if (!listEl) return;
+
+                if (countDisplay) countDisplay.innerText = `Featured ${SELECTED_WORKS.length} of ${SW_ALL_WORKS.length} Projects`;
+
+                if (filterContainer) {
+                    filterContainer.innerHTML = SW_CATEGORIES.map(cat => `
+                        <button type="button" class="filter-btn magnetic-btn ${cat.id === 'all' ? 'active' : ''}" data-filter="${cat.id}">${cat.label}</button>
+                    `).join('');
+                    filterContainer.querySelectorAll('.magnetic-btn').forEach(el => new Magnetic(el));
                 }
-            ];
 
-            function renderFeaturedProjects() {
-                const visualContainer = document.getElementById('project-visuals-container');
-                const infoContainer = document.getElementById('project-info-container');
-                const creditContainer = document.getElementById('project-credits-container');
-                const totalCounter = document.getElementById('total-counter');
+                listEl.innerHTML = SELECTED_WORKS.map(p => {
+                    const isExt = p.link.startsWith('http');
+                    const isVideo = /\.(mp4|webm|mov)$/i.test(p.media);
+                    const projectCats = Array.isArray(p.category) ? p.category : [p.category];
+                    const catLabels = projectCats.map(catId => SW_CATEGORIES.find(c => c.id === catId)?.label || catId).join(' / ');
+                    const catShort = projectCats.map(catId => {
+                        const c = SW_CATEGORIES.find(x => x.id === catId);
+                        return (c && c.short) || (c && c.label) || catId;
+                    }).join(' / ');
+                    const zhTitle = (p.zhTitle || (p.subtitle || '').split(' - ')[0] || p.title).replace(/"/g, '&quot;');
+                    const enTitle = p.title.replace(/"/g, '&quot;');
+                    const mobileMediaHtml = isVideo
+                        ? `<video data-src="${p.media}" ${p.poster ? `poster="${p.poster}"` : ''} loop muted playsinline preload="none"></video>`
+                        : `<img src="${p.media}" alt="${enTitle}" loading="lazy" decoding="async">`;
 
-                if (!visualContainer || !infoContainer || !creditContainer) return;
-
-                totalCounter.innerText = String(FEATURED_PROJECTS.length).padStart(3, '0');
-
-                let visualsHtml = '';
-                let infoHtml = '';
-                let creditsHtml = '';
-
-                FEATURED_PROJECTS.forEach((p, i) => {
-                    const isFirst = i === 0;
-                    const opacityClass = isFirst ? 'opacity-100' : 'opacity-0';
-                    const pointerClass = isFirst ? '' : 'pointer-events-none';
-
-                    // Visuals
-                    const isVideo = p.visual.endsWith('.mp4');
-                    visualsHtml += `
-                        <div class="project-visual absolute inset-0 w-full h-full z-10 ${opacityClass}" id="vis-${p.id}">
-                            ${isVideo ?
-                            `<video src="${p.visual}" autoplay loop muted playsinline class="w-full h-full object-cover opacity-100"></video>` :
-                            `<img src="${p.visual}" class="w-full h-full object-cover opacity-100 object-top">`
-                        }
-                        </div>
-                    `;
-
-                    // Info
-                    infoHtml += `
-                        <div class="project-info absolute inset-0 flex flex-col justify-center px-8 md:px-12 z-10 ${opacityClass} ${pointerClass}" id="info-${p.id}">
-                            <h3 class="text-[var(--accent-color)] font-medium text-lg md:text-xl mb-2 tracking-wide">
-                                <span class="font-han-UD">${p.client}</span> | ${p.subtitle}
-                            </h3>
-                            <h3 class="font-han-UD font-bold text-lg leading-[0.9] tracking-[.3em] -ml-[0.05em] mb-8 text-[var(--text-color)] hidden md:block">
-                                ${p.chineseTitle}
-                            </h3>
-                            <h2 class="font-bold text-[clamp(2.5rem,5vw,7rem)] leading-[0.9] tracking-tight -ml-[0.05em] mb-24 text-[var(--text-color)]">
-                                ${p.englishTitle}
-                            </h2>
-                            <div class="info-details opacity-0 pl-6 border-l border-[var(--border-color)] w-full md:w-[65%] ml-auto">
-                                <h3 class="font-han-UD font-bold text-lg leading-[1.6] -ml-[0.05em] mt-6 md:mt-0 mb-8 text-[var(--text-color)]">
-                                    ${p.descTitle}
-                                </h3>
-                                <p class="font-mono text-xs md:text-[13px] leading-relaxed text-[var(--secondary-text)] text-justify">
-                                    ${p.desc}
-                                </p>
-                            </div>
-                        </div>
-                    `;
-
-                    // Credits
-                    creditsHtml += `
-                        <div class="project-credits grid grid-cols-2 md:grid-cols-4 w-full ${isFirst ? '' : 'absolute inset-0'} ${opacityClass} ${pointerClass}" id="cred-${p.id}">
-                            <div class="px-4 py-3 md:px-6 md:py-10 flex flex-col justify-between min-h-[100px]">
-                                <span class="font-mono text-[10px] uppercase text-[var(--secondary-text)] opacity-50">Role</span>
-                                <span class="font-mono text-xs font-bold text-[var(--text-color)]">${p.role}</span>
-                            </div>
-                            <div class="px-4 py-3 md:px-6 md:py-10 flex flex-col justify-between min-h-[100px]">
-                                <span class="font-mono text-[10px] uppercase text-[var(--secondary-text)] opacity-50">Deliverables</span>
-                                <span class="font-mono text-xs font-bold text-[var(--text-color)]">${p.deliverables}</span>
-                            </div>
-                            <div class="px-4 py-3 md:px-6 md:py-10 flex flex-col justify-between min-h-[100px]">
-                                <span class="font-mono text-[10px] uppercase text-[var(--secondary-text)] opacity-50">Production</span>
-                                <span class="font-mono text-xs font-bold text-[var(--text-color)]">${p.production}</span>
-                            </div>
-                            <a href="${p.link}" ${p.link.startsWith('http') ? 'target="_blank"' : ''}
-                                class="${p.btnClass} group relative border-l border-[var(--border-color)] px-4 py-3 md:px-6 md:py-12 flex flex-col justify-between min-h-[100px] transition-all duration-300 cursor-pointer overflow-hidden gap-1">
-                                <div class="flex ${p.btnTextClass} items-center justify-between w-full transition-colors duration-300">
-                                    <span class="pl-2 text-sm font-bold tracking-wider leading-relaxed">LAUNCH CASE</span>
-                                    <span class="font-brico font-bold rotate-90 group-hover:translate-x-1 transition-transform">↑</span>
+                    return `
+                        <a href="${p.link}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                            class="project-list-item group hover-trigger"
+                            data-category='${JSON.stringify(projectCats)}' data-media="${p.media}">
+                            <div class="project-list-content">
+                                <div class="sw-col-no font-mono text-xs text-[var(--secondary-text)] pt-1">${p.no}</div>
+                                <div class="sw-col-proj flex flex-col justify-start">
+                                    <div class="project-title-row">
+                                        <h3 class="project-title" data-en="${enTitle}" data-zh="${zhTitle}">${p.title}</h3>
+                                        <span class="project-arrow"><i class="nx-arrow nx-ur"></i></span>
+                                    </div>
+                                    <span class="font-han-UD project-subtitle">${p.subtitle}</span>
                                 </div>
-                            </a>
-                        </div>
+                                <div class="sw-col-cat project-meta-cell opacity-50"><span class="hidden md:inline">${catLabels}</span><span class="md:hidden">${catShort}</span></div>
+                                <div class="sw-col-year project-meta-cell">${p.year}</div>
+                            </div>
+                            <div class="sw-mobile-thumb">${mobileMediaHtml}</div>
+                        </a>
                     `;
+                }).join('');
+
+                // Hover 浮動影片預覽（桌機）
+                const previewEl = document.getElementById('row-preview-container');
+                const previewImg = document.getElementById('preview-img');
+                const previewVideo = document.getElementById('preview-video');
+                window._swPreviewEl = previewEl;
+                window._swPreviewActive = false;
+
+                let hideTimer = null;
+                let currentVideoSrc = '';
+
+                // 列表進場：同一批進入畫面的列依序錯開
+                const swRowObserver = new IntersectionObserver((entries, obs) => {
+                    let k = 0;
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.style.setProperty('--sw-d', (k++ * 0.14) + 's');
+                        entry.target.classList.add('in-view');
+                        obs.unobserve(entry.target);
+                    });
+                }, isMobile
+                    ? { root: null, threshold: 0, rootMargin: "0px 0px -12% 0px" }   // 手機列很高，一露出就開始進場
+                    : { root: null, threshold: 0.2, rootMargin: "0px 0px -60px 0px" });
+
+                listEl.querySelectorAll('.project-list-item').forEach(row => {
+                    swRowObserver.observe(row);
+
+                    const titleEl = row.querySelector('.project-title');
+                    const titleFx = (!isMobile && !reduceMotion && titleEl) ? new TextScramble(titleEl) : null;
+
+                    if (!isMobile) {
+                        row.addEventListener('mouseenter', () => {
+                            if (titleFx && titleEl.dataset.zh) titleFx.setText(titleEl.dataset.zh);
+                            if (!previewEl) return;
+                            clearTimeout(hideTimer);
+                            const media = row.dataset.media;
+                            if (media) {
+                                const isVideo = /\.(mp4|webm|mov)$/i.test(media);
+                                if (isVideo) {
+                                    previewImg.classList.remove('show');
+                                    if (currentVideoSrc !== media) {
+                                        currentVideoSrc = media;
+                                        previewVideo.src = media;
+                                    }
+                                    previewVideo.classList.add('show');
+                                    const pr = previewVideo.play();
+                                    if (pr) pr.catch(() => { });
+                                } else {
+                                    previewVideo.classList.remove('show');
+                                    previewVideo.pause();
+                                    previewImg.src = media;
+                                    previewImg.classList.add('show');
+                                }
+                                window._swPreviewActive = true;
+                                previewEl.classList.add('active');
+                            }
+                        });
+
+                        row.addEventListener('mouseleave', () => {
+                            if (titleFx && titleEl.dataset.en) titleFx.setText(titleEl.dataset.en);
+                            if (!previewEl) return;
+                            window._swPreviewActive = false;
+                            previewEl.classList.remove('active');
+                            hideTimer = setTimeout(() => {
+                                if (!window._swPreviewActive) previewVideo.pause();
+                            }, 280);
+                        });
+                    }
                 });
 
-                visualContainer.innerHTML = visualsHtml;
-                infoContainer.innerHTML = infoHtml;
-                creditContainer.innerHTML = creditsHtml;
+                // 分類篩選動畫（同 work.html）
+                if (filterContainer) {
+                    const filterBtns = filterContainer.querySelectorAll('.filter-btn');
+                    filterBtns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const items = listEl.querySelectorAll('.project-list-item');
+                            const filterValue = btn.getAttribute('data-filter');
+                            const startHeight = listEl.offsetHeight;
+                            listEl.style.height = startHeight + 'px';
+                            listEl.style.overflow = 'hidden';
 
-                // Re-bind Magnetic effect for new buttons
-                document.querySelectorAll('#project-credits-container .magnetic-btn').forEach(el => new Magnetic(el));
+                            gsap.to(items, {
+                                opacity: 0,
+                                y: 10,
+                                duration: 0.2,
+                                stagger: 0.02,
+                                ease: "power2.in",
+                                onComplete: () => {
+                                    filterBtns.forEach(b => b.classList.remove('active'));
+                                    btn.classList.add('active');
+                                    let visibleCount = 0;
+                                    items.forEach(item => {
+                                        let cats = [];
+                                        try { cats = JSON.parse(item.getAttribute('data-category')); } catch (e) { }
+                                        if (filterValue === 'all' || cats.includes(filterValue)) {
+                                            item.classList.remove('is-hidden');
+                                            item.classList.add('in-view');
+                                            visibleCount++;
+                                        } else {
+                                            item.classList.add('is-hidden');
+                                        }
+                                    });
+                                    if (countDisplay) countDisplay.innerText = `Displaying ${visibleCount} Projects`;
+
+                                    listEl.style.height = 'auto';
+                                    const endHeight = listEl.offsetHeight;
+                                    listEl.style.height = startHeight + 'px';
+
+                                    gsap.to(listEl, {
+                                        height: endHeight,
+                                        duration: 0.5,
+                                        ease: "power3.inOut",
+                                        onComplete: () => {
+                                            listEl.style.height = 'auto';
+                                            listEl.style.overflow = 'visible';
+                                            const visibleItems = listEl.querySelectorAll('.project-list-item:not(.is-hidden)');
+                                            gsap.fromTo(visibleItems,
+                                                { opacity: 0, y: 24 },
+                                                { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: "power4.out", clearProps: "transform,opacity" }
+                                            );
+                                            if (window.ScrollTrigger) ScrollTrigger.refresh();
+                                        }
+                                    });
+                                }
+                            });
+                        });
+                    });
+                }
+
+                // 手機版：滑進視窗才載入並播放縮圖影片，離開即暫停省電
+                if (isMobile) {
+                    // 1) 提早一個半螢幕就開始下載（有 poster 先墊著，不會黑一下）
+                    const mobileVideoLoader = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            const v = entry.target;
+                            if (!v.src && v.dataset.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); }
+                            obs.unobserve(v);
+                        });
+                    }, { rootMargin: '150% 0px' });
+                    // 2) 真的進到畫面才播放，離開就暫停省電
+                    const mobileVideoObs = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            const v = entry.target;
+                            if (entry.isIntersecting) {
+                                if (!v.src && v.dataset.src) v.src = v.dataset.src;
+                                const pr = v.play();
+                                if (pr) pr.catch(() => { });
+                            } else {
+                                v.pause();
+                            }
+                        });
+                    }, { rootMargin: '0px 0px' });
+                    listEl.querySelectorAll('.sw-mobile-thumb video').forEach(v => { mobileVideoLoader.observe(v); mobileVideoObs.observe(v); });
+                }
             }
 
-            renderFeaturedProjects();
+            renderSelectedWorks();
 
             gsap.registerPlugin(ScrollTrigger);
-
-            // 確保初始狀態正確
-            document.getElementById("page-counter").innerText = "001";
-
-            // 預設將非第一個專案設為不可見且位移，確保 transition 順暢
-            FEATURED_PROJECTS.forEach((p, i) => {
-                if (i > 0) {
-                    gsap.set([`#info-${p.id}`, `#vis-${p.id}`, `#cred-${p.id}`], { autoAlpha: 0, y: 30 });
-                }
-            });
-
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: ".trigger-container",
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1,
-                    pin: ".sticky-viewport",
-                }
-            });
-
-            // Dynamic Timeline Construction
-            FEATURED_PROJECTS.forEach((p, i) => {
-                const isLast = i === FEATURED_PROJECTS.length - 1;
-
-                // phase 1: Show current description
-                tl.to(`#info-${p.id} .info-details`, { opacity: 1, duration: 1 });
-
-                // phase 2: Transition to next project (if not last)
-                if (!isLast) {
-                    const nextP = FEATURED_PROJECTS[i + 1];
-                    const label = `switch_to_${nextP.id}`;
-
-                    tl.addLabel(label)
-                        // Out - 當前專案往上消失
-                        .to(`#info-${p.id}`, { autoAlpha: 0, y: -30, pointerEvents: "none", duration: 1 }, label)
-                        .to(`#vis-${p.id}`, { autoAlpha: 0, scale: 1.1, duration: 1 }, label)
-                        .to(`#cred-${p.id}`, { autoAlpha: 0, y: -20, pointerEvents: "none", duration: 0.5 }, label)
-
-                        // In - 下一個專案從下往上出現
-                        .to(`#info-${nextP.id}`, { autoAlpha: 1, y: 0, pointerEvents: "auto", duration: 1 }, `${label}+=0.3`)
-                        .to(`#vis-${nextP.id}`, { autoAlpha: 1, scale: 1, y: 0, duration: 1 }, `${label}+=0.3`)
-                        .to(`#cred-${nextP.id}`, { autoAlpha: 1, y: 0, pointerEvents: "auto", duration: 0.5 }, `${label}+=0.5`)
-
-                        // Counter update
-                        .call(() => {
-                            document.getElementById("page-counter").innerText = String(nextP.id).padStart(3, '0');
-                        }, null, `${label}+=0.5`);
-                }
-            });
-
-            // 結尾緩衝
-            tl.to({}, { duration: 1 });
-
             ScrollTrigger.refresh();
+            // 字型載入後版面高度會變，重新計算一次
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ScrollTrigger.refresh(); fitFooterEmail(); });
         });
         // 網點
-        // === p5.js Hero Animation (移植自 work.html) ===
-        const sketch = (p) => {
-            let points = [];
-            let density = 80; // 網點密度，數字越大點越稀疏，對齊 80px 網格
-            let canvas;
+        // === Hero 網點（原本用 p5.js，改成原生 canvas，省下約 1MB 的程式庫）===
+        (function heroDots() {
+            const container = document.getElementById('hero-canvas');
+            if (!container) return;
+            const canvas = document.createElement('canvas');
+            canvas.style.display = 'block';
+            container.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            const DENSITY = 80, MAX_DIST = 200;
+            let points = [], w = 0, h = 0, dpr = 1, color = '#000', running = false, frame = 0;
+            let mx = -9999, my = -9999;
 
-            p.setup = () => {
-                let container = document.getElementById('hero-canvas');
-                canvas = p.createCanvas(container.offsetWidth, container.offsetHeight);
-                canvas.parent('hero-canvas');
-                p.noStroke();
-                createGrid();
-            };
-
-            p.windowResized = () => {
-                let container = document.getElementById('hero-canvas');
-                p.resizeCanvas(container.offsetWidth, container.offsetHeight);
-                createGrid();
-            };
-
-            function createGrid() {
+            function setup() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = container.offsetWidth; h = container.offsetHeight;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 points = [];
-                for (let x = 0; x <= p.width; x += density) {
-                    for (let y = 0; y <= p.height; y += density) {
-                        points.push({ x, y, ox: x, oy: y });
-                    }
-                }
+                for (let x = 0; x <= w; x += DENSITY)
+                    for (let y = 0; y <= h; y += DENSITY) points.push({ x, y, ox: x, oy: y });
             }
-
-            p.draw = () => {
-                p.clear();
-
-                // 讀取當前主題色
-                const bodyStyle = getComputedStyle(document.body);
-                const text = bodyStyle.getPropertyValue('--text-color').trim();
-
-                p.fill(text);
-
-                for (let i = 0; i < points.length; i++) {
-                    let pt = points[i];
-
-                    // 互動邏輯：滑鼠靠近時點點會閃開
-                    let d = p.dist(p.mouseX, p.mouseY, pt.ox, pt.oy);
-                    let maxDist = 200;
-
-                    if (d < maxDist) {
-                        let angle = p.atan2(pt.oy - p.mouseY, pt.ox - p.mouseX);
-                        let move = p.map(d, 0, maxDist, 30, 0);
-                        pt.x = p.lerp(pt.x, pt.ox + p.cos(angle) * move, 0.1);
-                        pt.y = p.lerp(pt.y, pt.oy + p.sin(angle) * move, 0.1);
-                    } else {
-                        pt.x = p.lerp(pt.x, pt.ox, 0.1);
-                        pt.y = p.lerp(pt.y, pt.oy, 0.1);
+            function draw() {
+                if (!running) return;
+                if (frame++ % 30 === 0) color = getComputedStyle(document.body).getPropertyValue('--text-color').trim() || '#000';
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                for (const pt of points) {
+                    const dx = pt.ox - mx, dy = pt.oy - my;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    let tx = pt.ox, ty = pt.oy;
+                    if (d < MAX_DIST) {
+                        const a = Math.atan2(dy, dx), move = 30 * (1 - d / MAX_DIST);
+                        tx += Math.cos(a) * move; ty += Math.sin(a) * move;
                     }
-
-                    p.circle(pt.x, pt.y, 1.5); // 繪製圓點
+                    pt.x += (tx - pt.x) * 0.1; pt.y += (ty - pt.y) * 0.1;
+                    ctx.moveTo(pt.x + 0.75, pt.y);
+                    ctx.arc(pt.x, pt.y, 0.75, 0, Math.PI * 2);
                 }
-            };
-        };
-
-        // 啟動 p5 實例
-        new p5(sketch);
+                ctx.fill();
+                requestAnimationFrame(draw);
+            }
+            document.addEventListener('mousemove', (e) => {
+                if (!running) return;
+                const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+            }, { passive: true });
+            window.addEventListener('resize', setup, { passive: true });
+            // 主視覺離開畫面時停止繪製
+            new IntersectionObserver(([entry]) => {
+                const was = running; running = entry.isIntersecting;
+                if (running && !was) requestAnimationFrame(draw);
+            }).observe(container);
+            setup();
+        })();
         // Page Transitions
         document.querySelectorAll('a[href*="behance.net"], a[href*="instagram.com"]').forEach(link => {
             link.addEventListener('click', function (e) {

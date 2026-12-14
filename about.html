@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -33,11 +33,11 @@
         }
 
         [data-theme="dark"] {
-            --bg-color: #050505;
-            --text-color: #e0e0e0;
+            --bg-color: #17171a;
+            --text-color: #ececea;
             --accent-color: #CCFF00;
-            --border-color: rgba(255, 255, 255, 0.15);
-            --secondary-text: #666;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --secondary-text: #9a9ca3;
             --logo-filter: invert(1);
         }
 
@@ -140,7 +140,7 @@
         }
 
         [data-theme="dark"] .glass-header {
-            background: rgba(5, 5, 5, 0.8);
+            background: rgba(23, 23, 26, 0.72);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -274,9 +274,21 @@
         }
     </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+    <!-- Adobe Fonts：Brisbane（只用它的箭頭字元，見 css/nx-arrow.css） -->
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'ubt0avx',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
 </head>
 
-<body>
+<body data-theme="dark">
     <!-- [Global] Noise & Cursor -->
     <div class="noise-overlay" id="noise-layer"></div>
     <div id="cursor"></div>
@@ -293,10 +305,6 @@
                 <img src="./img/nonxo-logo.svg" alt="STUDIO NONXO" class="h-8 w-auto hidden md:block logo-adaptive">
             </a>
             <div class="flex flex-col items-end gap-2">
-                <button id="system-toggle"
-                    class="magnetic-btn font-mono text-[10px] text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 uppercase tracking-widest hover:bg-[var(--accent-color)] hover:text-black transition-colors">
-                    THEME: SWITCH
-                </button>
                 <nav class="flex gap-6 text-xs font-bold uppercase tracking-wide" style="color: var(--text-color);">
                     <a href="work.html" class="magnetic-btn hover:text-[var(--accent-color)] transition-colors">Work</a>
                     <a href="studio.html"
@@ -409,14 +417,14 @@
                             class="p-8 border-r border-[var(--border-color)] hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-colors duration-300">
                             <a href="#" class="block w-full h-full flex flex-col justify-between">
                                 <span class="font-mono text-xs opacity-50">LINKEDIN</span>
-                                <span class="text-lg font-bold">Connect →</span>
+                                <span class="text-lg font-bold">Connect <i class="nx-arrow"></i></span>
                             </a>
                         </div>
                         <div
                             class="p-8 hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] transition-colors duration-300">
                             <a href="#" class="block w-full h-full flex flex-col justify-between">
                                 <span class="font-mono text-xs opacity-50">INSTAGRAM</span>
-                                <span class="text-lg font-bold">Follow →</span>
+                                <span class="text-lg font-bold">Follow <i class="nx-arrow"></i></span>
                             </a>
                         </div>
                     </div>
@@ -596,12 +604,7 @@
         }
 
         // --- 6. THEME TOGGLE ---
-        const toggleBtn = document.getElementById('system-toggle');
-        toggleBtn.addEventListener('click', () => {
-            const body = document.body;
-            const isDark = body.getAttribute('data-theme') === 'dark';
-            if (isDark) { body.removeAttribute('data-theme'); } else { body.setAttribute('data-theme', 'dark'); }
-        });
+        // 全站固定炭灰深色（已移除深淺切換）
 
         // Noise Generation
         function generateNoise() {

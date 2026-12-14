@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -38,12 +38,12 @@
 
         [data-theme="dark"] {
             /* Dark Mode Overrides */
-            --bg-color: #080808;
-            --hi-bg-color: #e8e8e8;
-            --text-color: #e8e8e8;
+            --bg-color: #17171a;
+            --hi-bg-color: #ececea;
+            --text-color: #ececea;
             --accent-color: #CCFF00;
-            --border-color: rgba(255, 255, 255, 0.15);
-            --secondary-text: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --secondary-text: #9a9ca3;
             --logo-filter: invert(1);
         }
 
@@ -355,7 +355,7 @@
         }
 
         [data-theme="dark"] .glass-header {
-            background: rgba(8, 8, 8, 0.9);
+            background: rgba(23, 23, 26, 0.72);
         }
 
         .logo-adaptive {
@@ -364,11 +364,23 @@
         }
     </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+    <!-- Adobe Fonts：Brisbane（只用它的箭頭字元，見 css/nx-arrow.css） -->
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'ubt0avx',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
 </head>
 
-<body class="w-full relative selection:bg-[var(--accent-color)] selection:text-black">
+<body data-theme="dark" class="w-full relative selection:bg-[var(--accent-color)] selection:text-black">
     <!-- 0. LOADER -->
-    <div id="loader">
+    <div id="loader" style="display:none">
         <div id="loader-text" class="font-mono text-xs tracking-widest uppercase">Initializing Studio NONXO...</div>
     </div>
 
@@ -384,10 +396,6 @@
             <img src="./img/nonxo-logo.svg" alt="STUDIO NONXO" class="h-6 md:h-8 w-auto logo-adaptive">
         </a>
         <div class="flex flex-col items-end gap-2">
-            <button id="system-toggle"
-                class="font-mono text-[10px] text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 uppercase font-bold hover:bg-[var(--accent-color)] hover:text-black transition-colors mb-1">
-                SYSTEM: ONLINE
-            </button>
             <nav class="flex gap-6 text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--text-color)]">
                 <a href="work.html" class="hover:text-[var(--accent-color)] transition-colors">Work</a>
                 <a href="studio.html" class="hover:text-[var(--accent-color)] transition-colors">Studio</a>
@@ -449,7 +457,7 @@
                     <!-- Bottom Indicator -->
                     <div class="absolute bottom-12 right-6 md:right-12 z-20 reveal-up delay-500 hidden md:block">
                         <div class="animate-bounce">
-                            <span class="font-brico text-4xl">↓</span>
+                            <span class="font-brico text-4xl"><i class="nx-arrow nx-d"></i></span>
                         </div>
                     </div>
                 </div>
@@ -497,7 +505,7 @@
                         <a href="https://www.behance.net/gallery/160739463/The-Palace-Museum-Pyrotechnics-"
                             target="_blank"
                             class="font-mono text-xs underline decoration-[var(--accent-color)] hover:text-[var(--accent-color)] transition-colors">
-                            VIEW ON BEHANCE ↗
+                            VIEW ON BEHANCE <i class="nx-arrow nx-ur"></i>
                         </a>
                     </div>
 
@@ -852,7 +860,7 @@
                                     class="text-xl/relaxed md:text-4xl/relaxed text-[var(--text-color)] lazy-text delay-200 text-justify">
                                     故事的開端，往往是一團團未經整理的雜訊。<br class="hidden md:inline" />我們透過視覺、動態與敘事，<br />
                                     <a href="./studio.html" class="sweep-link font-medium group">
-                                        <span class="text-4xl arrow-left text-[var(--accent-color)] rotate-90">↑</span>
+                                        <span class="text-4xl arrow-left text-[var(--accent-color)]"><i class="nx-arrow"></i></span>
                                         <span class="text-[var(--accent-color)] scramble-text hidden md:inline"
                                             data-value="於混亂之中，找出值得被看見的那一部分。">__________</span>
                                     </a>
@@ -869,7 +877,7 @@
                                         <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
                                         <span
                                             class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
-                                            <div class="text-xl rotate-45 inline-flex">↑</div>
+                                            <div class="text-xl inline-flex"><i class="nx-arrow nx-ur"></i></div>
                                         </span>
                                     </span>
                                 </div>
@@ -882,7 +890,7 @@
                                         <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
                                         <span
                                             class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
-                                            <div class="text-xl rotate-45 inline-flex">↑</div>
+                                            <div class="text-xl inline-flex"><i class="nx-arrow nx-ur"></i></div>
                                         </span>
                                     </span>
                                 </div>
@@ -957,7 +965,7 @@
 
                 // Theme / Noise Init
                 if (document.getElementById('noise-layer')) {
-                    document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
+                    document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
                 }
 
                 // Lazy Observer
@@ -1115,20 +1123,7 @@
                 return canvas.toDataURL();
             }
 
-            const toggleBtn = document.getElementById('system-toggle');
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', () => {
-                    const body = document.body;
-                    const isDark = body.getAttribute('data-theme') === 'dark';
-                    if (isDark) {
-                        body.removeAttribute('data-theme'); toggleBtn.innerText = 'SYSTEM: ONLINE';
-                        document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
-                    } else {
-                        body.setAttribute('data-theme', 'dark'); toggleBtn.innerText = 'SYSTEM: OFFLINE';
-                        document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
-                    }
-                });
-            }
+            // 全站固定炭灰深色（已移除深淺切換）
 
             function handleEmailClick(e) {
                 e.preventDefault();

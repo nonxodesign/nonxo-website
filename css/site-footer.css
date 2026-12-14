@@ -1,0 +1,316 @@
+/* 從首頁 index.html 移植的 Contact / Footer 樣式（個案頁共用）*/
+.swiss-grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            width: 100%;
+        }
+.sweep-link {
+            background-color: var(--accent-color);
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 0em 0.5em;
+            margin-top: 0.2em;
+            margin-left: -0.5em;
+            color: var(--text-color);
+            text-decoration: none;
+            z-index: 1;
+            transition: transform 0.6s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+            will-change: transform;
+        }
+.sweep-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: black;
+            z-index: -1;
+            transition: width 0.6s var(--ease-out-expo);
+        }
+.arrow-left {
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif;
+            transition: all 0.6s var(--ease-out-expo);
+        }
+.manifesto-key-m {
+            white-space: nowrap;
+            font-size: min(1em, calc((100vw - 3.5rem) / 18.4));
+        }
+#manifesto-block {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+#manifesto-block .sweep-link {
+            background-color: var(--text-color);
+            border-radius: 0;
+            transition: background-color 0.4s var(--ease-out-expo), transform 0.6s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+        }
+#manifesto-block .sweep-link .scramble-text,
+#manifesto-block .sweep-link .manifesto-key-m {
+            color: #111 !important;
+        }
+@media (min-width: 768px) {
+    #manifesto-block:hover .sweep-link,
+            #manifesto-block:focus-visible .sweep-link {
+                transform: translateX(40px);
+                background-color: var(--accent-color);
+            }
+    #manifesto-block:hover .sweep-link .scramble-text,
+            #manifesto-block:focus-visible .sweep-link .scramble-text {
+                color: #111 !important;
+            }
+    #manifesto-block:hover .sweep-link .arrow-left,
+            #manifesto-block:focus-visible .sweep-link .arrow-left {
+                opacity: 1;
+                left: -30px;
+            }
+    #manifesto-block .sweep-link::before {
+                display: none;
+            }
+}
+.sweep-link:hover {
+            transform: translateX(40px);
+            color: var(--bg-color) !important;
+        }
+.sweep-link:hover::before {
+            width: 100%;
+        }
+.sweep-link:hover .arrow-left {
+            opacity: 1;
+            left: -30px;
+        }
+.re-experience-title {
+            line-height: 0.85;
+        }
+@media (max-width: 768px) {
+    .sweep-link {
+                background-color: transparent !important;
+            }
+    #manifesto-block .sweep-link {
+                background-color: var(--accent-color) !important;
+                color: #111 !important;
+                padding: 0.12em 0.45em;
+            }
+}
+@media (min-width: 2000px) {
+    .swiss-grid-container,
+        section.h-screen .flex.justify-between {
+                max-width: 1800px;
+                margin: 0 auto;
+            }
+}
+#copy-hint {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            pointer-events: none;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: #e8e8e8;
+            background: #111;
+            padding: 6px 10px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+#copy-hint.show {
+            opacity: 1;
+        }
+#footer-email-link.is-copying {
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+#footer-anchor:hover #footer-email-link.is-copying {
+            color: #111 !important;
+        }
+@media (max-width: 767px) {
+    #manifesto-block p { text-align: left !important; }
+    #manifesto-block .nb-m { white-space: nowrap; }
+}
+#site-footer {
+            z-index: 30;
+            box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.35);
+        }
+#site-footer [data-layer] {
+            opacity: 0;
+            transform: translateY(56px);
+            
+            transition-property: opacity, transform, color, background-color, border-color;
+            transition-duration: 0.9s, 1.2s, 0.4s, 0.3s, 0.3s;
+            transition-timing-function: ease, cubic-bezier(0.16, 1, 0.3, 1), ease, ease, ease;
+            transition-delay: 0s;
+        }
+#site-footer.is-in [data-layer] {
+            opacity: 1;
+            transform: none;
+            --d: calc(var(--layer, 0) * 0.14s + 0.25s);
+            transition-delay: var(--d), var(--d), 0s, 0s, 0s;
+        }
+@media (max-width: 767px) {
+    #site-footer [data-layer] { opacity: 1; transform: none; }
+}
+#site-footer {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--header-h, 0px);
+        }
+#site-footer > .swiss-grid-container {
+            flex: 1;
+            grid-template-rows: auto auto auto auto 1fr;
+            align-content: stretch;
+        }
+@media (min-width: 768px) {
+    #site-footer > .swiss-grid-container {
+                grid-template-rows: auto auto auto 1fr;
+            }
+}
+@media (min-width: 768px) {
+    #site-footer .clients-strip {
+                padding-top: clamp(1.4rem, 3.6vh, 3.5rem);
+                padding-bottom: clamp(1.4rem, 3.6vh, 3.5rem);
+            }
+    #site-footer .clients-list {
+                font-size: 12px;
+            }
+    #site-footer .clients-list {
+                gap: 0.5rem 0.9rem;
+            }
+    #site-footer .clients-track .clients-list {
+                padding-right: 0.9rem;
+            }
+    #site-footer .re-experience-title {
+                font-size: clamp(1.75rem, min(3.4vw, 5vh), 3rem);
+            }
+    #site-footer .col-span-12.md\:col-span-4 > div,
+            #manifesto-block {
+                padding-top: clamp(1.25rem, 4vh, 3rem) !important;
+                padding-bottom: clamp(1.25rem, 4vh, 3rem) !important;
+            }
+    #manifesto-block p {
+                font-size: clamp(1.25rem, min(2.5vw, 3.6vh), 2.25rem) !important;
+                line-height: 1.6 !important;
+            }
+    #site-footer .grid > a > div {
+                padding-top: clamp(1rem, 3.2vh, 3rem) !important;
+                padding-bottom: clamp(1rem, 3.2vh, 3rem) !important;
+            }
+    #footer-anchor {
+                padding-top: clamp(1.25rem, 4vh, 3rem) !important;
+                padding-bottom: clamp(1.25rem, 4vh, 3rem) !important;
+            }
+}
+.clients-strip {
+            grid-column: span 12 / span 12;
+            border-bottom: 1px solid var(--border-color);
+            padding: 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+@media (min-width: 768px) {
+    .clients-strip {
+                padding: 1.75rem 3rem;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+}
+.clients-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1.75rem;
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--secondary-text);
+        }
+.clients-list span {
+            white-space: nowrap;
+        }
+.clients-marquee {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+.clients-track {
+            display: flex;
+            width: max-content;
+            animation: clients-marquee 38s linear infinite;
+            will-change: transform;
+        }
+.clients-track .clients-list {
+            flex: none;
+            flex-wrap: nowrap;
+            padding-right: 1.75rem;
+        }
+@keyframes clients-marquee {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+@media (prefers-reduced-motion: reduce) {
+    .clients-track { animation: none; width: 100%; }
+    .clients-track .clients-list { flex-wrap: wrap; flex: 1 1 auto; }
+    .clients-track .clients-list[aria-hidden] { display: none; }
+    .clients-marquee { -webkit-mask-image: none; mask-image: none; }
+}
+.clients-sep {
+            opacity: 0.3;
+        }
+.footer-mailto-link {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 5px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--secondary-text);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+@media (min-width: 768px) {
+    .footer-mailto-link {
+                top: 3rem;
+                right: 3rem;
+            }
+}
+#footer-anchor:hover .footer-mailto-link {
+            color: #111;
+            border-color: rgba(17, 17, 17, 0.45);
+        }
+.footer-mailto-link:hover {
+            background-color: #111;
+            color: var(--accent-color) !important;
+            border-color: #111 !important;
+        }
+.footer-inquiry-note {
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            opacity: 0.75;
+            margin-top: 0.5rem;
+        }

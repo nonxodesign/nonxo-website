@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
         rel="stylesheet">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="./js/works-data.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -43,12 +43,12 @@
 
         [data-theme="dark"] {
             /* DARK MODE */
-            --bg-color: #080808;
-            --hi-bg-color: #e8e8e8;
-            --text-color: #e8e8e8;
+            --bg-color: #17171a;
+            --hi-bg-color: #ececea;
+            --text-color: #ececea;
             --accent-color: #CCFF00;
-            --border-color: rgba(255, 255, 255, 0.15);
-            --secondary-text: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --secondary-text: #9a9ca3;
             --logo-filter: invert(1);
         }
 
@@ -108,13 +108,15 @@
 
         /* --- Header --- */
         .glass-header {
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             background: rgba(235, 235, 235, 0.6);
             border-bottom: 1px solid var(--border-color);
+            border-radius: 0;
         }
 
         [data-theme="dark"] .glass-header {
-            background: rgba(8, 8, 8, 0.75);
+            background: rgba(23, 23, 26, 0.72);
         }
 
         .glass-header {
@@ -129,29 +131,27 @@
             transition: filter 0.6s;
         }
 
-        /* --- Grid & Sweep Effects --- */
+        /* --- Grid & Sweep Effects (僅限 Selected Works Hero 區塊內以提升效能) --- */
         .blueprint-bg {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 100vh;
+            height: 100%;
             background-size: 80px 80px;
             background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px), linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
-            mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
             pointer-events: none;
             opacity: 0.5;
-            z-index: 1;
+            z-index: 0;
         }
 
         #hero-canvas {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 100vh;
-            z-index: 2;
+            height: 100%;
+            z-index: 1;
             pointer-events: none;
         }
 
@@ -331,9 +331,20 @@
             color: var(--accent-color);
         }
 
+        /* 作品列 hover 箭頭：跟標題字一樣大（HC）——字級同標題，字形放大到約等於大寫字高 */
+        .project-list-item .project-arrow {
+            font-size: 1.875rem;
+            line-height: 1;
+        }
+        @media (min-width: 768px) {
+            .project-list-item .project-arrow { font-size: 3rem; }
+        }
+        .project-list-item .project-arrow .nx-arrow::before {
+            font-size: 1.2em;
+        }
+
         .project-list-item:hover .project-arrow {
             opacity: 1;
-            rotate: 45deg;
             transform: translateX(0);
         }
 
@@ -370,8 +381,24 @@
             pointer-events: none;
             z-index: 9999;
             transform: translate(-50%, -50%);
-            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.25s;
             mix-blend-mode: difference;
+        }
+
+        /* 桌機隱藏系統游標，只用自訂的綠點＋外圈（帶延遲，HC：鼠標本身也要慢一點） */
+        @media (hover: hover) and (pointer: fine) {
+            html, html * {
+                cursor: none !important;
+            }
+        }
+
+        /* Hover 作品列：隱藏外圈，只留綠點（HC） */
+        #cursor.ring-off {
+            opacity: 0 !important;
+        }
+
+        #cursor-dot.dot-on {
+            opacity: 1 !important;
         }
 
         #cursor.active {
@@ -445,8 +472,222 @@
         }
 
         #footer-email-link.is-copying {
-            color: var(--accent-color) !important;
+            color: var(--text-color);
             transition: color 0.3s ease;
+        }
+
+        #footer-anchor:hover #footer-email-link.is-copying {
+            color: #111 !important;
+        }
+
+        /* Footer（完全同步 index.html：無限循環跑馬燈、Manifesto、Open Mail App、Copy Hint） */
+        .social-cta {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .group:hover .social-cta {
+            color: #111;
+        }
+
+        #manifesto-block {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        #manifesto-block .sweep-link {
+            background-color: var(--accent-color);
+            color: #111 !important;
+            border-radius: 0;
+            padding: 0.12em 0.45em;
+            transition: background-color 0.4s var(--ease-out-expo), transform 0.6s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+        }
+        #manifesto-block .sweep-link .scramble-text,
+        #manifesto-block .sweep-link .manifesto-key-m {
+            color: #111 !important;
+        }
+
+        /* 手機版作品列背景縮圖（往右漸層淡出）與排版微調 */
+        .project-list-item {
+            position: relative;
+        }
+        .project-list-content {
+            position: relative;
+            z-index: 1;
+        }
+        .project-row-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.36;
+            -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 55%, transparent 100%);
+            mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 55%, transparent 100%);
+        }
+        .project-row-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        @media (min-width: 768px) {
+            .project-row-bg {
+                display: none;
+            }
+        }
+        @media (max-width: 767px) {
+            .project-list-item {
+                padding: 1.5rem 0.5rem !important;
+            }
+            .project-title {
+                font-size: 1.35rem !important;
+                line-height: 1.15 !important;
+            }
+            .project-subtitle-m {
+                font-size: 0.78rem !important;
+                line-height: 1.55 !important;
+                margin-top: 0.35rem !important;
+                opacity: 0.78 !important;
+            }
+        }
+        @media (min-width: 768px) {
+            #manifesto-block:hover .sweep-link,
+            #manifesto-block:focus-visible .sweep-link {
+                transform: translateX(40px);
+                background-color: var(--text-color);
+            }
+            #manifesto-block:hover .sweep-link .scramble-text,
+            #manifesto-block:focus-visible .sweep-link .scramble-text {
+                color: var(--bg-color) !important;
+            }
+            #manifesto-block:hover .sweep-link .arrow-left,
+            #manifesto-block:focus-visible .sweep-link .arrow-left {
+                opacity: 1;
+                left: -30px;
+            }
+            #manifesto-block .sweep-link::before {
+                display: none;
+            }
+        }
+
+        .clients-strip {
+            grid-column: span 12 / span 12;
+            border-bottom: 1px solid var(--border-color);
+            padding: 2.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .clients-strip {
+                padding: 1.75rem 3rem;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+        }
+        .clients-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1.75rem;
+            font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--secondary-text);
+        }
+        .clients-list span {
+            white-space: nowrap;
+        }
+        .clients-marquee {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+        .clients-track {
+            display: flex;
+            width: max-content;
+            animation: clients-marquee 38s linear infinite;
+            will-change: transform;
+        }
+        .clients-track .clients-list {
+            flex: none;
+            flex-wrap: nowrap;
+            padding-right: 1.75rem;
+        }
+        @keyframes clients-marquee {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .clients-track { animation: none; width: 100%; }
+            .clients-track .clients-list { flex-wrap: wrap; flex: 1 1 auto; }
+            .clients-track .clients-list[aria-hidden] { display: none; }
+            .clients-marquee { -webkit-mask-image: none; mask-image: none; }
+        }
+        .clients-sep {
+            opacity: 0.3;
+        }
+
+        .footer-mailto-link {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 5px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--secondary-text);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        @media (min-width: 768px) {
+            .footer-mailto-link {
+                top: 3rem;
+                right: 3rem;
+            }
+        }
+        #footer-anchor:hover .footer-mailto-link {
+            color: #111;
+            border-color: rgba(17, 17, 17, 0.45);
+        }
+        .footer-mailto-link:hover {
+            background-color: #111;
+            color: var(--accent-color) !important;
+            border-color: #111 !important;
+        }
+
+        #copy-hint {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            pointer-events: none;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: #e8e8e8;
+            background: #111;
+            padding: 6px 10px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        #copy-hint.show {
+            opacity: 1;
         }
 
         /* --- Mobile --- */
@@ -475,9 +716,21 @@
         }
     </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
+    <!-- Adobe Fonts：Brisbane（只用它的箭頭字元，見 css/nx-arrow.css） -->
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'ubt0avx',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
 </head>
 
-<body>
+<body data-theme="dark">
     <div id="fade-overlay"
         style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#fff; z-index:10001; pointer-events:none; opacity:0;">
     </div>
@@ -493,11 +746,11 @@
     <div id="cursor"></div>
     <div id="cursor-dot"></div>
 
-    <div id="loader">
+    <div id="loader" style="display:none">
         <div id="loader-text" class="font-mono text-xs tracking-widest uppercase">Initializing Works...</div>
     </div>
 
-    <!-- Header (Index) -->
+    <!-- Header（同步 index.html） -->
     <header
         class="glass-header fixed top-0 left-0 w-full px-6 py-4 md:px-12 md:py-8 flex justify-between items-center z-[100] transition-all duration-500">
         <a href="index.html" class="hover-trigger block">
@@ -505,45 +758,44 @@
                 class="h-8 md:h-10 w-auto block md:hidden logo-adaptive">
             <img src="./img/nonxo-logo.svg" alt="STUDIO NONXO" class="h-8 md:h-10 w-auto hidden md:block logo-adaptive">
         </a>
-        <div class="flex flex-col items-end gap-2">
-            <button id="system-toggle"
-                class="magnetic-btn font-mono text-[10px] md:text-xs text-[var(--accent-color)] border border-[var(--accent-color)] px-2 py-1 md:px-3 hover:bg-[var(--accent-color)] hover:text-[var(--bg-color)] transition-all cursor-pointer uppercase font-bold tracking-widest">
-                SYSTEM: ONLINE
-            </button>
+        <div class="flex items-center gap-4 md:gap-6">
             <nav class="flex gap-4 md:gap-6 text-[10px] md:text-sm font-bold" style="color: var(--text-color);">
                 <a href="work.html"
                     class="magnetic-btn hover-trigger text-[var(--accent-color)] decoration-1 underline-offset-4">Work</a>
                 <a href="studio.html"
                     class="magnetic-btn hover-trigger hover:underline decoration-1 underline-offset-4">Studio</a>
-                <a href="index.html#footer-anchor"
+                <a href="#footer-anchor" onclick="scrollToContact(event)"
                     class="magnetic-btn hover-trigger hover:underline decoration-1 underline-offset-4">Contact</a>
             </nav>
         </div>
     </header>
 
-    <main class="relative w-full min-h-screen pt-32 pb-0 z-10 flex flex-col justify-between ">
-        <div class="blueprint-bg"></div>
-        <div id="hero-canvas" class="opacity-60 mix-blend-multiply dark:mix-blend-screen"></div>
-        <!-- Hero Section (Combined) -->
-        <section class="px-6 md:px-12 mb-12 relative z-10">
-            <div
-                class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[var(--border-color)] pb-8">
-                <div>
-                    <div class="font-mono text-xs text-[var(--accent-color)] mb-4 reveal-up tracking-widest">///
-                        ARCHIVE_INDEX</div>
-                    <h1
-                        class="font-space text-6xl md:text-9xl font-bold tracking-tighter leading-none reveal-up delay-100 mix-blend-difference">
-                        Selected<br>Works</h1>
-                </div>
+    <main class="relative w-full min-h-screen pb-0 z-10 flex flex-col justify-between ">
+        <!-- Hero Section：背景網格與互動網點只限此區塊內以提升效能 -->
+        <section id="works-hero" class="relative overflow-hidden pt-32 px-6 md:px-12 pb-12 z-10">
+            <div class="blueprint-bg"></div>
+            <div id="hero-canvas" class="opacity-60 mix-blend-multiply dark:mix-blend-screen"></div>
+            <div class="relative z-10">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[var(--border-color)] pb-8">
+                    <div>
+                        <div class="font-mono text-xs text-[var(--accent-color)] mb-4 reveal-up tracking-widest">///
+                            ARCHIVE_INDEX</div>
+                        <h1
+                            class="font-space text-6xl md:text-9xl font-bold tracking-tighter leading-none reveal-up delay-100 mix-blend-difference scramble-text hover-trigger"
+                            data-value="精選&#10;作品">
+                            Selected<br>Works</h1>
+                    </div>
 
-                <div id="filter-container"
-                    class="flex flex-wrap gap-2 md:gap-4 font-mono text-[10px] md:text-xs mt-8 md:mt-0 lazy-fade-up">
-                    <!-- Filter buttons will be rendered here by JavaScript -->
+                    <div id="filter-container"
+                        class="flex flex-wrap gap-2 md:gap-4 font-mono text-[10px] md:text-xs mt-8 md:mt-0 lazy-fade-up">
+                        <!-- Filter buttons will be rendered here by JavaScript -->
+                    </div>
                 </div>
-            </div>
-            <div class="flex justify-between font-mono text-[10px] text-[var(--secondary-text)] pt-4 opacity-70">
-                <span>ARCHIVE: 2021-2026</span>
-                <span id="project-count">Displaying 8 Projects</span>
+                <div class="flex justify-between font-mono text-[10px] text-[var(--secondary-text)] pt-4 opacity-70">
+                    <span>ARCHIVE: 2021-2026</span>
+                    <span id="project-count">Displaying 8 Projects</span>
+                </div>
             </div>
         </section>
 
@@ -559,7 +811,7 @@
 
             <div id="work-list">
                 <!-- 💡 提示：這裡現在是空的，因為所有作品都會由下方的 JavaScript 自動生成。
-                     如果您要新增作品，請滑到檔案最底部的 <script> 區塊，找到 "const projects" 陣列進行修改。 -->
+                     如果您要新增作品，請修改 js/works-data.js（首頁精選也讀同一份）。 -->
             </div>
 
 
@@ -568,11 +820,20 @@
             </div>
         </section>
 
-        <Footer class="w-full bg-[var(--bg-color)] z-10 relative ">
-            <div class="absolute top-0 left-0 w-full lazy-line lazy-trigger"></div>
+        <!-- Footer（完全同步 index.html） -->
+        <footer id="site-footer" class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative border-t border-[var(--border-color)]">
             <div class="swiss-grid-container">
+                <div class="clients-strip lazy-group lazy-trigger">
+                    <span class="font-mono text-[10px] md:text-xs tracking-widest uppercase text-[var(--accent-color)] shrink-0">/// WORKED_WITH</span>
+                    <div class="clients-marquee lazy-fade-up" aria-label="Dior / VOGUE / ASE 日月光 / 國立故宮博物院 / 衛武營 / 高雄電影節 / 台灣設計展 / Volkswagen / MINI / Jaguar / Heineken / Hahow">
+                        <div class="clients-track">
+                            <div class="clients-list"><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>ASE 日月光</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow</span><span class="clients-sep" aria-hidden="true">/</span></div>
+                            <div class="clients-list" aria-hidden="true"><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>ASE 日月光</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow</span><span class="clients-sep" aria-hidden="true">/</span></div>
+                        </div>
+                    </div>
+                </div>
                 <div
-                    class="col-span-12 md:col-span-4 border-r  md:border-b-0 border-[var(--border-color)] relative flex flex-col lazy-group lazy-trigger ">
+                    class="col-span-12 md:col-span-4 border-r md:border-b-0 border-[var(--border-color)] relative flex flex-col lazy-group lazy-trigger ">
                     <div class="relative z-10 p-6 md:p-12">
                         <div class="lazy-mask mb-4"><span
                                 class="text-xs text-[var(--accent-color)] block lazy-text font-mono">///
@@ -583,45 +844,46 @@
                     </div>
                 </div>
                 <div class="col-span-12 md:col-span-8 flex flex-col">
-                    <div class="w-full lazy-trigger"></div>
-                    <div class="p-6 md:p-12 flex flex-col justify-center lazy-group lazy-trigger ">
+                    <div id="manifesto-block" tabindex="0" role="link" aria-label="了解 Studio NONXO" class="hover-trigger cursor-pointer p-6 md:p-12 flex flex-col justify-center lazy-group lazy-trigger"
+                        onclick="if (!event.target.closest('a')) location.href='./studio.html'"
+                        onkeydown="if (event.key === 'Enter') location.href='./studio.html'">
                         <div class="lazy-mask">
                             <p
                                 class="text-xl/relaxed md:text-4xl/relaxed text-[var(--text-color)] lazy-text delay-200 text-justify">
                                 故事的開端，往往是一團團未經整理的雜訊。<br class="hidden md:inline" />我們透過視覺、動態與敘事，<br />
                                 <a href="./studio.html" class="sweep-link font-medium group">
-                                    <span class="text-4xl arrow-left text-[var(--accent-color)] rotate-90">↑</span>
-                                    <span class="text-[var(--accent-color)] scramble-text hidden md:inline"
-                                        data-value="於混亂之中，找出值得被看見的那一部分。">__________</span>
+                                    <span class="text-4xl arrow-left text-[var(--accent-color)]"><i class="nx-arrow"></i></span>
+                                    <span class="scramble-text hidden md:inline"
+                                        data-value="於混亂之中，找出值得被看見的那一部分。">於混亂之中，找出值得被看見的那一部分。</span>
                                     <span
-                                        class="dark:bg-gray-800 rounded text-[var(--accent-color)] md:hidden">於混亂之中，<br />找出值得被看見的那一部分。</span>
+                                        class="manifesto-key-m md:hidden">於混亂之中，<br />找出值得被看見的那一部分。</span>
                                 </a>
                             </p>
                         </div>
                     </div>
                     <div class="w-full lazy-line lazy-trigger"></div>
                     <div class="grid grid-cols-2 md:grid-cols-2 w-full">
-                        <a href="https://www.behance.net/studiononxo"
-                            class="hover-trigger group block border-r  md:border-r border-[var(--border-color)]">
+                        <a href="https://www.behance.net/studiononxo" rel="noopener noreferrer"
+                            class="hover-trigger group block border-r border-b md:border-b-0 md:border-r border-[var(--border-color)]">
                             <div
                                 class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-100">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
                                     <span
-                                        class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
-                                        <div class="text-xl rotate-45 inline-flex">↑</div>
+                                        class="social-cta text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Connect
+                                        <div class="text-xl inline-flex"><i class="nx-arrow nx-ur"></i></div>
                                     </span>
                                 </span>
                             </div>
                         </a>
-                        <a href="https://www.instagram.com/nonxo.studio/" class="hover-trigger group block">
+                        <a href="https://www.instagram.com/nonxo.studio/" rel="noopener noreferrer" class="hover-trigger group block">
                             <div
                                 class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-200">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
                                     <span
-                                        class="text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
-                                        <div class="text-xl rotate-45 inline-flex">↑</div>
+                                        class="social-cta text-xl font-bold group-hover:translate-x-2 transition-transform inline-block">Follow
+                                        <div class="text-xl inline-flex"><i class="nx-arrow nx-ur"></i></div>
                                     </span>
                                 </span>
                             </div>
@@ -629,36 +891,40 @@
                     </div>
 
                 </div>
-                <div id="footer-anchor"
+                <div id="footer-anchor" tabindex="0" role="button" aria-label="點擊複製聯絡信箱 info@nonxo.studio"
                     class="border-t border-[var(--border-color)] col-span-12 p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-12 relative overflow-hidden group cursor-pointer"
-                    onclick="handleEmailClick(event)">
+                    onclick="handleEmailClick(event)"
+                    onkeydown="if (event.key === 'Enter' || event.key === ' ') handleEmailClick(event)">
 
                     <div
-                        class="absolute inset-0 bg-[var(--text-color)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]">
+                        class="absolute inset-0 bg-[var(--accent-color)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]">
                     </div>
 
-                    <div class="relative z-10 transition-colors duration-500 group-hover:text-[var(--bg-color)]">
-                        <div class="font-mono text-[10px] text-[var(--accent-color)] mb-8 tracking-widest uppercase">
-                            ///
-                            START_PROJECT</div>
+                    <a href="mailto:info@nonxo.studio?subject=%5BProject%20Inquiry%5D%20Studio%20NONXO"
+                        onclick="event.stopPropagation()"
+                        class="footer-mailto-link hover-trigger">Open Mail App <i class="nx-arrow nx-ur"></i></a>
+
+                    <div id="footer-email-box" class="relative z-10 transition-colors duration-500 group-hover:text-[#111] min-w-0 w-full md:w-auto md:flex-1">
+                        <div class="font-mono text-[10px] text-[var(--accent-color)] group-hover:text-[#111] transition-colors duration-500 mb-6 tracking-widest uppercase">
+                            /// START_PROJECT</div>
 
                         <div class="mb-4">
                             <h2 id="footer-email-link"
-                                class="font-brico font-bold text-[clamp(3.5rem,14vw,18rem)] leading-[0.75] tracking-tighter break-all -ml-[0.05em]">
+                                class="font-brico font-bold text-[clamp(2.5rem,12vw,18rem)] leading-[0.75] tracking-tighter whitespace-nowrap -ml-[0.05em]">
                                 info@<br />nonxo.studio
                             </h2>
                         </div>
                     </div>
 
                     <div
-                        class="relative z-10 font-mono text-xs md:text-sm text-[var(--secondary-text)] text-left md:text-right shrink-0 group-hover:text-[var(--bg-color)] opacity-60">
+                        class="relative z-10 font-mono text-xs md:text-sm text-[var(--secondary-text)] text-left md:text-right shrink-0 group-hover:text-[#111] opacity-80">
                         <div class="mb-1 uppercase tracking-widest">TAIPEI, TAIWAN</div>
                         <div class="uppercase tracking-widest">©2026 STUDIO NONXO [TW]</div>
                     </div>
                 </div>
             </div>
-
-        </Footer>
+        </footer>
+        <div id="copy-hint" aria-hidden="true">Copy Email</div>
 
     </main>
 
@@ -678,33 +944,15 @@
         requestAnimationFrame(render);
 
         // --- 2. Data & Rendering ---
-        // 💡 分類資料庫
-        const categories = [
-            { id: 'all', label: 'All' },
-            { id: 'motion', label: 'Motion' },
-            { id: 'cgi', label: 'CGI / VFX' },
-            { id: 'direction', label: 'Direction' },
-            { id: 'AAA', label: 'AAA' },
-            { id: 'branding', label: 'Branding' }
-        ];
-
-        // 💡 專案資料庫
-        const projects = [
-            { no: '01', title: "Moore's Law", subtitle: "摩爾定律 - 日月光 40 週年", year: '2023', category: ['motion', 'AAA', 'cgi'], media: './img/works/2023/ASE40/IG/2.mp4' },
-            { no: '02', title: "National Day × NPM", subtitle: "故宮國焰‧精彩南院", year: '2022', category: 'motion', media: './img/works/2022/npm/npm-ig-2.mp4' },
-            { no: '03', title: "Maritime Glow", subtitle: "虛實光影戲劇《船愛》 - 衛武營", year: '2023', category: 'cgi', media: './img/works/2023/marine/boat-ig- (1).mp4' },
-            { no: '04', title: "Single Line", subtitle: "新北O起來：城事之視 - 台灣設計展", year: '2024', category: 'direction', media: './img/works/2024/newcity/city_gif_2.mp4' },
-            { no: '05', title: "Singularity", subtitle: "奇點 - 個人創作", year: '2021', category: 'cgi', media: './img/works/2021/singularity/01.png' },
-            { no: '06', title: "K Series", subtitle: "品牌視覺系列設計", year: '2021', category: 'branding', media: './img/works/2021/kseries/01.png' },
-            { no: '07', title: "Neon Genesis", subtitle: "新世紀 - 實驗動畫", year: '2025', category: 'motion', media: './img/video/de_04.mp4' },
-            { no: '08', title: "Whale Swim", subtitle: "鯨游 - 衛武營", year: '2023', category: 'cgi', media: './img/works/2023/marine/render/船愛_ig post 03.mp4' }
-        ];
+        // 💡 作品資料在 js/works-data.js（與首頁 Selected Works 共用），新增作品請改那個檔案
+        const categories = window.NONXO_CATEGORIES || [];
+        const projects = (window.NONXO_WORKS || []).map((w, i) => ({ ...w, no: String(i + 1).padStart(2, '0') }));
 
         function renderFilters() {
             const container = document.getElementById('filter-container');
             container.innerHTML = categories.map(cat => `
                 <button class="filter-btn magnetic-btn ${cat.id === 'all' ? 'active' : ''} uppercase tracking-widest" 
-                        data-filter="${cat.id}">${cat.label}</button>
+                        data-filter="${cat.id}">${cat.label}${cat.zh ? ` <span class="opacity-60 font-normal">${cat.zh}</span>` : ''}</button>
             `).join('');
 
             // Re-bind filter clicks
@@ -720,20 +968,35 @@
                 const catLabels = projectCats.map(catId => {
                     return categories.find(c => c.id === catId)?.label || catId;
                 }).join(' / ');
+                const catShort = projectCats.map(catId => {
+                    const c = categories.find(x => x.id === catId);
+                    return (c && c.short) || (c && c.label) || catId;
+                }).join(' / ');
 
+                // 還沒有個案頁的作品（link 指回 work.html）先不跳頁
+                const hasLink = p.link && !/work\.html$/.test(p.link);
+                const isExt = hasLink && /^https?:/.test(p.link);
+                const linkAttrs = hasLink
+                    ? `href="${p.link}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''}`
+                    : `href="#" onclick="return false;"`;
+                const zhTitle = (p.zhTitle || (p.subtitle || '').split(' - ')[0] || p.title).replace(/"/g, '&quot;');
+                const enTitle = p.title.replace(/"/g, '&quot;');
+                const thumbSrc = p.poster || (!/\.(mp4|webm|mov)$/i.test(p.media || '') ? p.media : '');
+                const bgThumbHtml = thumbSrc ? `<div class="project-row-bg" aria-hidden="true"><img src="${thumbSrc}" alt="" loading="lazy" decoding="async"></div>` : '';
                 return `
-                <a href="#" class="project-list-item w-full py-8 md:py-10 border-b border-[var(--border-color)] cursor-pointer group hover-trigger" 
+                <a ${linkAttrs} class="project-list-item w-full py-8 md:py-10 border-b border-[var(--border-color)] cursor-pointer group hover-trigger" 
                    data-category='${JSON.stringify(projectCats)}' data-img="${p.media}">
+                    ${bgThumbHtml}
                     <div class="grid grid-cols-12 w-full items-start project-list-content">
-                        <div class="col-span-1 font-mono text-xs text-[var(--secondary-text)] pt-1">${p.no}</div>
-                        <div class="col-span-7 md:col-span-7 flex flex-col justify-start">
+                        <div class="col-span-1 font-mono text-[10px] md:text-xs text-[var(--secondary-text)] pt-1">${p.no}</div>
+                        <div class="col-span-7 md:col-span-7 flex flex-col justify-start pr-3 md:pr-6">
                             <div class="flex items-center gap-4">
-                                <h2 class="project-title text-3xl md:text-5xl font-space font-bold leading-none transition-colors duration-300">${p.title}</h2>
-                                <span class="project-arrow font-brico text-2xl text-[var(--accent-color)] hidden md:block rotate-90">↑</span>
+                                <h2 class="project-title text-3xl md:text-5xl font-space font-bold leading-none transition-colors duration-300" data-en="${enTitle}" data-zh="${zhTitle}">${p.title}</h2>
+                                <span class="project-arrow font-brico text-2xl text-[var(--accent-color)] hidden md:block"><i class="nx-arrow nx-ur"></i></span>
                             </div>
-                            <span class="font-han-UD text-sm text-[var(--secondary-text)] opacity-60 mt-2 block tracking-wider">${p.subtitle}</span>
+                            <span class="font-han-UD project-subtitle-m text-sm text-[var(--secondary-text)] opacity-60 mt-2 block tracking-wider">${p.subtitle}</span>
                         </div>
-                        <div class="col-span-2 md:col-span-2 font-mono text-[10px] md:text-xs uppercase pt-1 opacity-50">${catLabels}</div>
+                        <div class="col-span-2 md:col-span-2 font-mono text-[10px] md:text-xs uppercase pt-1 opacity-60 leading-snug"><span class="hidden md:inline">${catLabels}</span><span class="md:hidden">${catShort}</span></div>
                         <div class="col-span-2 md:col-span-2 text-right font-mono text-[10px] md:text-xs uppercase pt-1">${p.year}</div>
                     </div>
                 </a>
@@ -746,8 +1009,12 @@
         const lazyObserver = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    obs.unobserve(entry.target);
+                    const t = entry.target;
+                    t.classList.add('in-view');
+                    if (t.id === 'manifesto-block' && typeof t._autoDecode === 'function') {
+                        t._autoDecode();
+                    }
+                    obs.unobserve(t);
                 }
             });
         }, { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
@@ -759,53 +1026,54 @@
             // Render data
             renderFilters();
             renderProjects(projects);
+            const countEl = document.getElementById('project-count');
+            if (countEl) countEl.innerText = `Displaying ${projects.length} Projects`;
 
-            // Init p5
-            if (document.getElementById('hero-canvas')) new p5(sketch);
-
-            // Scramble text init
+            // Scramble text init（Manifesto 進場自動解碼一次，hover 可重播且不隱藏文字；支援多行 <br> 換行）
             document.querySelectorAll('.scramble-text').forEach(el => {
                 const fx = new TextScramble(el);
-                const originalText = el.innerHTML;
+                const originalText = el.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
+                const targetText = el.dataset.value || originalText;
+                const manifestoBlock = el.closest('#manifesto-block');
+                const trigger = manifestoBlock || el;
                 let isHovering = false;
-                el.addEventListener('mouseenter', () => {
+
+                // 鎖定主標題（Selected Works → 精選作品）最小寬高，避免字數變短時 hover 區域縮水造成反覆彈跳
+                if (el.tagName === 'H1') {
+                    const lockBox = () => {
+                        if (isHovering) return;
+                        el.style.minWidth = '';
+                        el.style.minHeight = '';
+                        el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px';
+                        el.style.minHeight = Math.ceil(el.getBoundingClientRect().height) + 'px';
+                    };
+                    lockBox();
+                    window.addEventListener('resize', lockBox, { passive: true });
+                    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockBox);
+                }
+                if (manifestoBlock) {
+                    manifestoBlock._autoDecode = () => fx.setText(targetText);
+                }
+                const enter = () => {
                     if (isHovering) return;
                     isHovering = true;
-                    fx.setText(el.dataset.value || el.innerText);
-                });
-                el.addEventListener('mouseleave', () => {
+                    fx.setText(targetText);
+                };
+                const leave = () => {
                     isHovering = false;
-                    fx.setText(originalText);
-                });
-            });
-
-            // p5 dots fade out on scroll (Grid is now static)
-            // AND: Stop p5 loop when it's not visible to save performance
-            ScrollTrigger.create({
-                trigger: '#hero-canvas',
-                start: 'top top',
-                end: 'bottom top',
-                onEnter: () => { if (window.p5Instance) window.p5Instance.loop(); },
-                onLeave: () => { if (window.p5Instance) window.p5Instance.noLoop(); },
-                onEnterBack: () => { if (window.p5Instance) window.p5Instance.loop(); },
-                onLeaveBack: () => { if (window.p5Instance) window.p5Instance.noLoop(); }
-            });
-
-            gsap.to('#hero-canvas', {
-                opacity: 0,
-                scrollTrigger: {
-                    trigger: '#work-list',
-                    start: 'top 20%', // Only start fading when the list is high up
-                    end: 'top 0%',
-                    scrub: true
-                }
+                    if (!manifestoBlock) fx.setText(originalText);
+                };
+                trigger.addEventListener('mouseenter', enter);
+                trigger.addEventListener('mouseleave', leave);
+                if (trigger !== el) { trigger.addEventListener('focus', enter); trigger.addEventListener('blur', leave); }
             });
 
             // Noise layer init
             if (document.getElementById('noise-layer')) {
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
+                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
             }
 
+            fitFooterEmail();
             document.querySelectorAll('.project-list-item, .lazy-group, .lazy-trigger, .lazy-line').forEach(el => lazyObserver.observe(el));
         });
 
@@ -819,11 +1087,14 @@
 
         let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
         let currentMouseX = window.innerWidth / 2, currentMouseY = window.innerHeight / 2;
+        let dotX = window.innerWidth / 2, dotY = window.innerHeight / 2;
 
         // Animation loop for smooth preview follow
         function animatePreview() {
-            currentMouseX += (mouseX - currentMouseX) * 0.08;
-            currentMouseY += (mouseY - currentMouseY) * 0.08;
+            currentMouseX += (mouseX - currentMouseX) * 0.075;   // 外圈：約 0.5s 跟上
+            currentMouseY += (mouseY - currentMouseY) * 0.075;
+            dotX += (mouseX - dotX) * 0.275;                     // 綠點＝鼠標本身：約 0.12s 跟上
+            dotY += (mouseY - dotY) * 0.275;
 
             if (isHoveringList) {
                 const centerX = window.innerWidth / 2;
@@ -834,7 +1105,7 @@
 
             if (!window.matchMedia("(max-width: 768px)").matches) {
                 if (cursor) cursor.style.transform = `translate(${currentMouseX}px, ${currentMouseY}px) translate(-50%, -50%)`;
-                if (cursorDot) cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+                if (cursorDot) cursorDot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
             }
             requestAnimationFrame(animatePreview);
         }
@@ -848,8 +1119,14 @@
         // Add Listeners to List Items
         function initProjectEvents() {
             const items = document.querySelectorAll('.project-list-item');
+            const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             items.forEach(item => {
+                const titleEl = item.querySelector('.project-title');
+                const titleFx = (!isTouch && !reduceMotion && titleEl) ? new TextScramble(titleEl) : null;
+
                 item.addEventListener('mouseenter', () => {
+                    if (titleFx && titleEl.dataset.zh) titleFx.setText(titleEl.dataset.zh);
                     isHoveringList = true;
                     const mediaUrl = item.getAttribute('data-img');
 
@@ -868,10 +1145,11 @@
                         }
                         previewContainer.classList.add('active');
                     }
-                    cursor.classList.add('active'); cursorDot.style.opacity = '0';
+                    cursor.classList.add('ring-off'); cursorDot.classList.add('dot-on');
                 });
 
                 item.addEventListener('mouseleave', () => {
+                    if (titleFx && titleEl.dataset.en) titleFx.setText(titleEl.dataset.en);
                     isHoveringList = false;
                     previewContainer.classList.remove('active');
                     setTimeout(() => {
@@ -879,7 +1157,7 @@
                             previewVideo.pause();
                         }
                     }, 300);
-                    cursor.classList.remove('active'); cursorDot.style.opacity = '1';
+                    cursor.classList.remove('active', 'ring-off'); cursorDot.classList.remove('dot-on'); cursorDot.style.opacity = '1';
                 });
 
                 // Observe for lazy animation
@@ -1016,18 +1294,7 @@
             return canvas.toDataURL();
         }
 
-        const toggleBtn = document.getElementById('system-toggle');
-        toggleBtn.addEventListener('click', () => {
-            const body = document.body;
-            const isDark = body.getAttribute('data-theme') === 'dark';
-            if (isDark) {
-                body.removeAttribute('data-theme'); toggleBtn.innerText = 'SYSTEM: ONLINE';
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(false)})`;
-            } else {
-                body.setAttribute('data-theme', 'dark'); toggleBtn.innerText = 'SYSTEM: OFFLINE';
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
-            }
-        });
+        // 全站固定炭灰深色（已移除深淺切換）
 
         // Text Scramble Class
         class TextScramble {
@@ -1089,75 +1356,134 @@
             }
         }
 
+        function scrollToContact(e) {
+            if (e) e.preventDefault();
+            lenis.scrollTo('#footer-anchor');
+        }
+
+        const FOOTER_EMAIL_HTML = document.getElementById('footer-email-link').innerHTML;
+        function copyTextSafe(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            }
+            return Promise.resolve(fallbackCopy(text));
+        }
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) { }
+            document.body.removeChild(ta);
+        }
         function handleEmailClick(e) {
             e.preventDefault();
-            e.stopPropagation(); // 防止冒泡干擾
-            navigator.clipboard.writeText("info@nonxo.studio").then(() => {
-                const link = document.getElementById('footer-email-link');
+            e.stopPropagation();
+            const link = document.getElementById('footer-email-link');
+            if (!link || link.classList.contains('is-copying')) return;
+            copyTextSafe("info@nonxo.studio").then(() => {
                 link.classList.add('is-copying');
-                const originalText = link.innerHTML;
                 link.innerHTML = "Email<br/>Copied!";
+                const hint = document.getElementById('copy-hint');
+                if (hint) hint.textContent = 'Copied ✓';
+                fitFooterEmail();
                 setTimeout(() => {
-                    link.innerHTML = "info@<br/>nonxo.studio";
+                    link.innerHTML = FOOTER_EMAIL_HTML;
+                    const hint = document.getElementById('copy-hint');
+                    if (hint) hint.textContent = 'Copy Email';
+                    fitFooterEmail();
                     link.classList.remove('is-copying');
                 }, 2000);
             });
         }
 
-        // --- p5.js Hero Animation (Same as Index) ---
-        const sketch = (p) => {
-            window.p5Instance = p; // Store for ScrollTrigger control
-            let points = [];
-            let density = 80; // Align with grid size (80px)
-            let canvas;
+        function fitFooterEmail() {
+            const box = document.getElementById('footer-email-box');
+            const el = document.getElementById('footer-email-link');
+            if (!box || !el) return;
+            el.style.fontSize = '';
+            const max = parseFloat(getComputedStyle(el).fontSize);
+            const avail = box.clientWidth;
+            const need = el.scrollWidth;
+            if (need > avail && need > 0) el.style.fontSize = Math.floor(max * avail / need * 0.98) + 'px';
+        }
+        let lastFooterBoxWidth = 0;
+        if (window.ResizeObserver && document.getElementById('footer-email-box')) {
+            new ResizeObserver(([entry]) => {
+                const w = Math.round(entry.contentRect.width);
+                if (w !== lastFooterBoxWidth) { lastFooterBoxWidth = w; fitFooterEmail(); }
+            }).observe(document.getElementById('footer-email-box'));
+        }
+        window.addEventListener('resize', fitFooterEmail, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooterEmail);
 
-            p.setup = () => {
-                let container = document.getElementById('hero-canvas');
-                canvas = p.createCanvas(container.offsetWidth, container.offsetHeight);
-                canvas.parent('hero-canvas');
-                p.noStroke();
-                createGrid();
-            };
+        // COPY EMAIL 提示跟著游標（只在有滑鼠的裝置）
+        (function () {
+            const area = document.getElementById('footer-anchor');
+            const hint = document.getElementById('copy-hint');
+            if (!area || !hint || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            const move = (e) => { hint.style.transform = `translate(${e.clientX + 22}px, ${e.clientY - hint.offsetHeight / 2}px)`; };
+            area.addEventListener('mouseenter', (e) => { move(e); hint.classList.add('show'); });
+            area.addEventListener('mousemove', move, { passive: true });
+            area.addEventListener('mouseleave', () => hint.classList.remove('show'));
+        })();
 
-            p.windowResized = () => {
-                let container = document.getElementById('hero-canvas');
-                p.resizeCanvas(container.offsetWidth, container.offsetHeight);
-                createGrid();
-            };
+        // === Selected Works 區塊限定：原生 Canvas 互動網點（取代 1MB p5.js，離開視窗即停止繪製）===
+        (function heroDots() {
+            const container = document.getElementById('hero-canvas');
+            if (!container) return;
+            const canvas = document.createElement('canvas');
+            canvas.style.display = 'block';
+            container.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            const DENSITY = 80, MAX_DIST = 200;
+            let points = [], w = 0, h = 0, dpr = 1, color = '#ececea', running = false, frame = 0;
+            let mx = -9999, my = -9999;
 
-            function createGrid() {
+            function setup() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = container.offsetWidth; h = container.offsetHeight;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 points = [];
-                for (let x = 0; x <= p.width; x += density) {
-                    for (let y = 0; y <= p.height; y += density) {
-                        points.push({ x, y, ox: x, oy: y });
-                    }
-                }
+                for (let x = 0; x <= w; x += DENSITY)
+                    for (let y = 0; y <= h; y += DENSITY) points.push({ x, y, ox: x, oy: y });
             }
-
-            p.draw = () => {
-                p.clear();
-                const bodyStyle = getComputedStyle(document.body);
-                const text = bodyStyle.getPropertyValue('--text-color').trim();
-                p.fill(text);
-
-                for (let i = 0; i < points.length; i++) {
-                    let pt = points[i];
-                    let d = p.dist(p.mouseX, p.mouseY, pt.ox, pt.oy);
-                    let maxDist = 200;
-
-                    if (d < maxDist) {
-                        let angle = p.atan2(pt.oy - p.mouseY, pt.ox - p.mouseX);
-                        let move = p.map(d, 0, maxDist, 30, 0);
-                        pt.x = p.lerp(pt.x, pt.ox + p.cos(angle) * move, 0.1);
-                        pt.y = p.lerp(pt.y, pt.oy + p.sin(angle) * move, 0.1);
-                    } else {
-                        pt.x = p.lerp(pt.x, pt.ox, 0.1);
-                        pt.y = p.lerp(pt.y, pt.oy, 0.1);
+            function draw() {
+                if (!running) return;
+                if (frame++ % 30 === 0) color = getComputedStyle(document.body).getPropertyValue('--text-color').trim() || '#ececea';
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                for (const pt of points) {
+                    const dx = pt.ox - mx, dy = pt.oy - my;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    let tx = pt.ox, ty = pt.oy;
+                    if (d < MAX_DIST) {
+                        const a = Math.atan2(dy, dx), move = 30 * (1 - d / MAX_DIST);
+                        tx += Math.cos(a) * move; ty += Math.sin(a) * move;
                     }
-                    p.circle(pt.x, pt.y, 1.5);
+                    pt.x += (tx - pt.x) * 0.1; pt.y += (ty - pt.y) * 0.1;
+                    ctx.moveTo(pt.x + 0.75, pt.y);
+                    ctx.arc(pt.x, pt.y, 0.75, 0, Math.PI * 2);
                 }
-            };
-        };
+                ctx.fill();
+                requestAnimationFrame(draw);
+            }
+            document.addEventListener('mousemove', (e) => {
+                if (!running) return;
+                const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+            }, { passive: true });
+            window.addEventListener('resize', setup, { passive: true });
+            new IntersectionObserver(([entry]) => {
+                const was = running; running = entry.isIntersecting;
+                if (running && !was) requestAnimationFrame(draw);
+            }).observe(container);
+            setup();
+        })();
 
         // Page Transitions
         document.querySelectorAll('a[href*="behance.net"], a[href*="instagram.com"]').forEach(link => {

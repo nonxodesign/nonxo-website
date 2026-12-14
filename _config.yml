@@ -1,0 +1,9 @@
+# GitHub Pages 發布設定：網站總大小上限 1 GB。
+# 下面的資料夾目前沒有任何頁面使用，檔案仍保留在 repo，只是不發布到 nonxo.studio。
+# 之後頁面若要用到其中的檔案，把那一行刪掉即可。
+exclude:
+  - img/works/2023/marine/render
+  - img/works/2023/marine/video
+  - img/works/2023/ASE40/1x
+  - img/works/2023/ASE40/2x
+  - img/works/2021/singularity/2
