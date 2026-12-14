@@ -18,6 +18,7 @@
         rel="stylesheet">
 
     <script src="./js/works-data.js"></script>
+    <script src="./js/booklet-frost.js?v=6"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -230,6 +231,83 @@
             opacity: 1;
         }
 
+        #row-preview-container .preview-slot {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.16s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        #row-preview-container .preview-slot.is-under {
+            z-index: 1;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #row-preview-container .preview-slot.is-top {
+            z-index: 2;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* 切換作品時刷過去的四張背景材質紙（BG texture + 顆粒 + 硬邊陰影） */
+        #row-preview-container .preview-sheets {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        #row-preview-container .preview-sheet {
+            position: absolute;
+            inset: 0;
+            transform: translate3d(0, 108%, 0);
+            will-change: transform;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 -18px 32px rgba(0, 0, 0, 0.45);
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.12) 100%);
+            background-size: 4px 4px, 100% 100%;
+        }
+
+        #row-preview-container .preview-sheet:nth-child(1) {
+            background-color: #1e1e22;
+            border-top-color: rgba(204, 255, 0, 0.55);
+        }
+
+        #row-preview-container .preview-sheet:nth-child(2) {
+            background-color: #17171a;
+        }
+
+        #row-preview-container .preview-sheet:nth-child(3) {
+            background-color: #232328;
+        }
+
+        #row-preview-container .preview-sheet:nth-child(4) {
+            background-color: #141417;
+        }
+
+        #row-preview-container .preview-sheet.is-sweeping {
+            animation: previewSheetPass 0.34s cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0ms) both;
+        }
+
+        @keyframes previewSheetPass {
+            0% {
+                transform: translate3d(0, 108%, 0);
+            }
+            42% {
+                transform: translate3d(0, 0%, 0);
+            }
+            100% {
+                transform: translate3d(0, -110%, 0);
+            }
+        }
+
         #row-preview-container img,
         #row-preview-container video {
             width: 100%;
@@ -355,6 +433,25 @@
         }
 
         /* --- Noise & Cursor (Legacy from Index) --- */
+        #works-hero .blueprint-bg,
+        #works-hero #hero-canvas {
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+        #works-hero.is-ready .blueprint-bg {
+            opacity: 0.3;
+        }
+        #works-hero.is-ready #hero-canvas {
+            opacity: 0.6;
+        }
+        /* 進場前先隱藏，等字體就緒後再統一由 GSAP fromTo 依序滑入（不放固定 translateY，避免 clearProps 跑版） */
+        #works-hero .reveal-up,
+        #filter-container,
+        #hero-archive-meta {
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
         .noise-overlay {
             position: fixed;
             top: -50%;
@@ -363,10 +460,14 @@
             height: 200%;
             pointer-events: none;
             z-index: 101;
-            opacity: 0.05;
+            opacity: 0;
             background-repeat: repeat;
-            will-change: transform;
+            will-change: transform, opacity;
             background-size: 200px 200px;
+            transition: opacity 0.65s ease;
+        }
+        .noise-overlay.is-ready {
+            opacity: 0.05;
         }
 
         #cursor {
@@ -469,6 +570,34 @@
 
         .project-list-item.is-hidden {
             display: none;
+        }
+
+        /* ALL 頁面的年份分組標題（Swiss Grid 風格） */
+        .work-year-group {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 3.25rem 0 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+        .work-year-group:first-child {
+            padding-top: 0.75rem;
+        }
+        .work-year-group .wy-year {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+        .work-year-group .wy-meta {
+            font-size: 11px;
+            color: var(--secondary-text);
+            opacity: 0.75;
         }
 
         #footer-email-link.is-copying {
@@ -735,10 +864,22 @@
         style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#fff; z-index:10001; pointer-events:none; opacity:0;">
     </div>
 
-    <!-- Preview Container (Work 1.02) -->
+    <!-- Preview Container (Work 1.02 - 4-sheet textured paper cascade) -->
     <div id="row-preview-container">
-        <img id="preview-img" class="preview-media" alt="Preview">
-        <video id="preview-video" class="preview-media" loop muted playsinline></video>
+        <div class="preview-slot">
+            <img class="preview-media" alt="Preview">
+            <video class="preview-media" loop muted playsinline preload="none"></video>
+        </div>
+        <div class="preview-slot">
+            <img class="preview-media" alt="Preview">
+            <video class="preview-media" loop muted playsinline preload="none"></video>
+        </div>
+        <div class="preview-sheets" aria-hidden="true">
+            <span class="preview-sheet" style="--sd:0ms"></span>
+            <span class="preview-sheet" style="--sd:42ms"></span>
+            <span class="preview-sheet" style="--sd:84ms"></span>
+            <span class="preview-sheet" style="--sd:126ms"></span>
+        </div>
     </div>
 
     <!-- Visual Overlays (Index) -->
@@ -774,7 +915,7 @@
         <!-- Hero Section：背景網格與互動網點只限此區塊內以提升效能 -->
         <section id="works-hero" class="relative overflow-hidden pt-32 px-6 md:px-12 pb-12 z-10">
             <div class="blueprint-bg"></div>
-            <div id="hero-canvas" class="opacity-60 mix-blend-multiply dark:mix-blend-screen"></div>
+            <div id="hero-canvas" class="mix-blend-multiply dark:mix-blend-screen"></div>
             <div class="relative z-10">
                 <div
                     class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[var(--border-color)] pb-8">
@@ -788,13 +929,13 @@
                     </div>
 
                     <div id="filter-container"
-                        class="flex flex-wrap gap-2 md:gap-4 font-mono text-[10px] md:text-xs mt-8 md:mt-0 lazy-fade-up">
+                        class="flex flex-wrap gap-2 md:gap-4 font-mono text-[10px] md:text-xs mt-8 md:mt-0">
                         <!-- Filter buttons will be rendered here by JavaScript -->
                     </div>
                 </div>
-                <div class="flex justify-between font-mono text-[10px] text-[var(--secondary-text)] pt-4 opacity-70">
-                    <span>ARCHIVE: 2021-2026</span>
-                    <span id="project-count">Displaying 8 Projects</span>
+                <div id="hero-archive-meta" class="flex justify-between font-mono text-[10px] text-[var(--secondary-text)] pt-4">
+                    <span>ARCHIVE: 2015-2026</span>
+                    <span id="project-count">Displaying 10 Selected Projects</span>
                 </div>
             </div>
         </section>
@@ -945,13 +1086,16 @@
 
         // --- 2. Data & Rendering ---
         // 💡 作品資料在 js/works-data.js（與首頁 Selected Works 共用），新增作品請改那個檔案
-        const categories = window.NONXO_CATEGORIES || [];
+        const categories = [
+            { id: 'selected', label: 'Selected', zh: '精選', short: 'SEL' },
+            ...(window.NONXO_CATEGORIES || [])
+        ];
         const projects = (window.NONXO_WORKS || []).map((w, i) => ({ ...w, no: String(i + 1).padStart(2, '0') }));
 
         function renderFilters() {
             const container = document.getElementById('filter-container');
             container.innerHTML = categories.map(cat => `
-                <button class="filter-btn magnetic-btn ${cat.id === 'all' ? 'active' : ''} uppercase tracking-widest" 
+                <button class="filter-btn magnetic-btn ${cat.id === 'selected' ? 'active' : ''} uppercase tracking-widest" 
                         data-filter="${cat.id}">${cat.label}${cat.zh ? ` <span class="opacity-60 font-normal">${cat.zh}</span>` : ''}</button>
             `).join('');
 
@@ -963,7 +1107,8 @@
 
         function renderProjects(data) {
             const list = document.getElementById('work-list');
-            list.innerHTML = data.map(p => {
+            let selNo = 0;
+            list.innerHTML = data.map((p, idx) => {
                 const projectCats = Array.isArray(p.category) ? p.category : [p.category];
                 const catLabels = projectCats.map(catId => {
                     return categories.find(c => c.id === catId)?.label || catId;
@@ -983,12 +1128,14 @@
                 const enTitle = p.title.replace(/"/g, '&quot;');
                 const thumbSrc = p.poster || (!/\.(mp4|webm|mov)$/i.test(p.media || '') ? p.media : '');
                 const bgThumbHtml = thumbSrc ? `<div class="project-row-bg" aria-hidden="true"><img src="${thumbSrc}" alt="" loading="lazy" decoding="async"></div>` : '';
+                const isSelected = Boolean(p.selected);
+                const initNo = isSelected ? String(++selNo).padStart(2, '0') : p.no;
                 return `
-                <a ${linkAttrs} class="project-list-item w-full py-8 md:py-10 border-b border-[var(--border-color)] cursor-pointer group hover-trigger" 
-                   data-category='${JSON.stringify(projectCats)}' data-img="${p.media}">
+                <a ${linkAttrs} class="project-list-item${isSelected ? '' : ' is-hidden'} w-full py-8 md:py-10 border-b border-[var(--border-color)] cursor-pointer group hover-trigger" 
+                   data-category='${JSON.stringify(projectCats)}' data-selected="${isSelected ? '1' : '0'}" data-year="${p.year}" data-order="${idx}" data-img="${p.media}">
                     ${bgThumbHtml}
                     <div class="grid grid-cols-12 w-full items-start project-list-content">
-                        <div class="col-span-1 font-mono text-[10px] md:text-xs text-[var(--secondary-text)] pt-1">${p.no}</div>
+                        <div class="project-no col-span-1 font-mono text-[10px] md:text-xs text-[var(--secondary-text)] pt-1">${initNo}</div>
                         <div class="col-span-7 md:col-span-7 flex flex-col justify-start pr-3 md:pr-6">
                             <div class="flex items-center gap-4">
                                 <h2 class="project-title text-3xl md:text-5xl font-space font-bold leading-none transition-colors duration-300" data-en="${enTitle}" data-zh="${zhTitle}">${p.title}</h2>
@@ -1019,15 +1166,13 @@
             });
         }, { root: null, threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
 
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('loader');
-            gsap.to(loader, { y: "-100%", duration: 1.2, delay: 0.5, ease: "power4.inOut", onComplete: () => loader.style.display = "none" });
-
-            // Render data
+        // 立即渲染篩選列與預設 Selected 10 件（不等 window.load，所有縮圖與影片皆採 lazy load）
+        function bootWorksPage() {
             renderFilters();
             renderProjects(projects);
+            const selectedCount = projects.filter(p => p.selected).length;
             const countEl = document.getElementById('project-count');
-            if (countEl) countEl.innerText = `Displaying ${projects.length} Projects`;
+            if (countEl) countEl.innerText = `Displaying ${selectedCount} Selected of ${projects.length} Projects`;
 
             // Scramble text init（Manifesto 進場自動解碼一次，hover 可重播且不隱藏文字；支援多行 <br> 換行）
             document.querySelectorAll('.scramble-text').forEach(el => {
@@ -1038,7 +1183,6 @@
                 const trigger = manifestoBlock || el;
                 let isHovering = false;
 
-                // 鎖定主標題（Selected Works → 精選作品）最小寬高，避免字數變短時 hover 區域縮水造成反覆彈跳
                 if (el.tagName === 'H1') {
                     const lockBox = () => {
                         if (isHovering) return;
@@ -1068,19 +1212,42 @@
                 if (trigger !== el) { trigger.addEventListener('focus', enter); trigger.addEventListener('blur', leave); }
             });
 
-            // Noise layer init
-            if (document.getElementById('noise-layer')) {
-                document.getElementById('noise-layer').style.backgroundImage = `url(${generateNoise(true)})`;
-            }
-
             fitFooterEmail();
-            document.querySelectorAll('.project-list-item, .lazy-group, .lazy-trigger, .lazy-line').forEach(el => lazyObserver.observe(el));
-        });
 
-        // --- 3. Preview Window Logic (Hover Image/Video) ---
+            // 等網頁字體就緒（上限 350ms 防卡住），再依序執行 Hero 進場動畫，徹底消除字體切換跳動
+            const fontsReady = (document.fonts && document.fonts.ready)
+                ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 350))])
+                : Promise.resolve();
+
+            fontsReady.then(() => {
+                const heroSec = document.getElementById('works-hero');
+                if (heroSec) heroSec.classList.add('is-ready');
+
+                const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+                tl.fromTo('#works-hero .reveal-up',
+                    { y: 32, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.85, stagger: 0.10, delay: 0.04, clearProps: 'transform' }
+                )
+                .fromTo('#filter-container',
+                    { y: 18, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform' },
+                    '-=0.58'
+                )
+                .fromTo('#hero-archive-meta',
+                    { y: 14, opacity: 0 },
+                    { y: 0, opacity: 0.7, duration: 0.55, clearProps: 'transform' },
+                    '-=0.50'
+                );
+
+                // 標題出來後再啟動作品列表進場
+                setTimeout(() => {
+                    document.querySelectorAll('.project-list-item, .lazy-group, .lazy-trigger, .lazy-line').forEach(el => lazyObserver.observe(el));
+                }, 200);
+            });
+        }
+
+        // --- 3. Preview Window Logic (跨頁小冊子 3D 左右翻頁) ---
         const previewContainer = document.getElementById('row-preview-container');
-        const previewImg = document.getElementById('preview-img');
-        const previewVideo = document.getElementById('preview-video');
         const cursor = document.getElementById('cursor');
         const cursorDot = document.getElementById('cursor-dot');
         let isHoveringList = false;
@@ -1121,48 +1288,86 @@
             const items = document.querySelectorAll('.project-list-item');
             const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
             const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const booklet = (!isTouch && previewContainer && window.createNonxoBookletPreview)
+                ? window.createNonxoBookletPreview(previewContainer, { reduceMotion })
+                : null;
+            const itemList = Array.from(items);
+            const itemFxMap = new WeakMap();
+            let activeItem = null;
+            let hasPointer = false;
+            let scrollSyncRaf = 0;
+
+            function activateItem(item) {
+                if (!item || item === activeItem) return;
+                if (activeItem) {
+                    const prev = itemFxMap.get(activeItem);
+                    if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.setText(prev.titleEl.dataset.en);
+                }
+                activeItem = item;
+                const cur = itemFxMap.get(item);
+                if (cur && cur.fx && cur.titleEl.dataset.zh) cur.fx.setText(cur.titleEl.dataset.zh);
+
+                isHoveringList = true;
+                const mediaUrl = item.getAttribute('data-img');
+                if (mediaUrl && booklet) {
+                    const visIdx = Array.from(document.querySelectorAll('.project-list-item:not(.is-hidden)')).indexOf(item);
+                    booklet.show(mediaUrl, visIdx >= 0 ? visIdx : itemList.indexOf(item));
+                }
+                cursor.classList.add('ring-off'); cursorDot.classList.add('dot-on');
+            }
+
+            function deactivateItem() {
+                if (!activeItem) return;
+                const prev = itemFxMap.get(activeItem);
+                if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.setText(prev.titleEl.dataset.en);
+                activeItem = null;
+                isHoveringList = false;
+                if (booklet) booklet.hide();
+                cursor.classList.remove('active', 'ring-off'); cursorDot.classList.remove('dot-on'); cursorDot.style.opacity = '1';
+            }
+
+            function syncItemUnderCursor() {
+                scrollSyncRaf = 0;
+                if (isTouch || !hasPointer) return;
+                const hit = document.elementFromPoint(mouseX, mouseY);
+                const item = hit && hit.closest ? hit.closest('.project-list-item') : null;
+                if (item && !item.classList.contains('is-hidden')) {
+                    activateItem(item);
+                } else if (activeItem) {
+                    deactivateItem();
+                }
+            }
+
             items.forEach(item => {
                 const titleEl = item.querySelector('.project-title');
-                const titleFx = (!isTouch && !reduceMotion && titleEl) ? new TextScramble(titleEl) : null;
+                const titleFx = (!isTouch && !reduceMotion && titleEl) ? new TextScramble(titleEl, { span: 26 }) : null;
+                itemFxMap.set(item, { titleEl, fx: titleFx });
 
                 item.addEventListener('mouseenter', () => {
-                    if (titleFx && titleEl.dataset.zh) titleFx.setText(titleEl.dataset.zh);
-                    isHoveringList = true;
-                    const mediaUrl = item.getAttribute('data-img');
-
-                    if (mediaUrl) {
-                        const isVideo = mediaUrl.match(/\.(mp4|webm|mov)$/i);
-                        if (isVideo) {
-                            previewImg.classList.remove('show');
-                            previewVideo.src = mediaUrl;
-                            previewVideo.classList.add('show');
-                            previewVideo.play();
-                        } else {
-                            previewVideo.classList.remove('show');
-                            previewVideo.pause();
-                            previewImg.src = mediaUrl;
-                            previewImg.classList.add('show');
-                        }
-                        previewContainer.classList.add('active');
-                    }
-                    cursor.classList.add('ring-off'); cursorDot.classList.add('dot-on');
+                    hasPointer = true;
+                    activateItem(item);
                 });
 
-                item.addEventListener('mouseleave', () => {
-                    if (titleFx && titleEl.dataset.en) titleFx.setText(titleEl.dataset.en);
-                    isHoveringList = false;
-                    previewContainer.classList.remove('active');
-                    setTimeout(() => {
-                        if (!previewContainer.classList.contains('active')) {
-                            previewVideo.pause();
-                        }
-                    }, 300);
-                    cursor.classList.remove('active', 'ring-off'); cursorDot.classList.remove('dot-on'); cursorDot.style.opacity = '1';
+                item.addEventListener('mouseleave', (e) => {
+                    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.project-list-item')) return;
+                    if (activeItem === item) deactivateItem();
                 });
 
                 // Observe for lazy animation
                 lazyObserver.observe(item);
             });
+
+            if (!isTouch) {
+                document.addEventListener('mousemove', () => { hasPointer = true; }, { passive: true });
+                const onScrollSync = () => {
+                    if (!hasPointer) return;
+                    if (!scrollSyncRaf) scrollSyncRaf = requestAnimationFrame(syncItemUnderCursor);
+                };
+                window.addEventListener('scroll', onScrollSync, { passive: true });
+                if (typeof lenis !== 'undefined' && lenis && typeof lenis.on === 'function') {
+                    lenis.on('scroll', onScrollSync);
+                }
+            }
         }
 
         // --- 4. Filter Logic ---
@@ -1173,73 +1378,135 @@
 
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const items = document.querySelectorAll('.project-list-item');
+                    if (btn.classList.contains('active')) return;
+                    const items = Array.from(document.querySelectorAll('.project-list-item'));
+                    const currentHeaders = Array.from(list.querySelectorAll('.work-year-group'));
+                    const currentVisible = [...currentHeaders, ...items.filter(it => !it.classList.contains('is-hidden'))];
                     const filterValue = btn.getAttribute('data-filter');
 
-                    // Record start height for smooth transition
+                    gsap.killTweensOf(list);
+                    gsap.killTweensOf(items);
+                    gsap.killTweensOf(currentHeaders);
+
+                    // Record start height for smooth collapse
                     const startHeight = list.offsetHeight;
                     list.style.height = startHeight + 'px';
                     list.style.overflow = 'hidden';
 
-                    // 1. Fade out current items
-                    gsap.to(items, {
+                    // Immediately highlight selected filter button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // 1. 先全部乾淨收掉（從下往上快速收合消失）
+                    gsap.to(currentVisible, {
                         opacity: 0,
-                        y: 10,
-                        duration: 0.2,
-                        stagger: 0.02,
+                        y: -10,
+                        duration: 0.16,
+                        stagger: { amount: Math.min(0.08, currentVisible.length * 0.008), from: 'end' },
                         ease: "power2.in",
                         onComplete: () => {
-                            // 2. Update UI & Classes
-                            filterBtns.forEach(b => b.classList.remove('active'));
-                            btn.classList.add('active');
+                            // 移除舊年份標題
+                            list.querySelectorAll('.work-year-group').forEach(h => h.remove());
 
-                            let visibleCount = 0;
-                            items.forEach(item => {
-                                const categoryData = item.getAttribute('data-category');
-                                let projectCats = [];
-                                try {
-                                    projectCats = JSON.parse(categoryData);
-                                } catch (e) {
-                                    projectCats = [categoryData];
+                            // 依篩選模式重排 DOM：ALL 按年份由新到舊分組，其餘恢復策展順序
+                            const sorted = items.slice().sort((a, b) => {
+                                if (filterValue === 'all') {
+                                    const yd = (parseInt(b.dataset.year, 10) || 0) - (parseInt(a.dataset.year, 10) || 0);
+                                    if (yd !== 0) return yd;
                                 }
-
-                                if (filterValue === 'all' || projectCats.includes(filterValue)) {
-                                    item.classList.remove('is-hidden');
-                                    visibleCount++;
-                                } else {
-                                    item.classList.add('is-hidden');
-                                }
+                                return (parseInt(a.dataset.order, 10) || 0) - (parseInt(b.dataset.order, 10) || 0);
                             });
-                            countDisplay.innerText = `Displaying ${visibleCount} Projects`;
 
-                            // Calculate target height
+                            const frag = document.createDocumentFragment();
+                            let visibleCount = 0;
+                            const nextAnimEls = [];
+
+                            if (filterValue === 'all') {
+                                // 先計算每個年份件數
+                                const yearCounts = {};
+                                sorted.forEach(it => {
+                                    const y = it.dataset.year || 'Other';
+                                    yearCounts[y] = (yearCounts[y] || 0) + 1;
+                                });
+                                let lastYear = '';
+                                sorted.forEach(item => {
+                                    const y = item.dataset.year || 'Other';
+                                    if (y !== lastYear) {
+                                        lastYear = y;
+                                        const hdr = document.createElement('div');
+                                        hdr.className = 'work-year-group';
+                                        const cnt = String(yearCounts[y]).padStart(2, '0');
+                                        hdr.innerHTML = `<span class="wy-year">${y}</span><span class="wy-meta">/// ${cnt} PROJECT${yearCounts[y] > 1 ? 'S' : ''}</span>`;
+                                        frag.appendChild(hdr);
+                                        nextAnimEls.push(hdr);
+                                    }
+                                    item.classList.remove('is-hidden');
+                                    item.classList.add('in-view');
+                                    visibleCount++;
+                                    const noEl = item.querySelector('.project-no');
+                                    if (noEl) noEl.textContent = String(visibleCount).padStart(2, '0');
+                                    frag.appendChild(item);
+                                    nextAnimEls.push(item);
+                                });
+                            } else {
+                                sorted.forEach(item => {
+                                    const categoryData = item.getAttribute('data-category');
+                                    let projectCats = [];
+                                    try {
+                                        projectCats = JSON.parse(categoryData);
+                                    } catch (e) {
+                                        projectCats = [categoryData];
+                                    }
+                                    const match = (filterValue === 'selected' && item.getAttribute('data-selected') === '1')
+                                        || projectCats.includes(filterValue);
+
+                                    if (match) {
+                                        item.classList.remove('is-hidden');
+                                        item.classList.add('in-view');
+                                        visibleCount++;
+                                        const noEl = item.querySelector('.project-no');
+                                        if (noEl) noEl.textContent = String(visibleCount).padStart(2, '0');
+                                        nextAnimEls.push(item);
+                                    } else {
+                                        item.classList.add('is-hidden');
+                                    }
+                                    frag.appendChild(item);
+                                });
+                            }
+
+                            list.appendChild(frag);
+                            countDisplay.innerText = filterValue === 'selected'
+                                ? `Displaying ${visibleCount} Selected of ${items.length} Projects`
+                                : (filterValue === 'all'
+                                    ? `Displaying All ${visibleCount} Projects — Grouped by Year`
+                                    : `Displaying ${visibleCount} Projects`);
+
+                            // 先把新項目全部設成隱藏初始態，等高度展開再一條一條俐落出來
+                            gsap.set(nextAnimEls, { opacity: 0, y: 20 });
+
                             list.style.height = 'auto';
                             const endHeight = list.offsetHeight;
                             list.style.height = startHeight + 'px';
 
-                            // 3. Animate container height to avoid footer jump
+                            // 2. 調整容器高度，接著一條一條依序滑入呈現分類節奏
                             gsap.to(list, {
                                 height: endHeight,
-                                duration: 0.5,
-                                ease: "power3.inOut",
+                                duration: 0.22,
+                                ease: "power3.out",
                                 onComplete: () => {
                                     list.style.height = 'auto';
                                     list.style.overflow = 'visible';
-
-                                    // 4. Elegant Fade In for filtered items
-                                    const visibleItems = document.querySelectorAll('.project-list-item:not(.is-hidden)');
-                                    gsap.fromTo(visibleItems,
-                                        { opacity: 0, y: 30 },
-                                        {
-                                            opacity: 1,
-                                            y: 0,
-                                            duration: .4,
-                                            stagger: 0.08,
-                                            ease: "power4.out",
-                                            clearProps: "all"
-                                        }
-                                    );
                                 }
+                            });
+
+                            gsap.to(nextAnimEls, {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.28,
+                                delay: 0.05,
+                                stagger: { amount: Math.min(0.42, nextAnimEls.length * 0.042), from: 'start' },
+                                ease: "power3.out",
+                                clearProps: "transform,opacity"
                             });
                         }
                     });
@@ -1249,11 +1516,11 @@
 
         // --- 5. Utilities ---
 
-        // Text Reveal
+        // Text Reveal（Hero 以外的 .reveal-up 才交由 ScrollTrigger）
         gsap.utils.toArray('.reveal-up').forEach(elem => {
-            elem.style.opacity = 0;
-            gsap.fromTo(elem, { y: 50, opacity: 0 }, {
-                y: 0, opacity: 1, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: elem, start: "top 90%" }
+            if (elem.closest('#works-hero')) return;
+            gsap.fromTo(elem, { y: 40, opacity: 0 }, {
+                y: 0, opacity: 1, duration: 1.0, ease: "power4.out", scrollTrigger: { trigger: elem, start: "top 90%" }
             })
         });
 
@@ -1293,13 +1560,21 @@
             ctx.putImageData(idata, 0, 0);
             return canvas.toDataURL();
         }
+        // 進頁立刻產生雜訊並柔和淡入（0.65s），不等 window.load
+        (function initNoiseEarly() {
+            const nl = document.getElementById('noise-layer');
+            if (!nl) return;
+            nl.style.backgroundImage = `url(${generateNoise(true)})`;
+            requestAnimationFrame(() => requestAnimationFrame(() => nl.classList.add('is-ready')));
+        })();
 
         // 全站固定炭灰深色（已移除深淺切換）
 
         // Text Scramble Class
         class TextScramble {
-            constructor(el) {
+            constructor(el, opts) {
                 this.el = el;
+                this.span = (opts && opts.span) || 40;   // 作品列標題用 26 幀（約 0.5 秒），跟翻頁同步
                 this.chars = '!<>-_\\/[]{}—=+*^?#________';
                 this.update = this.update.bind(this);
                 this.isAnimating = false;
@@ -1313,7 +1588,7 @@
                     const from = oldText[i] || '';
                     const to = newText[i] || '';
                     const start = Math.floor(Math.random() * 5);
-                    const end = start + Math.floor(Math.random() * 40);
+                    const end = start + Math.floor(Math.random() * this.span);
                     this.queue.push({ from, to, start, end });
                 }
                 cancelAnimationFrame(this.frameRequest);
@@ -1478,6 +1753,9 @@
                 const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
             }, { passive: true });
             window.addEventListener('resize', setup, { passive: true });
+            if (window.ResizeObserver) {
+                new ResizeObserver(() => setup()).observe(container);
+            }
             new IntersectionObserver(([entry]) => {
                 const was = running; running = entry.isIntersecting;
                 if (running && !was) requestAnimationFrame(draw);
@@ -1493,6 +1771,13 @@
                 // e.preventDefault();
             });
         });
+
+        // 等所有 class（Magnetic / TextScramble）與常數宣告完成後再啟動頁面
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootWorksPage, { once: true });
+        } else {
+            bootWorksPage();
+        }
 
     </script>
 </body>

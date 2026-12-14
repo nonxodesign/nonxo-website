@@ -14,7 +14,8 @@ window.NONXO_CATEGORIES = [
     { id: 'direction', label: 'Direction', zh: '導演指導', short: 'DIR' },
     { id: 'branding', label: 'Branding', zh: '品牌', short: 'BRD' },
     { id: 'motion', label: 'Motion', zh: '動態', short: 'MG' },
-    { id: 'cgi', label: 'CGI / VFX', zh: '特效', short: 'VFX' }
+    { id: 'cgi', label: 'CGI / VFX', zh: '特效', short: 'VFX' },
+    { id: 'graphics', label: 'Graphics', zh: '平面設計', short: 'GRP' }
 ];
 
 window.NONXO_FEATURED_MAX = 6;
@@ -29,7 +30,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/ase40.mp4",
         poster: "./img/thumbs/ase40.webp?v=2",
         link: "./case.html?p=ase40",
-        featured: true
+        featured: true,
+        selected: true
     },
     {
         title: "National Day × NPM",
@@ -40,7 +42,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/npm.mp4",
         poster: "./img/thumbs/npm.webp",
         link: "./case.html?p=npm",
-        featured: true
+        featured: true,
+        selected: true
     },
     {
         title: "Maritime Glow",
@@ -51,7 +54,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/maritime-glow.mp4",
         poster: "./img/works/2023/marine/marine-index.webp",
         link: "./case.html?p=maritime",
-        featured: true
+        featured: true,
+        selected: true
     },
     {
         title: "Single Line",
@@ -62,7 +66,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/single-line.mp4",
         poster: "./img/thumbs/single-line.webp?v=2",
         link: "./case.html?p=singleline",
-        featured: true
+        featured: true,
+        selected: true
     },
     {
         title: "Singularity",
@@ -128,7 +133,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/taichung.mp4",
         poster: "./img/thumbs/taichung.webp",
         link: "./case.html?p=taichung",
-        featured: false
+        featured: false,
+        selected: true
     },
     {
         title: "The New Digital Era",
@@ -145,7 +151,7 @@ window.NONXO_WORKS = [
         title: "The Post‧90s Generation",
         zhTitle: "後難題短片輯",
         subtitle: "後難題短片輯 - 高雄電影節標準字",
-        category: ['branding'],
+        category: ['motion', 'graphics'],
         year: "2023",
         media: "./img/thumbs/post90s.mp4",
         poster: "./img/thumbs/post90s.webp",
@@ -156,7 +162,7 @@ window.NONXO_WORKS = [
         title: "Liminal South",
         zhTitle: "南國幻夢短片輯",
         subtitle: "南國幻夢短片輯 - 高雄電影節標準字",
-        category: ['branding'],
+        category: ['motion', 'graphics'],
         year: "2024",
         media: "./img/thumbs/liminal.mp4",
         poster: "./img/thumbs/liminal.webp?v=2",
@@ -172,7 +178,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/strikeback.mp4",
         poster: "./img/thumbs/strikeback.webp",
         link: "./case.html?p=strikeback",
-        featured: false
+        featured: false,
+        selected: true
     },
     {
         title: "Legalon",
@@ -183,7 +190,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/legalon.mp4",
         poster: "./img/thumbs/legalon.webp",
         link: "./case.html?p=legalon",
-        featured: false
+        featured: false,
+        selected: true
     },
     {
         title: "YMS Wild Guests",
@@ -194,7 +202,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/yms.mp4",
         poster: "./img/thumbs/yms.webp",
         link: "./case.html?p=yms",
-        featured: false
+        featured: false,
+        selected: true
     },
     {
         title: "Into the Jungle",
@@ -205,7 +214,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/tft.mp4",
         poster: "./img/thumbs/tft.webp",
         link: "./case.html?p=tft",
-        featured: false
+        featured: false,
+        selected: true
     },
     {
         title: "An Unfinished Map",
@@ -216,7 +226,8 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/theplace.mp4",
         poster: "./img/thumbs/theplace.webp",
         link: "./case.html?p=theplace",
-        featured: false
+        featured: false,
+        selected: true
     },
     {
         title: "Babaoshan Opening",
@@ -299,7 +310,7 @@ window.NONXO_WORKS = [
         title: "TAFCAA",
         zhTitle: "台灣心房顫動暨心律不整病友會",
         subtitle: "TAFCAA 病友會 - 識別設計",
-        category: ['branding'],
+        category: ['branding', 'graphics'],
         year: "2015",
         media: "./img/thumbs/tafcaa.webp",
         poster: "./img/thumbs/tafcaa.webp",
@@ -310,7 +321,7 @@ window.NONXO_WORKS = [
         title: "APEC",
         zhTitle: "亞太創新社會企業大會",
         subtitle: "亞太創新社會企業大會 - 活動識別",
-        category: ['branding'],
+        category: ['branding', 'graphics'],
         year: "2015",
         media: "./img/thumbs/apsec.webp?v=2",
         poster: "./img/thumbs/apsec.webp?v=2",
@@ -321,7 +332,7 @@ window.NONXO_WORKS = [
         title: "The 45° Respect",
         zhTitle: "45°の敬意",
         subtitle: "45°の敬意 - 實踐大學教育推廣部",
-        category: ['branding'],
+        category: ['branding', 'graphics'],
         year: "2016",
         media: "./img/thumbs/manner-45.webp",
         poster: "./img/thumbs/manner-45.webp",
@@ -332,7 +343,7 @@ window.NONXO_WORKS = [
         title: "Needle Work",
         zhTitle: "歐式納紗刺繡課程",
         subtitle: "實踐大學 歐式納紗刺繡課程 - 識別設計",
-        category: ['branding'],
+        category: ['branding', 'graphics'],
         year: "2017",
         media: "./img/thumbs/needle-work.webp",
         poster: "./img/thumbs/needle-work.webp",
@@ -343,7 +354,7 @@ window.NONXO_WORKS = [
         title: "Travels in Paris",
         zhTitle: "巴黎漫遊",
         subtitle: "Sheng-Nan Chang 個人識別與巴黎漫遊系列",
-        category: ['branding'],
+        category: ['branding', 'graphics'],
         year: "2016",
         media: "./img/thumbs/travels-in-paris.webp",
         poster: "./img/thumbs/travels-in-paris.webp",
@@ -354,7 +365,7 @@ window.NONXO_WORKS = [
         title: "Outstanding College Youth",
         zhTitle: "台大優秀青年代表",
         subtitle: "國立台灣大學 優秀青年代表 - 提案",
-        category: ['branding'],
+        category: ['branding', 'graphics'],
         year: "2015",
         media: "./img/thumbs/ntu-youth.webp",
         poster: "./img/thumbs/ntu-youth.webp",
@@ -365,7 +376,7 @@ window.NONXO_WORKS = [
         title: "Visual Psychology",
         zhTitle: "視覺心理學",
         subtitle: "視覺心理學 - 字體實驗",
-        category: ['branding'],
+        category: ['graphics'],
         year: "2016",
         media: "./img/thumbs/visual-psychology.webp",
         poster: "./img/thumbs/visual-psychology.webp",
@@ -376,7 +387,7 @@ window.NONXO_WORKS = [
         title: "Taipei Film Award",
         zhTitle: "台北電影獎",
         subtitle: "台北電影獎 動畫類 - 視覺設計創作",
-        category: ['branding'],
+        category: ['graphics'],
         year: "2015",
         media: "./img/thumbs/taipei-film.webp",
         poster: "./img/thumbs/taipei-film.webp",
@@ -387,7 +398,7 @@ window.NONXO_WORKS = [
         title: "Poster Collection",
         zhTitle: "海報選集",
         subtitle: "海報與傳單設計選集 2014 - 2016",
-        category: ['branding'],
+        category: ['graphics'],
         year: "2016",
         media: "./img/thumbs/poster-collection.webp",
         poster: "./img/thumbs/poster-collection.webp",
@@ -398,7 +409,7 @@ window.NONXO_WORKS = [
         title: "Logo Collection",
         zhTitle: "標誌選集",
         subtitle: "標誌、商標與圖騰設計選集",
-        category: ['branding'],
+        category: ['graphics'],
         year: "2017",
         media: "./img/thumbs/logo-collection.webp",
         poster: "./img/thumbs/logo-collection.webp",
