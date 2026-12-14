@@ -251,7 +251,7 @@
 .clients-track {
             display: flex;
             width: max-content;
-            animation: clients-marquee 38s linear infinite;
+            animation: clients-marquee 88s linear infinite;
             will-change: transform;
         }
 .clients-track .clients-list {

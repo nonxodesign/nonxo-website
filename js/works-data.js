@@ -51,8 +51,8 @@ window.NONXO_WORKS = [
         subtitle: "虛實光影戲劇《船愛》 - 衛武營",
         category: ['motion', 'cgi'],
         year: "2023",
-        media: "./img/thumbs/maritime-glow.mp4",
-        poster: "./img/works/2023/marine/marine-index.webp",
+        media: "./img/thumbs/maritime-glow.mp4?v=2",
+        poster: "./img/thumbs/maritime-glow.webp?v=2",
         link: "./case.html?p=maritime",
         featured: true,
         selected: true
@@ -184,13 +184,13 @@ window.NONXO_WORKS = [
     {
         title: "Legalon",
         zhTitle: "返肝",
-        subtitle: "德國利加隆《返肝》創意短影音 - AI 影像",
+        subtitle: "德國利加隆《返肝》創意短影音 - AI 視覺特效",
         category: ['direction', 'cgi'],
         year: "2026",
         media: "./img/thumbs/legalon.mp4",
         poster: "./img/thumbs/legalon.webp",
         link: "./case.html?p=legalon",
-        featured: false,
+        featured: true,
         selected: true
     },
     {
@@ -202,7 +202,7 @@ window.NONXO_WORKS = [
         media: "./img/thumbs/yms.mp4",
         poster: "./img/thumbs/yms.webp",
         link: "./case.html?p=yms",
-        featured: false,
+        featured: true,
         selected: true
     },
     {

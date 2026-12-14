@@ -10,7 +10,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
         rel="stylesheet">
@@ -739,7 +738,7 @@
         .clients-track {
             display: flex;
             width: max-content;
-            animation: clients-marquee 38s linear infinite;
+            animation: clients-marquee 88s linear infinite;
             will-change: transform;
         }
         .clients-track .clients-list {
@@ -857,6 +856,8 @@
       })(document);
     </script>
     <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
+    <!-- Tailwind 預先編譯好的 CSS（取代 cdn.tailwindcss.com 即時編譯，進場動畫才不會被卡）。改了 class 要重新產生，見 css/README-tailwind.md -->
+    <link rel="stylesheet" href="./css/tailwind-work.css?v=1">
 </head>
 
 <body data-theme="dark">
@@ -966,10 +967,10 @@
             <div class="swiss-grid-container">
                 <div class="clients-strip lazy-group lazy-trigger">
                     <span class="font-mono text-[10px] md:text-xs tracking-widest uppercase text-[var(--accent-color)] shrink-0">/// WORKED_WITH</span>
-                    <div class="clients-marquee lazy-fade-up" aria-label="Dior / VOGUE / ASE 日月光 / 國立故宮博物院 / 衛武營 / 高雄電影節 / 台灣設計展 / Volkswagen / MINI / Jaguar / Heineken / Hahow">
+                    <div class="clients-marquee lazy-fade-up" aria-label="台積電 TSMC / 國立故宮博物院 / 日月光 ASE / 公視 / 衛武營 / 高雄電影節 / 實踐大學 / 臺大醫院 / Hahow 好學校 / Heineken / 教育部 / Volkswagen / 文化部 / 光泉 / 台灣燈會 / 華泰名品城 / 財政部 / 新光人壽 / 臺灣港務公司 / Dior / 台灣設計展 / VOGUE / 嘉義文學館 / MINI / 交通部公路局 / Jaguar / 中信兄弟">
                         <div class="clients-track">
-                            <div class="clients-list"><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>ASE 日月光</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow</span><span class="clients-sep" aria-hidden="true">/</span></div>
-                            <div class="clients-list" aria-hidden="true"><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>ASE 日月光</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow</span><span class="clients-sep" aria-hidden="true">/</span></div>
+                            <div class="clients-list"><span>台積電 TSMC</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>日月光 ASE</span><span class="clients-sep" aria-hidden="true">/</span><span>公視</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>實踐大學</span><span class="clients-sep" aria-hidden="true">/</span><span>臺大醫院</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow 好學校</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>教育部</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>文化部</span><span class="clients-sep" aria-hidden="true">/</span><span>光泉</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣燈會</span><span class="clients-sep" aria-hidden="true">/</span><span>華泰名品城</span><span class="clients-sep" aria-hidden="true">/</span><span>財政部</span><span class="clients-sep" aria-hidden="true">/</span><span>新光人壽</span><span class="clients-sep" aria-hidden="true">/</span><span>臺灣港務公司</span><span class="clients-sep" aria-hidden="true">/</span><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>嘉義文學館</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>交通部公路局</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>中信兄弟</span><span class="clients-sep" aria-hidden="true">/</span></div>
+                            <div class="clients-list" aria-hidden="true"><span>台積電 TSMC</span><span class="clients-sep" aria-hidden="true">/</span><span>國立故宮博物院</span><span class="clients-sep" aria-hidden="true">/</span><span>日月光 ASE</span><span class="clients-sep" aria-hidden="true">/</span><span>公視</span><span class="clients-sep" aria-hidden="true">/</span><span>衛武營</span><span class="clients-sep" aria-hidden="true">/</span><span>高雄電影節</span><span class="clients-sep" aria-hidden="true">/</span><span>實踐大學</span><span class="clients-sep" aria-hidden="true">/</span><span>臺大醫院</span><span class="clients-sep" aria-hidden="true">/</span><span>Hahow 好學校</span><span class="clients-sep" aria-hidden="true">/</span><span>Heineken</span><span class="clients-sep" aria-hidden="true">/</span><span>教育部</span><span class="clients-sep" aria-hidden="true">/</span><span>Volkswagen</span><span class="clients-sep" aria-hidden="true">/</span><span>文化部</span><span class="clients-sep" aria-hidden="true">/</span><span>光泉</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣燈會</span><span class="clients-sep" aria-hidden="true">/</span><span>華泰名品城</span><span class="clients-sep" aria-hidden="true">/</span><span>財政部</span><span class="clients-sep" aria-hidden="true">/</span><span>新光人壽</span><span class="clients-sep" aria-hidden="true">/</span><span>臺灣港務公司</span><span class="clients-sep" aria-hidden="true">/</span><span>Dior</span><span class="clients-sep" aria-hidden="true">/</span><span>台灣設計展</span><span class="clients-sep" aria-hidden="true">/</span><span>VOGUE</span><span class="clients-sep" aria-hidden="true">/</span><span>嘉義文學館</span><span class="clients-sep" aria-hidden="true">/</span><span>MINI</span><span class="clients-sep" aria-hidden="true">/</span><span>交通部公路局</span><span class="clients-sep" aria-hidden="true">/</span><span>Jaguar</span><span class="clients-sep" aria-hidden="true">/</span><span>中信兄弟</span><span class="clients-sep" aria-hidden="true">/</span></div>
                         </div>
                     </div>
                 </div>
@@ -1214,36 +1215,55 @@
 
             fitFooterEmail();
 
-            // 等網頁字體就緒（上限 350ms 防卡住），再依序執行 Hero 進場動畫，徹底消除字體切換跳動
-            const fontsReady = (document.fonts && document.fonts.ready)
-                ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 350))])
+            // 只等 Hero 用到的字（Space Grotesk 粗體、JetBrains Mono），不等整套中文字型；上限 1.2s 防卡住
+            const heroFonts = (document.fonts && document.fonts.load)
+                ? Promise.all([
+                    document.fonts.load('700 128px "Space Grotesk"'),
+                    document.fonts.load('400 12px "JetBrains Mono"')
+                  ]).catch(() => {})
                 : Promise.resolve();
+            const fontsReady = Promise.race([heroFonts, new Promise(r => setTimeout(r, 1200))]);
 
-            fontsReady.then(() => {
-                const heroSec = document.getElementById('works-hero');
-                if (heroSec) heroSec.classList.add('is-ready');
-
-                const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-                tl.fromTo('#works-hero .reveal-up',
-                    { y: 32, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.85, stagger: 0.10, delay: 0.04, clearProps: 'transform' }
-                )
-                .fromTo('#filter-container',
-                    { y: 18, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform' },
-                    '-=0.58'
-                )
-                .fromTo('#hero-archive-meta',
-                    { y: 14, opacity: 0 },
-                    { y: 0, opacity: 0.7, duration: 0.55, clearProps: 'transform' },
-                    '-=0.50'
+            // Hero 進場改用瀏覽器原生動畫（Web Animations），只動 transform / opacity，
+            // 交給合成器執行，主執行緒忙（載圖、字型、腳本）時也不會掉格
+            const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+            const heroIn = (el, y, toOpacity, duration, delay) => {
+                if (!el) return null;
+                el.style.opacity = String(toOpacity);
+                if (reduceMotionPref || !el.animate) return null;
+                return el.animate(
+                    [{ transform: `translate3d(0, ${y}px, 0)`, opacity: 0 }, { transform: 'translate3d(0, 0, 0)', opacity: toOpacity }],
+                    { duration, delay, easing: EASE_OUT, fill: 'backwards' }
                 );
+            };
 
-                // 標題出來後再啟動作品列表進場
-                setTimeout(() => {
-                    document.querySelectorAll('.project-list-item, .lazy-group, .lazy-trigger, .lazy-line').forEach(el => lazyObserver.observe(el));
-                }, 200);
-            });
+            fontsReady.then(() => requestAnimationFrame(() => {
+                const anims = [];
+                document.querySelectorAll('#works-hero .reveal-up').forEach((el, i) => {
+                    anims.push(heroIn(el, 32, 1, 850, 40 + i * 100));
+                });
+                anims.push(heroIn(document.getElementById('filter-container'), 18, 1, 650, 410));
+                anims.push(heroIn(document.getElementById('hero-archive-meta'), 14, 0.7, 550, 560));
+
+                // 標題大致落定後，才讓作品列表開始進場
+                setTimeout(startListReveal, 450);
+
+                // 背景網格與互動網點等標題動畫跑完才淡入、開始繪製，避免同時搶效能
+                const done = anims.filter(Boolean).map(a => a.finished.catch(() => {}));
+                Promise.race([Promise.all(done), new Promise(r => setTimeout(r, 1400))]).then(() => {
+                    const heroSec = document.getElementById('works-hero');
+                    if (heroSec) heroSec.classList.add('is-ready');
+                    if (typeof window.__startHeroDots === 'function') window.__startHeroDots();
+                });
+            }));
+        }
+
+        const reduceMotionPref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let listRevealStarted = false;
+        function startListReveal() {
+            if (listRevealStarted) return;
+            listRevealStarted = true;
+            document.querySelectorAll('.project-list-item, .lazy-group, .lazy-trigger, .lazy-line').forEach(el => lazyObserver.observe(el));
         }
 
         // --- 3. Preview Window Logic (跨頁小冊子 3D 左右翻頁) ---
@@ -1353,8 +1373,8 @@
                     if (activeItem === item) deactivateItem();
                 });
 
-                // Observe for lazy animation
-                lazyObserver.observe(item);
+                // Observe for lazy animation（首次進場等 Hero 標題落定後才統一開始）
+                if (listRevealStarted) lazyObserver.observe(item);
             });
 
             if (!isTouch) {
@@ -1718,6 +1738,7 @@
             let mx = -9999, my = -9999;
 
             function setup() {
+                sized = true;
                 dpr = Math.min(window.devicePixelRatio || 1, 2);
                 w = container.offsetWidth; h = container.offsetHeight;
                 canvas.width = w * dpr; canvas.height = h * dpr;
@@ -1752,15 +1773,25 @@
                 if (!running) return;
                 const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
             }, { passive: true });
-            window.addEventListener('resize', setup, { passive: true });
+            let sized = false, rzRaf = 0;
+            const resize = () => {
+                if (!sized) return;
+                cancelAnimationFrame(rzRaf);
+                rzRaf = requestAnimationFrame(setup);
+            };
+            window.addEventListener('resize', resize, { passive: true });
             if (window.ResizeObserver) {
-                new ResizeObserver(() => setup()).observe(container);
+                new ResizeObserver(resize).observe(container);
             }
-            new IntersectionObserver(([entry]) => {
-                const was = running; running = entry.isIntersecting;
-                if (running && !was) requestAnimationFrame(draw);
-            }).observe(container);
-            setup();
+            // Hero 進場動畫結束後才建立畫布並開始繪製
+            window.__startHeroDots = () => {
+                window.__startHeroDots = null;
+                setup();
+                new IntersectionObserver(([entry]) => {
+                    const was = running; running = entry.isIntersecting;
+                    if (running && !was) requestAnimationFrame(draw);
+                }).observe(container);
+            };
         })();
 
         // Page Transitions
