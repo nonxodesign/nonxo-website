@@ -156,21 +156,20 @@
 @media (max-width: 767px) {
     #site-footer [data-layer] { opacity: 1; transform: none; }
 }
+/* footer 只跟內容一樣高（跟首頁一致），避免大螢幕底下多一塊空白 */
 #site-footer {
-            min-height: 100vh;
-            min-height: 100svh;
             display: flex;
             flex-direction: column;
             padding-top: var(--header-h, 0px);
         }
 #site-footer > .swiss-grid-container {
             flex: 1;
-            grid-template-rows: auto auto auto auto 1fr;
+            grid-template-rows: auto auto auto 1fr;
             align-content: stretch;
         }
 @media (min-width: 768px) {
     #site-footer > .swiss-grid-container {
-                grid-template-rows: auto auto auto 1fr;
+                grid-template-rows: auto auto 1fr;
             }
 }
 @media (min-width: 768px) {
@@ -314,3 +313,6 @@
             opacity: 0.75;
             margin-top: 0.5rem;
         }
+
+/* 頁尾是 nonxo 自己的區塊：固定品牌綠，不跟著各案的強調色變 */
+#site-footer { --accent-color: #CCFF00; }

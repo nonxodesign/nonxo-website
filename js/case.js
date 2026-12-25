@@ -84,13 +84,13 @@
                 <div class="pin"><div class="frame" ${b.aspect ? `style="--story-ratio:${b.aspect}"` : ''}>${asArr(b.steps).map((s, i) => media(s.media).replace('class="cm', `data-i="${i}" class="cm${i === 0 ? ' on' : ''}`)).join('')}</div></div>
                 <div class="steps">
                     ${asArr(b.steps).map((s, i) => `
-                    <div class="step${i === 0 ? ' on' : ''}" data-i="${i}">
+                    <div class="step${i === 0 ? ' on' : ''}" data-i="${i}"><div class="step-in">
                         ${media(s.media)}
                         ${s.label ? `<div class="lbl">${s.label}</div>` : ''}
                         ${s.title ? `<h3>${s.title}</h3>` : ''}
                         ${s.zh ? `<p>${s.zh}</p>` : ''}
                         ${s.en ? `<p class="en">${s.en}</p>` : ''}
-                    </div>`).join('')}
+                    </div></div>`).join('')}
                 </div>
             </div>`,
 
@@ -217,7 +217,16 @@
         const w = (window.NONXO_WORKS || []).find(x => x.link === c.next.href) || {};
         const thumb = c.next.media || w.media || '';
         // 右邊固定一個「回到專案列表」（HC）
-        return `<nav class="b-nav"><a class="b-next" href="${c.next.href}"${c.next.accent ? ` style="--next-accent:${c.next.accent}"` : ''}${thumb ? ` data-media="${thumb}"` : ''}><div class="k">Next Case <i class="nx-arrow nx-dr"></i></div><div class="t"><span class="en">${c.next.title}</span>${(c.next.zh || w.zhTitle) ? `<span class="zh">${c.next.zh || w.zhTitle}</span>` : ''}</div></a><a class="b-back" href="./work.html"><div class="k">All Works <i class="nx-arrow nx-ur"></i></div><div class="t">回到專案列表</div></a></nav>`;
+        // 下一案的顏色在這頁底色上看不清楚（對比低於 3）時，這一列改成炭灰底，顏色照舊
+        const lum = (h) => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+        const bg = (c.theme && c.theme.page && c.theme.page.bg) || '#17171a';
+        const hex = /^#[0-9a-f]{6}$/i;
+        let onDark = false;
+        if (hex.test(c.next.accent || '') && hex.test(bg)) {
+            const a = lum(c.next.accent), b = lum(bg);
+            onDark = (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 3;
+        }
+        return `<nav class="b-nav${onDark ? ' on-dark' : ''}"${onDark ? ' data-grain' : ''}><a class="b-next" href="${c.next.href}"${c.next.accent ? ` style="--next-accent:${c.next.accent}"` : ''}${thumb ? ` data-media="${thumb}"` : ''}><div class="k">Next Case <i class="nx-arrow nx-dr"></i></div><div class="t"><span class="en">${c.next.title}</span>${(c.next.zh || w.zhTitle) ? `<span class="zh">${c.next.zh || w.zhTitle}</span>` : ''}</div></a><a class="b-back" href="./work.html"><div class="k">All Works <i class="nx-arrow nx-ur"></i></div><div class="t">回到專案列表</div></a></nav>`;
     }
 
     function applyTheme(c) {
@@ -416,6 +425,7 @@
         root.innerHTML = renderHero(c) + renderHeroBelow(c) + (filmInBlocks ? '' : renderFilm(c))
             + `<div class="case-wrap"><div class="case-layout${side ? '' : ' no-side'}">${side}<div class="case-body">${body}</div></div></div>`
             + renderCredits(c) + renderNext(c);
+        if (window.nxGrain) { window.nxGrain.add(root); root.querySelectorAll('[data-grain]').forEach(window.nxGrain.add); }
         wire(root);
         if (typeof c.script === 'function') { try { c.script(root); } catch (e) { console.error(e); } } // 單一案子的客製特效
     };
@@ -456,7 +466,7 @@ document.addEventListener('click', function (e) {
         const a = e.target.closest && e.target.closest('.b-next[data-media]');
         if (!a || on) return;
         const src = a.dataset.media;
-        if (/\.(mp4|webm|mov)$/i.test(src)) {
+        if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
             img.classList.remove('show');
             if (vid.getAttribute('src') !== src) vid.src = src;
             vid.classList.add('show'); const p = vid.play(); if (p) p.catch(() => {});

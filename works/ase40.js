@@ -16,7 +16,7 @@ NONXO_CASE({
     theme: {
         accent: '#0E9A94',          // 主色：片中晶圓／手的青綠色（淺灰底上加深）
         heroBg: '#05060a',
-        page: { bg: '#e6e6e3', text: '#18181b', border: 'rgba(0,0,0,.12)', secondary: '#5c5f66' },   // HC：日月光用淺灰底
+        page: { bg: '#ffffff', text: '#18181b', border: 'rgba(0,0,0,.12)', secondary: '#5c5f66' },   // HC：日月光用白底
     },
 
     hero: {
@@ -64,7 +64,7 @@ NONXO_CASE({
 
         { type: 'film' },
 
-        { type: 'media', size: 'inset', src: I + 'ase-artists.webp', aspect: '2000/2482' },
+        { type: 'media', size: 'full', src: I + 'ase-artists.webp', aspect: '2000/2482' },
 
         // 01 製作過程
         { type: 'chapter', no: '01', en: 'Making Of', zh: '達到摩爾效應的視覺效果' },
@@ -120,8 +120,8 @@ NONXO_CASE({
         { group: 'Client', people: [['', '日月光 ASE Group']] },
         { group: 'Production', people: [['Production Company', '赤兔影像製作有限公司'], ['Producer', '王威人'], ['Account Manager', '蔡佳彤'], ['Project Manager', '張凱婷'], ['Post Producer', '彭楚晴']] },
         { group: 'Animation — nonxo studio', people: [['Director', '王孔澂'], ['Art Director', '陳和謙'], ['Creative', '王孔澂、陳和謙']] },
-        { group: 'Artists', people: [['', 'croter · Doz · GGDOG · Manting · Yibo'], ['', '陳芊涵 · 李欣頻 · 57 · Hsiany · 菇比特']] },
         { group: 'Sound', people: [['Voice', '金士傑'], ['Music', '小蔡'], ['Studio', '風華錄音室'], ['Translation', 'Bibo']] },
+        { group: 'Artists', people: [['手繪漫畫', 'Doz、GGDOG'], ['數位向量', '菇比特、Hsiany、李欣頻、陳芊涵'], ['繽紛未來', 'Yibo、Manting、57、croter']] },
     ],
 
     next: { title: 'Maritime Glow', href: './case.html?p=maritime', accent: '#5FD4F4' },

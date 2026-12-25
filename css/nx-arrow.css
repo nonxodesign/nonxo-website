@@ -41,3 +41,8 @@
 .arrow-left > .nx-arrow {
     font-size: 0.75em;
 }
+
+/* Behance / Instagram 的 ↗：高度等於英文大寫字，底部坐在文字基準線上
+   （Brisbane 的 ↗ 本身高 0.46em、離基準線 0.19em；Space Grotesk 大寫高 0.72em） */
+.social-cta .nx-arrow { width: auto; height: auto; vertical-align: baseline; }
+.social-cta .nx-arrow::before { position: relative; left: auto; top: .19em; transform: none; display: inline-block; font-size: 1.57em; font-weight: 300; }

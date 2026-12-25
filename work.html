@@ -18,6 +18,8 @@
 
     <script src="./js/works-data.js"></script>
     <script src="./js/booklet-frost.js?v=6"></script>
+    <script src="./js/row-preview.js?v=1"></script>
+    <script src="./js/nx-grain.js?v=1"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -209,11 +211,15 @@
             transform: translateZ(0);
         }
 
+        /* 預覽出現時，被擋到的分類欄整欄淡出 */
+        .row-cat { transition: opacity 0.2s ease; }
+        .is-previewing .row-cat { opacity: 0 !important; }
+
         /* --- Preview Window (Hover Image from Work 1.02) --- */
         #row-preview-container {
             position: fixed;
-            width: 480px;
-            height: 270px;
+            width: clamp(200px, calc(100vw - 770px), 480px); /* 1250px 以下跟著縮小，不蓋到標題 */
+            aspect-ratio: 16 / 9;
             z-index: 60;
             pointer-events: none;
             opacity: 0;
@@ -458,7 +464,7 @@
             width: 200%;
             height: 200%;
             pointer-events: none;
-            z-index: 101;
+            z-index: 5;   /* 在底色上、內容（main z-10）後面，不蓋到作品 */
             opacity: 0;
             background-repeat: repeat;
             will-change: transform, opacity;
@@ -619,8 +625,9 @@
         #manifesto-block {
             transition: background-color 0.3s ease, color 0.3s ease;
         }
+        /* 金句底色跟首頁一樣：平常白色，hover 才變綠；手機沒有 hover，固定綠色 */
         #manifesto-block .sweep-link {
-            background-color: var(--accent-color);
+            background-color: var(--text-color);
             color: #111 !important;
             border-radius: 0;
             padding: 0.12em 0.45em;
@@ -660,6 +667,33 @@
                 display: none;
             }
         }
+        /* 平板（觸控、沒有 hover）：左邊清楚的 16:9 縮圖，右邊文字。桌機不受影響 */
+        @media (min-width: 768px) and (hover: none) and (pointer: coarse) {
+            .project-list-item:not(.is-hidden) {
+                display: grid;
+                grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+                column-gap: 2rem;
+                align-items: center;
+            }
+            .project-row-bg {
+                display: block;
+                position: static;
+                aspect-ratio: 16 / 9;
+                opacity: 1;
+                border: 1px solid var(--border-color);
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            .project-list-content {
+                grid-column: 2;
+            }
+            .work-table-head {
+                padding-left: calc(32% + 2rem);
+            }
+            .project-title {
+                font-size: clamp(1.75rem, 3.2vw, 3rem) !important;
+            }
+        }
         @media (max-width: 767px) {
             .project-list-item {
                 padding: 1.5rem 0.5rem !important;
@@ -679,11 +713,11 @@
             #manifesto-block:hover .sweep-link,
             #manifesto-block:focus-visible .sweep-link {
                 transform: translateX(40px);
-                background-color: var(--text-color);
+                background-color: var(--accent-color);
             }
             #manifesto-block:hover .sweep-link .scramble-text,
             #manifesto-block:focus-visible .sweep-link .scramble-text {
-                color: var(--bg-color) !important;
+                color: #111 !important;
             }
             #manifesto-block:hover .sweep-link .arrow-left,
             #manifesto-block:focus-visible .sweep-link .arrow-left {
@@ -855,9 +889,15 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=7">
     <!-- Tailwind 預先編譯好的 CSS（取代 cdn.tailwindcss.com 即時編譯，進場動畫才不會被卡）。改了 class 要重新產生，見 css/README-tailwind.md -->
     <link rel="stylesheet" href="./css/tailwind-work.css?v=1">
+    <style>
+        /* 要放在 tailwind-work.css 後面：它的 .font-mono 會蓋掉站上的 JetBrains Mono */
+        body .font-mono { font-family: 'JetBrains Mono', "ZevHeiTC-N Web", monospace; }
+        @media (max-width: 767px) { #manifesto-block .sweep-link { background-color: var(--accent-color); } }
+        @media (min-width: 768px) { #site-footer .re-experience-title { font-size: clamp(1.75rem, min(3.4vw, 5vh), 3rem); } }
+    </style>
 </head>
 
 <body data-theme="dark">
@@ -944,7 +984,7 @@
         <!-- Project List (From Work 1.02, Modified with Chinese Subtitles) -->
         <section class="w-full px-6 md:px-12 mb-32 relative z-10">
             <div
-                class="grid grid-cols-12 pb-4 font-mono text-[10px] text-[var(--secondary-text)] opacity-50 border-b border-[var(--border-color)] mb-0 uppercase tracking-widest">
+                class="work-table-head grid grid-cols-12 pb-4 font-mono text-[10px] text-[var(--secondary-text)] opacity-50 border-b border-[var(--border-color)] mb-0 uppercase tracking-widest">
                 <div class="col-span-1">NO.</div>
                 <div class="col-span-7 md:col-span-7">PROJECT</div>
                 <div class="col-span-2 md:col-span-2">CATEGORY</div>
@@ -956,6 +996,9 @@
                      如果您要新增作品，請修改 js/works-data.js（首頁精選也讀同一份）。 -->
             </div>
 
+            <!-- 列表最下方再放一組篩選（跟上面同步） -->
+            <div id="filter-container-bottom" class="flex flex-wrap justify-center gap-2 md:gap-4 font-mono text-[10px] md:text-xs pt-12"></div>
+
 
 
 
@@ -963,7 +1006,7 @@
         </section>
 
         <!-- Footer（完全同步 index.html） -->
-        <footer id="site-footer" class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative border-t border-[var(--border-color)]">
+        <footer id="site-footer" data-grain class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative border-t border-[var(--border-color)]">
             <div class="swiss-grid-container">
                 <div class="clients-strip lazy-group lazy-trigger">
                     <span class="font-mono text-[10px] md:text-xs tracking-widest uppercase text-[var(--accent-color)] shrink-0">/// WORKED_WITH</span>
@@ -1008,7 +1051,7 @@
                         <a href="https://www.behance.net/studiononxo" rel="noopener noreferrer"
                             class="hover-trigger group block border-r border-b md:border-b-0 md:border-r border-[var(--border-color)]">
                             <div
-                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-100">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
                                     <span
@@ -1020,7 +1063,7 @@
                         </a>
                         <a href="https://www.instagram.com/nonxo.studio/" rel="noopener noreferrer" class="hover-trigger group block">
                             <div
-                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-200">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
                                     <span
@@ -1095,15 +1138,17 @@
 
         function renderFilters() {
             const container = document.getElementById('filter-container');
+            const bottom = document.getElementById('filter-container-bottom');
             container.innerHTML = categories.map(cat => `
                 <button class="filter-btn magnetic-btn ${cat.id === 'selected' ? 'active' : ''} uppercase tracking-widest" 
                         data-filter="${cat.id}">${cat.label}${cat.zh ? ` <span class="opacity-60 font-normal">${cat.zh}</span>` : ''}</button>
             `).join('');
+            bottom.innerHTML = container.innerHTML;
 
             // Re-bind filter clicks
             initFilterEvents();
             // Re-bind magnetic effect
-            document.querySelectorAll('#filter-container .magnetic-btn').forEach(el => new Magnetic(el));
+            document.querySelectorAll('#filter-container .magnetic-btn, #filter-container-bottom .magnetic-btn').forEach(el => new Magnetic(el));
         }
 
         function renderProjects(data) {
@@ -1127,7 +1172,7 @@
                     : `href="#" onclick="return false;"`;
                 const zhTitle = (p.zhTitle || (p.subtitle || '').split(' - ')[0] || p.title).replace(/"/g, '&quot;');
                 const enTitle = p.title.replace(/"/g, '&quot;');
-                const thumbSrc = p.poster || (!/\.(mp4|webm|mov)$/i.test(p.media || '') ? p.media : '');
+                const thumbSrc = p.poster || (!/\.(mp4|webm|mov)(\?|$)/i.test(p.media || '') ? p.media : '');
                 const bgThumbHtml = thumbSrc ? `<div class="project-row-bg" aria-hidden="true"><img src="${thumbSrc}" alt="" loading="lazy" decoding="async"></div>` : '';
                 const isSelected = Boolean(p.selected);
                 const initNo = isSelected ? String(++selNo).padStart(2, '0') : p.no;
@@ -1144,7 +1189,7 @@
                             </div>
                             <span class="font-han-UD project-subtitle-m text-sm text-[var(--secondary-text)] opacity-60 mt-2 block tracking-wider">${p.subtitle}</span>
                         </div>
-                        <div class="col-span-2 md:col-span-2 font-mono text-[10px] md:text-xs uppercase pt-1 opacity-60 leading-snug"><span class="hidden md:inline">${catLabels}</span><span class="md:hidden">${catShort}</span></div>
+                        <div class="row-cat col-span-2 md:col-span-2 font-mono text-[10px] md:text-xs uppercase pt-1 opacity-60 leading-snug"><span class="hidden md:inline">${catLabels}</span><span class="md:hidden">${catShort}</span></div>
                         <div class="col-span-2 md:col-span-2 text-right font-mono text-[10px] md:text-xs uppercase pt-1">${p.year}</div>
                     </div>
                 </a>
@@ -1271,6 +1316,7 @@
         const cursor = document.getElementById('cursor');
         const cursorDot = document.getElementById('cursor-dot');
         let isHoveringList = false;
+        let previewRow = null;
 
         let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
         let currentMouseX = window.innerWidth / 2, currentMouseY = window.innerHeight / 2;
@@ -1286,8 +1332,8 @@
             if (isHoveringList) {
                 const centerX = window.innerWidth / 2;
                 const tiltX = (currentMouseX - centerX) / 100;
-                const offsetX = 40;
-                previewContainer.style.transform = `translate(${currentMouseX + offsetX}px, ${currentMouseY}px) translateY(-50%) rotate(${tiltX}deg)`;
+                const pos = window.nxRowPreview.place(previewRow, currentMouseX, currentMouseY, previewContainer.offsetWidth, previewContainer.offsetHeight);
+                previewContainer.style.transform = `translate(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px) rotate(${tiltX}deg)`;
             }
 
             if (!window.matchMedia("(max-width: 768px)").matches) {
@@ -1321,13 +1367,16 @@
                 if (!item || item === activeItem) return;
                 if (activeItem) {
                     const prev = itemFxMap.get(activeItem);
-                    if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.setText(prev.titleEl.dataset.en);
+                    if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.set(prev.titleEl.dataset.en);
                 }
                 activeItem = item;
                 const cur = itemFxMap.get(item);
                 if (cur && cur.fx && cur.titleEl.dataset.zh) cur.fx.setText(cur.titleEl.dataset.zh);
 
+                if (!isHoveringList) window.nxRowPreview.reset();
+                previewRow = item;
                 isHoveringList = true;
+                item.parentElement.classList.add('is-previewing');
                 const mediaUrl = item.getAttribute('data-img');
                 if (mediaUrl && booklet) {
                     const visIdx = Array.from(document.querySelectorAll('.project-list-item:not(.is-hidden)')).indexOf(item);
@@ -1338,8 +1387,9 @@
 
             function deactivateItem() {
                 if (!activeItem) return;
+                activeItem.parentElement.classList.remove('is-previewing');
                 const prev = itemFxMap.get(activeItem);
-                if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.setText(prev.titleEl.dataset.en);
+                if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.set(prev.titleEl.dataset.en);
                 activeItem = null;
                 isHoveringList = false;
                 if (booklet) booklet.hide();
@@ -1414,8 +1464,9 @@
                     list.style.overflow = 'hidden';
 
                     // Immediately highlight selected filter button
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
+                    filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === filterValue));
+                    // 從下面那組點的話，捲回列表開頭看結果
+                    if (btn.closest('#filter-container-bottom')) lenis.scrollTo('#hero-archive-meta', { offset: -140 });
 
                     // 1. 先全部乾淨收掉（從下往上快速收合消失）
                     gsap.to(currentVisible, {
@@ -1613,11 +1664,22 @@
                 }
                 cancelAnimationFrame(this.frameRequest);
                 this.frame = 0;
+                this.t0 = performance.now();
                 this.isAnimating = true;
                 this.update();
                 return promise;
             }
+            // 直接換字，不跑亂碼（滑鼠離開的那一列用）
+            set(text) {
+                cancelAnimationFrame(this.frameRequest);
+                this.isAnimating = false;
+                this.el.textContent = text;
+            }
             update() {
+                // 用時間換算成 60fps 的幀數，螢幕更新率不同速度也一樣，才跟翻頁同步
+                const f = Math.floor((performance.now() - this.t0) / 16.667);
+                this.tick = f !== this.frame;
+                this.frame = f;
                 let output = '';
                 let complete = 0;
                 for (let i = 0, n = this.queue.length; i < n; i++) {
@@ -1631,7 +1693,7 @@
                         complete++;
                         output += to;
                     } else if (this.frame >= start) {
-                        if (!char || Math.random() < 0.28) {
+                        if (!char || (this.tick && Math.random() < 0.28)) {
                             char = this.chars[Math.floor(Math.random() * this.chars.length)];
                             this.queue[i].char = char;
                         }
@@ -1646,7 +1708,6 @@
                     this.resolve();
                 } else {
                     this.frameRequest = requestAnimationFrame(this.update);
-                    this.frame++;
                 }
             }
         }

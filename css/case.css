@@ -182,7 +182,9 @@ html.lenis-scrolling .case-film-frame > iframe { pointer-events: none; }
 .b-story .frame .cm.on { opacity: 1; }
 .b-story .frame .cm > img, .b-story .frame .cm > video { height: 100%; object-fit: cover; }
 .b-story .steps { grid-column: 9 / span 4; }
-.b-story .step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; opacity: .25; transition: opacity .6s ease; }
+.b-story .step { min-height: 150vh; opacity: .25; transition: opacity .6s ease; }
+/* 文字跟左邊圖片一樣釘在畫面中央（同高、同一個置中基準） */
+.b-story .step-in { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .b-story .step.on { opacity: 1; }
 .b-story .step .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--case-ink); letter-spacing: .15em; margin-bottom: 1rem; }
 .b-story .step h3 { font-family: "ZevHeiTC-N Web", sans-serif; font-weight: 900; font-size: clamp(1.4rem, 2vw, 2.2rem); margin-bottom: 1.25rem; letter-spacing: .06em; }
@@ -191,7 +193,7 @@ html.lenis-scrolling .case-film-frame > iframe { pointer-events: none; }
 .b-story .step .cm { display: none; }
 @media (max-width: 768px) {
   .b-story .pin { display: none; } .b-story .steps { grid-column: 1 / -1; }
-  .b-story .step { min-height: 0; opacity: 1; padding: 2rem 0; } .b-story .step .cm { display: block; margin-bottom: 1.5rem; }
+  .b-story .step { min-height: 0; opacity: 1; padding: 2rem 0; } .b-story .step-in { position: static; height: auto; } .b-story .step .cm { display: block; margin-bottom: 1.5rem; }
 }
 
 /* credits：深色面板＋左標題、右邊「職稱 …… 名字」對齊列表 */
@@ -275,3 +277,11 @@ html.lenis-scrolling .case-film-frame > iframe { pointer-events: none; }
 .case-ticker .tk-arrow::after { content: ""; position: absolute; right: 0; top: 50%; width: .34em; height: .34em; border-top: .07em solid currentColor; border-right: .07em solid currentColor; transform: translateY(-50%) rotate(45deg); transform-origin: center; }
 @keyframes tk-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .case-ticker .tk-track { animation: none; } }
+
+/* 手機：內層 12 欄格線改單欄。12 欄的 2rem 間距加起來 352px，比手機可用寬度大，文字和 Credits 會衝出右邊界 */
+@media (max-width: 768px) { .b-text, .b-scene, .b-feature, .b-story { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .case-info-grid, .b-credits .cr-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) { .b-credits li .n { min-width: 0; overflow-wrap: anywhere; } .b-credits li .dots { min-width: .5rem; } }
+
+/* Next Case：下一案顏色在淺底看不清楚時，整列改炭灰底（case.js 自動判斷） */
+.b-nav.on-dark { --text-color: #ececea; --secondary-text: #9a9ca3; --border-color: rgba(255, 255, 255, .12); --case-ink: #9a9ca3; background: #17171a; color: #ececea; border-top: 0; }

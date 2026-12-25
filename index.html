@@ -31,7 +31,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=7">
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
         rel="stylesheet">
@@ -395,7 +395,9 @@
            4. VISUAL EFFECTS (Noise, Aura, Blobs)
            ========================================= */
 
+        /* 顆粒改由 js/nx-grain.js 鋪在各區塊底色上，不再整頁蓋在作品上面 */
         .noise-overlay {
+            display: none;
             position: fixed;
             top: -50%;
             left: -50%;
@@ -1375,15 +1377,43 @@
                 display: none;
             }
         }
+        /* 平板（觸控、沒有 hover）：左邊清楚的 16:9 縮圖，右邊文字。桌機不受影響 */
+        @media (min-width: 768px) and (hover: none) and (pointer: coarse) {
+            .project-list-item:not(.is-hidden) {
+                display: grid;
+                grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+                column-gap: 2rem;
+                align-items: center;
+            }
+            #selected-works .sw-table-head {
+                padding-left: calc(32% + 2rem);
+            }
+            .sw-mobile-thumb {
+                display: block;
+                grid-column: 1;
+                grid-row: 1;
+                margin-top: 0;
+            }
+            .project-list-content {
+                grid-column: 2;
+                grid-row: 1;
+            }
+            .project-title {
+                font-size: clamp(1.75rem, 3.2vw, 3rem);
+            }
+        }
+
+        /* 預覽出現時，被擋到的分類欄整欄淡出 */
+        .row-cat { transition: opacity 0.2s ease; }
+        .is-previewing .row-cat { opacity: 0 !important; }
 
         /* 桌機版 Hover 浮動影片預覽窗（1:1 參照 work.html 480x270，改硬角） */
         #row-preview-container {
             position: fixed;
             top: 0;
             left: 0;
-            width: 480px;
-            height: 270px;
-            max-width: 38vw;
+            width: clamp(200px, calc(100vw - 770px), 480px); /* 1250px 以下跟著縮小，不蓋到標題 */
+            aspect-ratio: 16 / 9;
             z-index: 65;
             pointer-events: none;
             opacity: 0;
@@ -1579,22 +1609,20 @@
             #site-footer [data-layer] { opacity: 1; transform: none; }
         }
 
-        /* 滿版 Contact：footer 至少一個螢幕高，聯絡區撐滿剩下的空間 */
+        /* Contact：footer 只跟內容一樣高（HC 2026-12-20，拿掉滿版，避免大螢幕底下多一塊空白） */
         #site-footer {
-            min-height: 100vh;
-            min-height: 100svh;
             display: flex;
             flex-direction: column;
             padding-top: var(--header-h, 0px);
         }
         #site-footer > .swiss-grid-container {
             flex: 1;
-            grid-template-rows: auto auto auto auto 1fr;
+            grid-template-rows: auto auto auto 1fr;
             align-content: stretch;
         }
         @media (min-width: 768px) {
             #site-footer > .swiss-grid-container {
-                grid-template-rows: auto auto auto 1fr;
+                grid-template-rows: auto auto 1fr;
             }
         }
 
@@ -1815,7 +1843,7 @@
             </div>
         </header>
         <!-- isolate：讓主視覺的混合模式（mix-blend）只在這區塊內作用，header 的模糊才能正確套到大標題上 -->
-        <section class="relative isolate w-full h-screen overflow-hidden px-6 md:px-12 pt-32 pb-12">
+        <section data-grain="over" class="relative isolate w-full h-screen overflow-hidden px-6 md:px-12 pt-32 pb-12">
             <div id="hero-canvas"
                 class="absolute inset-0 z-0 pointer-events-none opacity-60 mix-blend-multiply dark:mix-blend-screen">
             </div>
@@ -1892,7 +1920,7 @@
         </section>
 
         <!-- 精選作品索引列表（完全參照 work.html 版型） -->
-        <section id="selected-works" aria-label="Selected Works">
+        <section id="selected-works" data-grain aria-label="Selected Works">
             <div class="sw-inner">
                 <div class="sw-hero lazy-group lazy-trigger">
                     <div class="sw-hero-top">
@@ -1932,7 +1960,7 @@
         </section>
 
         <!-- 結尾區（滿版 Contact）：合作客戶 → 宣言 → 社群 → 聯絡 -->
-        <footer id="site-footer" class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative">
+        <footer id="site-footer" data-grain class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative">
             <div class="swiss-grid-container">
                 <div class="clients-strip lazy-group lazy-trigger" data-layer style="--layer:0">
                     <span class="font-mono text-[10px] md:text-xs tracking-widest uppercase text-[var(--accent-color)] shrink-0">/// WORKED_WITH</span>
@@ -1977,7 +2005,7 @@
                         <a href="https://www.behance.net/studiononxo" rel="noopener noreferrer"
                             class="hover-trigger group block border-r border-b md:border-b-0 md:border-r border-[var(--border-color)]">
                             <div
-                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-100">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
                                     <span
@@ -1989,7 +2017,7 @@
                         </a>
                         <a href="https://www.instagram.com/nonxo.studio/" rel="noopener noreferrer" class="hover-trigger group block">
                             <div
-                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-200">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
                                     <span
@@ -2046,6 +2074,8 @@
     <!-- 動畫程式庫放在內容之後載入，不擋住第一個畫面 -->
     <script src="./js/works-data.js"></script>
     <script src="./js/booklet-frost.js?v=6"></script>
+    <script src="./js/row-preview.js?v=1"></script>
+    <script src="./js/nx-grain.js?v=1"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -2243,8 +2273,14 @@
 
                 // 4. 計算座標 (順時針繞行)
                 // Math.cos 控制 X (左右)，Math.sin 控制 Y (上下)
-                currentMouseX = centerX + Math.cos(angle) * radiusX;
-                currentMouseY = centerY + Math.sin(angle) * radiusY;
+                // 開場先聚成白色圓環，停 2 秒，再用 4 秒散成色光
+                let spread = 0;
+                if (heroIntroStart !== null) {
+                    const p = Math.min(1, Math.max(0, (performance.now() - heroIntroStart - Math.max(...HERO_INTRO_MS) - 2000) / 4000));
+                    spread = p * p * (3 - 2 * p);
+                }
+                currentMouseX = centerX + Math.cos(angle) * radiusX * spread;
+                currentMouseY = centerY + Math.sin(angle) * radiusY * spread;
             }
 
             // Optimized Bubble Loop
@@ -2352,7 +2388,7 @@
                 }
             }
 
-            if (noiseLayer) noiseLayer.style.transform = `translate3d(${offsetX * -0.05}px, ${offsetY * -0.05}px, 0)`;
+            if (window.nxGrain && !isMobile) window.nxGrain.move(offsetX * -0.05, offsetY * -0.05);
             if (heroTitleRef) heroTitleRef.style.transform = `translate3d(0, ${-currentScrollY * 0.5}px, 0)`;
 
             if (!isMobile && cursor && cursorDot) {
@@ -2364,14 +2400,7 @@
                 const box = window._swPreviewEl;
                 const pw = box.offsetWidth || 440;
                 const ph = box.offsetHeight || 248;
-                const margin = 24;
-                const offsetX = 36;
-                // 若右側放不下，自動翻到游標左側，確保預覽窗永不超框
-                let px = currentMouseX + offsetX;
-                if (px + pw + margin > window.innerWidth) px = currentMouseX - pw - offsetX;
-                px = Math.max(margin, Math.min(window.innerWidth - pw - margin, px));
-                let py = currentMouseY - ph / 2;
-                py = Math.max(margin + 64, Math.min(window.innerHeight - ph - margin, py));
+                const { x: px, y: py } = window.nxRowPreview.place(window._swPreviewRow, currentMouseX, currentMouseY, pw, ph);
                 const tilt = ((currentMouseX - window.innerWidth / 2) / 140).toFixed(2);
                 box.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${tilt}deg)`;
             }
@@ -2437,11 +2466,22 @@
                 }
                 cancelAnimationFrame(this.frameRequest);
                 this.frame = 0;
+                this.t0 = performance.now();
                 this.isAnimating = true;
                 this.update();
                 return promise;
             }
+            // 直接換字，不跑亂碼（滑鼠離開的那一列用）
+            set(text) {
+                cancelAnimationFrame(this.frameRequest);
+                this.isAnimating = false;
+                this.el.textContent = text;
+            }
             update() {
+                // 用時間換算成 60fps 的幀數，螢幕更新率不同速度也一樣，才跟翻頁同步
+                const f = Math.floor((performance.now() - this.t0) / 16.667);
+                this.tick = f !== this.frame;
+                this.frame = f;
                 let output = '';
                 let complete = 0;
                 for (let i = 0, n = this.queue.length; i < n; i++) {
@@ -2460,7 +2500,7 @@
                         complete++;
                         output += to;
                     } else if (this.frame >= start) {
-                        if (!char || Math.random() < 0.28) {
+                        if (!char || (this.tick && Math.random() < 0.28)) {
                             char = this.chars[Math.floor(Math.random() * this.chars.length)];
                             this.queue[i].char = char;
                         }
@@ -2476,7 +2516,6 @@
                     this.resolve();
                 } else {
                     this.frameRequest = requestAnimationFrame(this.update);
-                    this.frame++;
                 }
             }
         }
@@ -2711,7 +2750,7 @@
 
                 listEl.innerHTML = SELECTED_WORKS.map(p => {
                     const isExt = p.link.startsWith('http');
-                    const isVideo = /\.(mp4|webm|mov)$/i.test(p.media);
+                    const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(p.media);
                     const projectCats = Array.isArray(p.category) ? p.category : [p.category];
                     const catLabels = projectCats.map(catId => SW_CATEGORIES.find(c => c.id === catId)?.label || catId).join(' / ');
                     const catShort = projectCats.map(catId => {
@@ -2737,7 +2776,7 @@
                                     </div>
                                     <span class="font-han-UD project-subtitle">${p.subtitle}</span>
                                 </div>
-                                <div class="sw-col-cat project-meta-cell opacity-50"><span class="hidden md:inline">${catLabels}</span><span class="md:hidden">${catShort}</span></div>
+                                <div class="sw-col-cat row-cat project-meta-cell opacity-50"><span class="hidden md:inline">${catLabels}</span><span class="md:hidden">${catShort}</span></div>
                                 <div class="sw-col-year project-meta-cell">${p.year}</div>
                             </div>
                             <div class="sw-mobile-thumb">${mobileMediaHtml}</div>
@@ -2764,14 +2803,17 @@
                     if (!row || row === activeRow) return;
                     if (activeRow) {
                         const prev = rowFxMap.get(activeRow);
-                        if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.setText(prev.titleEl.dataset.en);
+                        if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.set(prev.titleEl.dataset.en);
                     }
                     activeRow = row;
                     const cur = rowFxMap.get(row);
                     if (cur && cur.fx && cur.titleEl.dataset.zh) cur.fx.setText(cur.titleEl.dataset.zh);
                     const media = row.dataset.media;
                     if (media && booklet) {
+                        if (!window._swPreviewActive) window.nxRowPreview.reset();
+                        window._swPreviewRow = row;
                         window._swPreviewActive = true;
+                        listEl.classList.add('is-previewing');
                         booklet.show(media, allRows.indexOf(row));
                     }
                 }
@@ -2779,9 +2821,10 @@
                 function deactivateRow() {
                     if (!activeRow) return;
                     const prev = rowFxMap.get(activeRow);
-                    if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.setText(prev.titleEl.dataset.en);
+                    if (prev && prev.fx && prev.titleEl.dataset.en) prev.fx.set(prev.titleEl.dataset.en);
                     activeRow = null;
                     window._swPreviewActive = false;
+                    listEl.classList.remove('is-previewing');
                     if (booklet) booklet.hide();
                 }
 

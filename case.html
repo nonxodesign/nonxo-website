@@ -184,7 +184,7 @@
             width: 200%;
             height: 200%;
             pointer-events: none;
-            z-index: 101;
+            z-index: 5;   /* 顆粒只鋪底色，不蓋作品；內容區與頁尾由 js/nx-grain.js 處理 */
             opacity: 0.05;
             background-repeat: repeat;
             transform: translateZ(0);
@@ -384,8 +384,8 @@
         }
     </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont-truetype@0.0.8/css/zevheitc_n.css">
-    <link rel="stylesheet" href="./css/case.css?v=14">
-    <link rel="stylesheet" href="./css/site-footer.css?v=3">
+    <link rel="stylesheet" href="./css/case.css?v=19">
+    <link rel="stylesheet" href="./css/site-footer.css?v=5">
     <style>
         /* 桌機隱藏系統游標，只用自訂的綠點＋外圈（與首頁相同） */
         @media (hover: hover) and (pointer: fine) { html, html * { cursor: none !important; } }
@@ -402,7 +402,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-    <link rel="stylesheet" href="./css/nx-arrow.css?v=5">
+    <link rel="stylesheet" href="./css/nx-arrow.css?v=7">
 </head>
 
 <body data-theme="dark" class="w-full relative selection:bg-[var(--accent-color)] selection:text-black">
@@ -443,7 +443,7 @@
         <div id="case-root"></div>
 
         <!-- Contact / Footer：與首頁 index.html 相同（樣式 css/site-footer.css、互動 js/site-footer.js）-->
-        <footer id="site-footer" class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative">
+        <footer id="site-footer" data-grain class="w-full bg-[var(--bg-color)] text-[var(--text-color)] z-10 relative">
             <div class="swiss-grid-container">
                 <div class="clients-strip lazy-group lazy-trigger" data-layer style="--layer:0">
                     <span class="font-mono text-[10px] md:text-xs tracking-widest uppercase text-[var(--accent-color)] shrink-0">/// WORKED_WITH</span>
@@ -488,7 +488,7 @@
                         <a href="https://www.behance.net/studiononxo" rel="noopener noreferrer"
                             class="hover-trigger group block border-r border-b md:border-b-0 md:border-r border-[var(--border-color)]">
                             <div
-                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-100">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Behance</span>
                                     <span
@@ -500,7 +500,7 @@
                         </a>
                         <a href="https://www.instagram.com/nonxo.studio/" rel="noopener noreferrer" class="hover-trigger group block">
                             <div
-                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] transition-colors duration-300 h-full flex flex-col justify-between lazy-group lazy-trigger">
+                                class="p-8 md:p-12 group-hover:bg-[var(--text-color)] group-hover:text-[var(--bg-color)] h-full flex flex-col justify-between lazy-group lazy-trigger">
                                 <span class="block lazy-fade-up delay-200">
                                     <span class="text-xl md:text-2xl opacity-50 block mb-2">Instagram</span>
                                     <span
@@ -774,8 +774,9 @@
     </script>
 
     <!-- 案例模板：先載入產生器，再依網址 ?p=<id> 載入 works/<id>.js -->
+    <script src="./js/nx-grain.js?v=1"></script>
     <script src="./js/works-data.js"></script>
-    <script src="./js/case.js?v=13"></script>
+    <script src="./js/case.js?v=17"></script>
     <script src="./js/site-footer.js?v=1"></script>
     <script>
         (function () {
