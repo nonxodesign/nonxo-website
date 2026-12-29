@@ -7,3 +7,5 @@ exclude:
   - img/works/2023/ASE40/1x
   - img/works/2023/ASE40/2x
   - img/works/2021/singularity/2
+  # 本機用的編輯模式，不發布
+  - 編輯網站.bat

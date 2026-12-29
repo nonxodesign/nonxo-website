@@ -175,7 +175,7 @@ NONXO_CASE({
         { group: 'Photography', people: [['', '旅人影像展 投稿旅人'], ['', 'the place 老爺行旅 空間攝影']] },
     ],
 
-    next: { title: 'National Day × NPM', href: './case.html?p=npm', accent: '#B30505' },
+    next: { title: 'Ten Years, One Butterfly', zh: '華泰名品城十週年', href: './case.html?p=gloria10', accent: '#D81E6E' },
 
     css: `
 /* C03 圖層拆解：捲到畫面中央時，一層層紙往上分開 */

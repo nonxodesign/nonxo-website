@@ -33,11 +33,17 @@
                 <h2>${b.en || ''}</h2>
             </header>`,
 
-        text: (b) => `
-            <div class="b-text" data-layout="${b.layout || 'split'}">
+        // 內文超過約 150 字（英文 380 字元），手機上先收合，按「閱讀全文」展開；桌機照常全部顯示
+        text: (b) => {
+            const len = (x) => asArr(x).join('').replace(/<[^>]+>/g, '').length;
+            const long = (len(b.zh) > 150 ? ' long-zh' : '') + (len(b.en) > 380 ? ' long-en' : '');
+            return `
+            <div class="b-text${long}" data-layout="${b.layout || 'split'}">
                 <div class="zh rv">${b.title ? `<h3>${b.title}</h3>` : ''}${asArr(b.zh).map(p => `<p>${p}</p>`).join('')}</div>
                 ${b.en ? `<div class="en rv rv-d1">${asArr(b.en).map(p => `<p>${p}</p>`).join('<br>')}</div>` : ''}
-            </div>`,
+                ${long ? '<button type="button" class="tx-more" aria-expanded="false"><span class="l-zh">閱讀全文</span><span class="l-en">Read more</span></button>' : ''}
+            </div>`;
+        },
 
         media: (b) => `<div class="b-media" data-size="${b.size || 'full'}">${media(b)}</div>`,
 
@@ -45,6 +51,23 @@
             <div class="b-gallery" style="--cols:${b.cols || 2}">
                 ${asArr(b.items).map(m => media({ aspect: b.aspect, ...norm(m) })).join('')}
             </div>`,
+
+        // 橫向捲動的雙投影：整段釘在畫面上，往下捲時作品往右一組一組切換，文字固定在原位只換內容
+        // 每一組：上下兩個畫面往中間靠攏交疊 → 停一下 → 滑到下一組
+        // { type:'hmerge', aspect, scale:[上, 下], blur:px, step:每組捲動距離(vh), items:[{ label, title, zh, en, top, bottom }] }
+        hmerge: (b) => {
+            const items = asArr(b.items), [a, z] = b.scale || [1.2, 1.5];
+            const side = (m, cls) => `<div class="hm-item ${cls}">${media({ aspect: b.aspect || '16/9', ...norm(m) }).replace('<figure class="rv">', '<figure>')}</div>`;
+            return `<div class="b-hmerge" style="--n:${items.length};--step:${b.step || 105};--sa:${a};--sb:${z};--blur:${b.blur != null ? b.blur : 5}px"><div class="hm-pin">
+                <div class="hm-texts">${items.map((t, i) => `
+                    <div class="hm-text${i === 0 ? ' on' : ''}">
+                        <div class="zh">${t.label ? `<div class="lbl">${t.label}</div>` : ''}<h3>${t.title}</h3>${t.zh ? `<p>${t.zh}</p>` : ''}</div>
+                        ${t.en ? `<p class="en">${t.en}</p>` : ''}
+                    </div>`).join('')}
+                </div>
+                <div class="hm-window"><div class="hm-track">${items.map(t => `<div class="hm-panel">${side(t.top, 'hm-a')}${side(t.bottom, 'hm-b')}</div>`).join('')}</div></div>
+            </div></div>`;
+        },
 
         scenes: (b) => `
             <div class="b-scenes">
@@ -122,7 +145,7 @@
             ? `<video src="${norm(h.media).src}" ${norm(h.media).poster ? `poster="${norm(h.media).poster}"` : ''} autoplay muted loop playsinline></video>`
             : `<img src="${norm(h.media).src}" alt="">`}</div>` : '');
         return `
-        <section class="case-hero" data-style="${h.style || 'full'}">
+        <section class="case-hero" data-style="${h.style || 'full'}"${h.mobileAspect ? ` style="--hero-m:${h.mobileAspect}"` : ''}>
             ${bg}
             <div class="case-hero-inner">
                 <div class="case-hero-top"><span>${h.topLeft || ''}</span><span>${h.topRight || c.year || ''}</span></div>
@@ -272,6 +295,32 @@
         }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
         root.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
 
+        // 手機：中文 / English 切換（一次只顯示一種語言），選擇會記住
+        const body = root.querySelector('.case-body');
+        if (body && body.querySelector('.b-text .en, p.en')) {
+            const bar = document.createElement('div');
+            bar.className = 'lang-bar';
+            bar.innerHTML = '<button type="button" data-l="zh">中文</button><span aria-hidden="true">/</span><button type="button" data-l="en">English</button>';
+            const setLang = (l) => {
+                body.dataset.lang = l;
+                bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === l));
+            };
+            let saved = 'zh';
+            try { saved = localStorage.getItem('nonxo-lang') === 'en' ? 'en' : 'zh'; } catch (e) { }
+            bar.addEventListener('click', (e) => {
+                const l = e.target.dataset.l;
+                if (!l) return;
+                setLang(l);
+                try { localStorage.setItem('nonxo-lang', l); } catch (err) { }
+            });
+            setLang(saved);
+            body.prepend(bar);
+        }
+        root.querySelectorAll('.tx-more').forEach(btn => btn.addEventListener('click', () => {
+            btn.parentElement.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+        }));
+
         // 圖片載入後淡入
         root.querySelectorAll('.cm > img').forEach(img => {
             const done = () => img.parentElement.classList.add('loaded');
@@ -307,6 +356,57 @@
                 pics.forEach(p => p.classList.toggle('on', p.dataset.i === i));
             }), { rootMargin: '-45% 0px -45% 0px' });
             steps.forEach(s => sObs.observe(s));
+        });
+
+        // 橫向捲動的雙投影：依捲動進度算出「第幾組、靠攏多少、滑動多少」
+        root.querySelectorAll('.b-hmerge').forEach(el => {
+            const pin = el.querySelector('.hm-pin'), texts = [...el.querySelectorAll('.hm-text')], head = el.querySelector('.hm-texts');
+            const win = el.querySelector('.hm-window'), track = el.querySelector('.hm-track'), panels = [...el.querySelectorAll('.hm-panel')];
+            const n = panels.length, HOLD = .33, SLIDE = .48;   // 每組：0–.33 上下靠攏、.33–.48 停留、.48–1 慢慢滑到下一組（改 SLIDE 時 case.css 的 .52 要一起改）
+            const ease = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+            const easeInOut = (t) => { t = Math.min(1, Math.max(0, t)); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };   // 上下靠攏用，中段較快
+            const load = (i) => panels[i] && panels[i].querySelectorAll('video[data-src]').forEach(v => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } });
+            let queued = false, current = 0;
+            const update = () => {
+                queued = false;
+                const r = el.getBoundingClientRect(), len = el.offsetHeight - pin.offsetHeight;
+                const s = Math.min(1, Math.max(0, -r.top / (len || 1))) * (n - 1 + SLIDE);
+                const i = Math.min(n - 1, Math.floor(s)), t = s - i;
+                const slide = i < n - 1 ? ease((t - SLIDE) / (1 - SLIDE)) : 0;
+                track.style.transform = `translate3d(${-(i + slide) * 100}%,0,0)`;
+                panels.forEach((p, k) => p.style.setProperty('--p', k < i ? 1 : k > i ? 0 : easeInOut(t / HOLD).toFixed(4)));
+                const on = slide > .5 ? i + 1 : i;
+                if (on !== current) { current = on; texts.forEach((x, k) => x.classList.toggle('on', k === on)); }
+                if (r.top < innerHeight * 1.5 && r.bottom > 0) { load(i); load(i + 1); }
+            };
+            const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+            // 畫面大小：上下兩張加起來要放得進螢幕；桌機疊完（下層放大後）剛好等於欄寬，手機可到滿版
+            const layout = () => {
+                const cs = getComputedStyle(pin), beside = cs.flexDirection === 'row';
+                const free = pin.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (beside ? 0 : head.offsetHeight + parseFloat(cs.rowGap || 0));
+                const cm = panels[0].querySelector('.cm'), ratio = cm.offsetWidth / (cm.offsetHeight || 1) || 16 / 9;
+                const max = innerWidth > 768 ? win.clientWidth / parseFloat(getComputedStyle(el).getPropertyValue('--sb')) : win.clientWidth;
+                el.style.setProperty('--w', Math.max(120, Math.min(max, (free - 66) / 2 * ratio)) + 'px');
+                queue();
+            };
+            addEventListener('scroll', queue, { passive: true });
+            const ro = new ResizeObserver(layout); ro.observe(pin); ro.observe(head);
+            // 滑鼠視差：前層紗幕移動多、後層主牆移動少（幅度在 case.css 的 --mx / --my），帶一點延遲感
+            if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                let tx = 0, ty = 0, x = 0, y = 0, running = false;
+                const tick = () => {
+                    x += (tx - x) * .07; y += (ty - y) * .07;
+                    if (Math.abs(tx - x) + Math.abs(ty - y) < .002) { x = tx; y = ty; running = false; }
+                    track.style.setProperty('--mx', x.toFixed(4)); track.style.setProperty('--my', y.toFixed(4));
+                    if (running) requestAnimationFrame(tick);
+                };
+                addEventListener('mousemove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    if (r.top > innerHeight || r.bottom < 0) return;
+                    tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
+                    if (!running) { running = true; requestAnimationFrame(tick); }
+                }, { passive: true });
+            }
         });
 
         // 前後對照：拖拉（或點一下、鍵盤左右鍵）移動分割線；手機上下滑仍可捲動頁面

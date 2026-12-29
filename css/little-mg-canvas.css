@@ -1,0 +1,521 @@
+/* STUDIO NONXO — Little MG Randomized Parallax Canvas (Integrated with Site Theme) */
+
+.mg-shell {
+  padding-top: var(--header-h, 96px);
+  position: relative;
+  z-index: 10;
+}
+
+.mg-toolbar {
+  position: sticky;
+  top: var(--header-h, 96px);
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px clamp(20px, 4vw, 48px);
+  background: rgba(23, 23, 26, 0.84);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mg-toolbar-left,
+.mg-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 24px);
+}
+
+.mg-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent-color);
+  text-transform: uppercase;
+}
+
+.mg-cats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mg-cats button,
+.mg-toolbar-right button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--secondary-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 2px;
+  transition: color 0.2s ease;
+}
+
+.mg-cats button:hover,
+.mg-toolbar-right button:hover {
+  color: var(--text-color);
+}
+
+.mg-cats button.is-on {
+  color: var(--accent-color);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.mg-seed-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--secondary-text);
+}
+
+.mg-seed-in {
+  width: 6.4ch;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  outline: none;
+}
+
+.mg-seed-in:focus {
+  border-bottom-color: var(--accent-color);
+}
+
+#mg-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-color);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Main Freeform Parallax Canvas */
+#mg-canvas {
+  max-width: 1840px;
+  margin: 0 auto;
+  padding-top: clamp(24px, 3vw, 48px);
+  overflow: clip;
+  container-type: inline-size;
+}
+
+section.mg-spread {
+  position: relative;
+  height: 82cqw;
+}
+
+section.mg-spread:first-child {
+  height: 86cqw;
+}
+
+.mg-node {
+  position: absolute;
+  transform: translate3d(0, 0, 0);
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+/* Video Piece */
+.mg-pic {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  display: block;
+  z-index: 2;
+}
+
+.mg-pic-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  background: #0d0d10;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.mg-pic:hover .mg-pic-box {
+  border-color: rgba(204, 255, 0, 0.45);
+}
+
+.mg-pic-box img.mg-poster,
+.mg-pic-box video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo), opacity 0.35s ease;
+}
+
+.mg-pic-box video {
+  opacity: 0;
+}
+
+.mg-pic-box video.is-ready {
+  opacity: 1;
+}
+
+.mg-pic:hover .mg-pic-box img.mg-poster,
+.mg-pic:hover .mg-pic-box video {
+  transform: scale(1.03);
+}
+
+/* English Primary + Spaced Small Chinese Caption */
+.mg-cap {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding-top: 8px;
+}
+
+.mg-cap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(10px, 0.92cqw, 16px);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.mg-cap-en {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mg-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84em;
+  font-weight: 400;
+  color: var(--secondary-text);
+  flex-shrink: 0;
+}
+
+.mg-cap-zh {
+  display: block;
+  margin-top: 2px;
+  font-family: "ZevHeiTC-N Web", 'Noto Sans TC', sans-serif;
+  font-size: clamp(9px, 0.72cqw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  line-height: 2.05;
+  color: var(--secondary-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Giant Display Typography (EN + Spaced Small ZH) */
+.mg-word {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mg-word-en {
+  display: block;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.mg-word-zh {
+  display: block;
+  margin-top: clamp(6px, 0.7cqw, 14px);
+  font-family: "ZevHeiTC-N Web", 'Noto Sans TC', sans-serif;
+  font-size: clamp(10px, 0.88cqw, 15px);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  line-height: 2.3;
+  color: var(--secondary-text);
+}
+
+/* Editorial Project Note Block */
+.mg-note {
+  z-index: 2;
+  line-height: 1.15;
+}
+
+.mg-note .mg-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 0.82cqw, 13px);
+  display: block;
+  margin: 0 0 7px;
+  line-height: 1.5;
+  color: var(--accent-color);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mg-note b {
+  display: block;
+  font-size: clamp(16px, 2.05cqw, 38px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--text-color);
+}
+
+.mg-note .mg-note-zh {
+  display: block;
+  margin-top: 6px;
+  font-family: "ZevHeiTC-N Web", 'Noto Sans TC', sans-serif;
+  font-size: clamp(10px, 0.82cqw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 2.2;
+  color: var(--secondary-text);
+}
+
+.mg-note .mg-note-cat {
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 0.78cqw, 12px);
+  color: var(--secondary-text);
+  opacity: 0.75;
+}
+
+/* Aside Index List */
+aside.mg-idx {
+  z-index: 2;
+  line-height: 1.55;
+  font-size: clamp(10px, 0.88cqw, 15px);
+}
+
+aside.mg-idx small {
+  display: block;
+  margin-bottom: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 0.78cqw, 12px);
+  letter-spacing: 0.1em;
+  color: var(--accent-color);
+}
+
+aside.mg-idx button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-color);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  line-height: 1.75;
+  transition: color 0.2s ease;
+}
+
+aside.mg-idx button:hover {
+  color: var(--accent-color);
+}
+
+aside.mg-idx i {
+  flex-shrink: 0;
+  width: 2.4em;
+  font-style: normal;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84em;
+  color: var(--secondary-text);
+}
+
+aside.mg-idx span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Bottom Sentinel + Shuffle Strip */
+.mg-bottom-bar {
+  max-width: 1840px;
+  margin: 0 auto;
+  padding: 28px clamp(20px, 4vw, 48px) 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+#mg-sentinel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+}
+
+.mg-bottom-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.mg-bottom-actions button,
+.mg-bottom-actions a {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--text-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.mg-bottom-actions button:hover,
+.mg-bottom-actions a:hover {
+  color: var(--accent-color);
+}
+
+/* Cinema Lightbox Dialog */
+dialog.mg-dialog {
+  color: var(--text-color);
+  background: #0e0e11;
+  border: 1px solid var(--border-color);
+  padding: 0;
+  width: min(94vw, 1260px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+}
+
+dialog.mg-dialog::backdrop {
+  background: rgba(10, 10, 12, 0.9);
+  backdrop-filter: blur(14px);
+}
+
+dialog.mg-dialog video {
+  display: block;
+  width: 100%;
+  max-height: 68dvh;
+  background: #000;
+  object-fit: contain;
+}
+
+.mg-dlg-body {
+  padding: 18px 24px 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: start;
+  border-top: 1px solid var(--border-color);
+}
+
+.mg-dlg-en {
+  font-family: 'Bricolage Grotesque', 'Space Grotesk', sans-serif;
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.mg-dlg-zh {
+  margin-top: 4px;
+  font-family: "ZevHeiTC-N Web", 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  line-height: 2.1;
+  color: var(--secondary-text);
+}
+
+.mg-dlg-meta {
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--secondary-text);
+  opacity: 0.72;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+.mg-dlg-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.mg-dlg-case-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-color);
+  color: #111;
+  padding: 10px 18px;
+  font-family: 'JetBrains Mono', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.mg-dlg-case-btn:hover {
+  opacity: 0.88;
+}
+
+.mg-dlg-ctrl {
+  display: flex;
+  gap: 8px;
+}
+
+.mg-dlg-ctrl button {
+  appearance: none;
+  background: none;
+  color: var(--text-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+}
+
+.mg-dlg-ctrl button:hover {
+  background: var(--text-color);
+  color: #111;
+}
+
+@media (max-width: 760px) {
+  .mg-cats, aside.mg-idx { display: none; }
+  section.mg-spread, section.mg-spread:first-child { height: 196cqw; }
+  .mg-cap-top { font-size: 11px; }
+  .mg-cap-zh { font-size: 10px; letter-spacing: 0.14em; }
+  .mg-note b { font-size: 16px; }
+  .mg-dlg-body { grid-template-columns: 1fr; }
+  .mg-dlg-actions { align-items: flex-start; }
+}

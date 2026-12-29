@@ -65,6 +65,6 @@ NONXO_CASE({
         { group: 'nonxo studio', people: [['Production', '叉圈影畫 nonxo studio'], ['Creative Director', 'Heqian Chen'], ['Graphic Design', 'nonxo studio']] },
     ],
 
-    next: { title: 'Strike Back《奪還》', href: './case.html?p=strikeback', accent: '#FFC72C' },
+    next: { title: 'Liminal Southern Love', href: './case.html?p=southernlove', accent: '#FFB066' },
 });
 })();

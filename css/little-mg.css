@@ -1,0 +1,65 @@
+/* Little MG 動態牆（little-mg.html）*/
+.mg-wrap { padding-inline: 24px; max-width: 1900px; margin: 0 auto; }
+.mg-hero { padding-top: calc(var(--header-h, 90px) + clamp(2.5rem, 7vw, 6.5rem)); padding-bottom: clamp(2rem, 4vw, 4rem); display: grid; gap: 1.75rem; }
+.mg-title { font-family: 'Bricolage Grotesque', "ZevHeiTC-N Web", sans-serif; font-weight: 700; font-size: clamp(5rem, 13vw, 15rem); line-height: .8; letter-spacing: -.05em; margin-left: -.04em; }
+.mg-lede { font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif; font-size: clamp(1.05rem, 1.5vw, 1.5rem); line-height: 1.75; max-width: 34em; word-break: keep-all; text-wrap: pretty; color: var(--text-color); }
+.mg-lede span { display: inline-block; }
+
+/* 分類與洗牌：捲動時貼在 header 下方 */
+.mg-bar { position: sticky; top: var(--header-h, 90px); z-index: 40; background: var(--bg-color); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.mg-bar .mg-wrap { display: flex; justify-content: space-between; align-items: stretch; gap: 1rem; }
+.mg-filters { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+.mg-filters::-webkit-scrollbar { display: none; }
+.mg-bar button { font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif; font-size: 15px; min-height: 52px; white-space: nowrap; color: var(--secondary-text); transition: color .25s; }
+.mg-bar button:hover, .mg-bar button[aria-pressed="true"] { color: var(--text-color); }
+.mg-bar button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--accent-color); }
+.mg-bar .mg-shuffle { color: var(--accent-color); font-weight: 700; flex-shrink: 0; padding-left: 1rem; background: var(--bg-color); }
+.mg-bar .mg-shuffle:hover { color: var(--text-color); }
+
+/* 動態牆：每一列高度不同，由 js/little-mg.js 排 */
+.mg-wall { padding-top: 8px; padding-bottom: clamp(3rem, 6vw, 6rem); }
+.mg-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.mg-tile { position: relative; display: block; overflow: hidden; background: #1f1f23; flex: 0 0 auto; padding: 0; text-align: left; opacity: 0; transition: opacity .7s ease; }
+.mg-tile.is-in { opacity: 1; }
+.mg-tile video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.mg-tile .cap { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 7px 11px 8px; background: var(--accent-color); color: #111; font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif; font-weight: 500; font-size: 14px; line-height: 1.35; transform: translateY(101%); transition: transform .35s var(--ease-out-expo); }
+@media (hover: hover) { .mg-tile:hover .cap { transform: none; } }
+.mg-tile:focus-visible .cap { transform: none; }
+.mg-tile:focus-visible, .mg-bar button:focus-visible, .mg-more:focus-visible, .mg-box button:focus-visible, .mg-box a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+
+.mg-more { display: block; width: 100%; margin-top: 8px; padding: 1.6rem 0; border: 1px solid var(--border-color); font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif; font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 700; transition: background-color .3s, color .3s; }
+.mg-more:hover { background: var(--accent-color); color: #111; }
+.mg-more[hidden] { display: none; }
+.mg-back { display: block; padding: clamp(2.5rem, 5vw, 5rem) 0; border-top: 1px solid var(--border-color); font-family: "ZevHeiTC-N Web", sans-serif; font-weight: 900; font-size: clamp(1.25rem, 3vw, 3rem); letter-spacing: .05em; transition: color .3s; }
+.mg-back:hover { color: var(--accent-color); }
+
+/* 放大看 */
+.mg-box { position: fixed; inset: 0; z-index: 9000; background: rgba(12, 12, 14, .96); display: none; grid-template-rows: 1fr auto; }
+.mg-box.is-open { display: grid; }
+.mg-stage { min-height: 0; display: flex; align-items: center; justify-content: center; padding: 24px 24px 0; }
+.mg-stage video { max-width: 100%; max-height: 100%; background: #1f1f23; }
+.mg-info { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 18px 24px 22px; flex-wrap: wrap; }
+.mg-info .n { font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif; font-weight: 700; font-size: clamp(1.1rem, 1.8vw, 1.75rem); }
+.mg-info a { color: var(--accent-color); margin-left: 1.25rem; font-size: 1rem; font-weight: 500; white-space: nowrap; }
+.mg-info a[hidden] { display: none; }
+.mg-ctl { display: flex; gap: 8px; }
+.mg-ctl button { min-width: 52px; height: 48px; padding: 0 16px; border: 1px solid var(--border-color); font-size: 18px; font-family: 'Space Grotesk', "ZevHeiTC-N Web", sans-serif; transition: background-color .25s, color .25s; }
+.mg-ctl button:hover { background: var(--accent-color); color: #111; }
+
+@media (min-width: 768px) {
+    .mg-wrap { padding-inline: 48px; }
+    .mg-stage { padding: 40px 48px 0; }
+    .mg-info { padding: 22px 48px 30px; }
+}
+@media (min-width: 1024px) {
+    .mg-hero { grid-template-columns: 1fr auto; align-items: end; }
+    .mg-title br { display: none; }
+    .mg-lede { max-width: 22em; }
+}
+@media (max-width: 767px) {
+    .mg-row, .mg-row + .mg-row { gap: 6px; margin-bottom: 6px; }
+    .mg-wrap.mg-wall { padding-left: 12px; padding-right: 12px; }
+    .mg-info a { display: block; margin: .35rem 0 0; }
+    .mg-info a[hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mg-tile, .mg-tile .cap { transition: none; } }

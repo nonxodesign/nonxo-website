@@ -20,6 +20,7 @@ NONXO_CASE({
     css: '.case-taipeifilm .case-title{font-size:clamp(3rem,7.5vw,10rem)}',
 
     hero: {
+        mobileAspect: '16/9',   // 手機主圖不裁切
         style: 'split',
         media: P('key'),
         topLeft: '/// CASE_STUDY — GRAPHIC DESIGN',
